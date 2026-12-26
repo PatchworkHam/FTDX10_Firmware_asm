@@ -1,5 +1,7 @@
 # power/ — FTDX10 功率修改汇总
 
+> 相关分析脚本已并入仓库顶层 `yaesu_toolkit/`（模块：power.py --model ftdx10）；仓库上传后改用 git 引用。
+
 本目录集中两种**目标一致、实现与副作用不同**的功率修改方式，以及对应脚本、成品与验证件。
 
 > 目标范围：HF/50M 最高 100 W；70M 仍 50 W、AM 25 W。
@@ -30,19 +32,20 @@
 
 | 路径 | 内容 |
 |---|---|
-| [`power_cat_optimized.py`](power_cat_optimized.py) | 方案 CAT 的 FTDX10 专用工具：`list/read/cap/dump/diff/set-power/set-class/set-rf/set-max/restore/ex-read/ex-set` |
-| [`power_cat_使用说明.md`](power_cat_使用说明.md) | 上表的连接、命令、快照 v3、固定布局与故障排查 |
+| [`../../yaesu_toolkit/power.py`](../../yaesu_toolkit/power.py) | 方案 CAT 的 FTDX10 工具：`--model ftdx10 list/probe/show/set-class/set-power` |
+| [`../../yaesu_toolkit/ts.py`](../../yaesu_toolkit/ts.py) | TS/EXP 工具：`--model ftdx10 list/show/set` |
+| [`power_cat_使用说明.md`](power_cat_使用说明.md) | 连接、命令、固定布局与故障排查 |
 | [`patched/MAIN_V0115_M_mask100W.SFL`](patched/MAIN_V0115_M_mask100W.SFL) | 方案 M 推荐刷机件（完整固件，非差分补丁） |
 | [`patched/MAIN_V0115_M_mask100W.srec`](patched/MAIN_V0115_M_mask100W.srec) | 对应 S-record |
 | [`patched/srec_patch.py`](patched/srec_patch.py) | S-record 字节补丁器（自动重算校验和） |
-| [`verify/v_kr2.py`](verify/v_kr2.py) | 逐行比对原厂与补丁 S-record，并要求地址空间中恰好只有 5 个预期字节差异（`0x8112`/`0x1595C`/`0x159D4`/`0x3BB8A`/`0x3BCA6`） |
-| [`verify/verify_kr.sh`](verify/verify_kr.sh) | 静态复核：PORTK 读取点、`0xFF2007` 读者、`and.b #0x18` 站点、EXP 位与成品指纹 |
+
+复核脚本按仓库规则不保留；开发时已逐行比对原厂/补丁 S-record 并核对 5 个预期字节差异。
 
 离线查看方案 CAT 的地址表：
 
 ```bash
-# 在仓库根目录执行
-python3 power/power_cat_optimized.py list
+# 在 FTDX10_Firmware/ 下执行
+python3 ../yaesu_toolkit/power.py --model ftdx10 list
 ```
 
 ---
@@ -124,8 +127,8 @@ python3 power/power_cat_optimized.py list
 ```bash
 python3 - <<'PY'
 import sys
-sys.path.insert(0, "power")
-import power_cat_optimized as p
+sys.path.insert(0, "../yaesu_toolkit")
+import power as p
 
 c = p.Cat("/dev/ttyUSB0", 38400)
 c.quiet = True

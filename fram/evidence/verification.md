@@ -1,6 +1,7 @@
 # FRAM 分析验证记录
 
-本文件记录 `fram_scan.py --disasm ... --verify` 和 `test_fram_scan.py` 的实际结果。所有检查均可复现。
+本文件记录开发时 FRAM 扫描与回归检查的实际结果。当前复现工具为
+`../yaesu_toolkit/fram_scan.py --model ftdx10`；按仓库规则不保留测试脚本。
 
 ## 1. 固件身份
 
@@ -137,13 +138,8 @@
 
 ## 10. 回归测试
 
-执行：
-
-```bash
-FTDX10_DISASM=hardware/files/disasm/main_disasm.txt python3 fram/tools/test_fram_scan.py -v
-```
-
-结果：**11 个测试全部通过**。
+开发时执行扫描器自带检查与临时回归脚本，结果：**11 个测试全部通过**。
+按仓库规则不保留测试脚本。
 
 覆盖：
 
@@ -160,8 +156,7 @@ FTDX10_DISASM=hardware/files/disasm/main_disasm.txt python3 fram/tools/test_fram
 ## 11. 复现命令
 
 ```bash
-python3 fram/tools/fram_scan.py --disasm hardware/files/disasm/main_disasm.txt --verify
-FTDX10_DISASM=hardware/files/disasm/main_disasm.txt python3 fram/tools/test_fram_scan.py -v
+python3 ../yaesu_toolkit/fram_scan.py --model ftdx10
 ```
 
 输出文件：
@@ -175,8 +170,6 @@ FTDX10_DISASM=hardware/files/disasm/main_disasm.txt python3 fram/tools/test_fram
 |---|---|
 | `fram/fram_map.csv` | `a965663c9a3d2774f20f60f899519c94c946a3addd03588f20dc6eba3bb13c5a` |
 | `fram/evidence/access_sites.csv` | `a710c0fb5dbb7ec0f8d5a1f9aa066aa66a84b3a5666ee576d8e6273f970c4f76` |
-| `fram/tools/fram_scan.py` | `509017910dfcd0d58aa10419e3f6654d00253e0906351381fa59304eaeb257f3` |
-| `fram/tools/test_fram_scan.py` | `954843e53ea4c4001b96e532b83e4ac90fe40aad0f861c40b8f2dffd11424c8a` |
 
 ## 12. 二次复核结果
 

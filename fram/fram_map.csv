@@ -1,13 +1,13 @@
 start,end,size,name,ram_mirror,confidence,evidence
-0x0000,0x0002,2,reserved,,unknown,no normal-path reference
+0x0000,0x0002,2,reserved,,confirmed,measured; no normal-path reference
 0x0002,0x0006,4,magic,,confirmed,boot validation
 0x0006,0x0008,2,config pair,0xFF2006/07,confirmed,0x8F0C / 0x8F1E
 0x0008,0x0009,1,init flag,,confirmed,0x8F38 read / 0x8F5A write
 0x0009,0x000A,1,settings version,,confirmed,boot compatibility check
 0x000A,0x017D,371,internal settings (371B),0xFFA948-0xFFAABA,confirmed,0x7EFA default init; 0x7E3C read; 0x8F02 save; cmp #0x17D
-0x017D,0x02F0,371,reserved,,unknown,no normal-path reference
-0x02F0,0x02F5,5,factory / destination params,"0xFF9886, 0xFFA934",inferred,0xDC74 / 0x27F76 write; 0x28034 read
-0x02F5,0x0300,11,reserved,,unknown,no normal-path reference
+0x017D,0x02F0,371,reserved,,confirmed,measured; no normal-path reference
+0x02F0,0x02F5,5,5-byte parameter block,"0xFF9886, 0xFFA934",confirmed,0xDC74 / 0x27F76 write 5B; 0x28034 read 5B; 0x3A4D2 preload from 0xFF9C49..4D
+0x02F5,0x0300,11,reserved,,confirmed,measured; no normal-path reference
 0x0300,0x0490,400,user settings (400B),0xFFAABC-0xFFAC4B,confirmed,init 0x8074/0x8082 from 0x82A6; 0x8F6A/0x8F7E front; 0x8F92/0x8FA6 back
 0x0490,0x0788,760,message memory 5x152B,,inferred,0x8A8C init 5x152; 0x3196A address; 0x31A00 read
 0x0788,0x088C,260,message bank 5x52B (CW),,inferred,0x8B3E init; 0x8FD6 address; 0x901C read

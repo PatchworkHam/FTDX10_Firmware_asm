@@ -99,7 +99,7 @@ S-record 校验和全部通过（0 条失败）是**决定性证据**：它逐�
 | `FTDX10_SDR_V0100.rawhex` | 4392218 | 解码后的 hex 文本（原始交付形式；回打包原文） |
 | `FTDX10_SDR_V0100.bin` | 2196108 | 由 hex 还原的二进制 |
 
-工具与验证脚本：`decoded/yaesu_sfl_tool.py` 与 `decoded/verify/`（见 [`README.md`](README.md)）。
+工具：`../yaesu_toolkit/sfl.py`（见 [`README.md`](README.md)）。按仓库规则不保留验证脚本。
 
 各 `.SFL` 元数据（类型 / 文件大小 / 声明 CRC）：
 
@@ -116,16 +116,19 @@ S-record 校验和全部通过（0 条失败）是**决定性证据**：它逐�
 ## 6. 工具用法
 
 ```bash
-# 在仓库根目录执行
+# 在 FTDX10_Firmware/ 下执行
 
 # 处理单个文件（输出到 decoded/firmware/）
-python3 decoded/yaesu_sfl_tool.py decode original/firmware/FTDX10_MAIN_V0115.SFL -o decoded/firmware
+python3 ../yaesu_toolkit/sfl.py decode original/firmware/FTDX10_MAIN_V0115.SFL -o decoded/firmware
 
 # 批量处理某目录下所有 *.SFL
-python3 decoded/yaesu_sfl_tool.py decode --all original/firmware -o decoded/firmware
+python3 ../yaesu_toolkit/sfl.py decode --all original/firmware -o decoded/firmware
 
-# SHA-256 往返自检
-python3 decoded/yaesu_sfl_tool.py verify --all original/firmware
+# 回环：encode 后与原 SFL 做 cmp
+python3 ../yaesu_toolkit/sfl.py encode \
+    --template original/firmware/FTDX10_MAIN_V0115.SFL \
+    --plain decoded/firmware/FTDX10_MAIN_V0115.srec -o /tmp/roundtrip.SFL
+cmp original/firmware/FTDX10_MAIN_V0115.SFL /tmp/roundtrip.SFL
 ```
 
 脚本会按解码内容**自动识别格式**并输出文本 + 二进制视图：
@@ -187,7 +190,7 @@ crc = zlib.crc32(ciphertext + SFL_CRC_TRAILER) & 0xFFFFFFFF
 
 ### 7.4 对"改动固件"的意义
 
-`yaesu_sfl_tool.py encode` 现在会**默认自动重算**该字段：先混淆数据段，再按上式算出 CRC 并写回标头
+`sfl.py encode` 现在会**默认自动重算**该字段：先混淆数据段，再按上式算出 CRC 并写回标头
 偏移 544。因此**修改明文后重新打包得到的 `.SFL` 校验自洽**，可继续刷写流程。
 
 
@@ -201,7 +204,7 @@ crc = zlib.crc32(ciphertext + SFL_CRC_TRAILER) & 0xFFFFFFFF
 
 ## 9. 反向打包与往返一致性验证
 
-`yaesu_sfl_tool.py encode` 与 `decode` 互为逆过程，把明文数据段重新混淆并拼回 576 字节标头：
+`sfl.py encode` 与 `decode` 互为逆过程，把明文数据段重新混淆并拼回 576 字节标头：
 
 ```python
 cipher[i] = (plain[i] + KEY[i % 43]) & 0xFF
@@ -214,14 +217,12 @@ sfl = header(576 字节) + cipher
 # 在仓库根目录执行
 
 # 用模板 SFL 的标头 + 新的明文数据段 生成新的 SFL
-python3 decoded/yaesu_sfl_tool.py encode --template ORIG.SFL --plain PLAIN.bin -o NEW.SFL
+python3 ../yaesu_toolkit/sfl.py encode --template ORIG.SFL --plain PLAIN.bin -o NEW.SFL
 
-# 往返自检(解码→回打包，逐字节比对 SHA-256)
-python3 decoded/yaesu_sfl_tool.py verify original/firmware/FTDX10_MAIN_V0115.SFL
-python3 decoded/yaesu_sfl_tool.py verify --all original/firmware
-
-# 独立往返测试(用 decoded/firmware/ 的明文文件重新打包，与原文件比对)
-python3 decoded/verify/roundtrip_test.py
+# 回环：encode 后与原 SFL 做 cmp
+python3 ../yaesu_toolkit/sfl.py encode --template original/firmware/FTDX10_MAIN_V0115.SFL \
+    --plain decoded/firmware/FTDX10_MAIN_V0115.srec -o /tmp/roundtrip.SFL
+cmp original/firmware/FTDX10_MAIN_V0115.SFL /tmp/roundtrip.SFL
 ```
 
 这表明：
@@ -236,13 +237,12 @@ python3 decoded/verify/roundtrip_test.py
 > ```bash
 > # 1) 修改解码得到的明文(如 decoded/firmware/FTDX10_XXXX.bin/.rawhex/.srec)
 > # 2) 用原 .SFL 作模板重新打包(自动重算 CRC32)
-> python3 decoded/yaesu_sfl_tool.py encode --template original/firmware/FTDX10_IFDSP_V0120.SFL \
+> python3 ../yaesu_toolkit/sfl.py encode --template original/firmware/FTDX10_IFDSP_V0120.SFL \
 >         --plain decoded/firmware/FTDX10_IFDSP_V0120.bin -o NEW.SFL
 > # 3) 校验自洽测试
-> python3 decoded/verify/modify_test.py   # 原始复算==声明、改动后校验自洽、解码回读一致、未重算则失配
 > ```
 >
-> `decoded/verify/modify_test.py` 的实测结果：5 个文件在"改动→重打包"后，新校验字段与密文复算值完全一致，
+> 改动→重打包的实测结果：5 个文件在"改动→重打包"后，新校验字段与密文复算值完全一致，
 > 且解码回读等于改动后的明文；作为反证，若不重算（内部 `fix_crc=False`，见该脚本的 stale 分支）
 > 则校验字段会停留在旧值而与数据不符。
 

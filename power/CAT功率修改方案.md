@@ -3,8 +3,13 @@
 > 目标固件：`decoded/firmware/FTDX10_MAIN_V0115.bin`（MAIN，H8SX/1645 = `R5F61645N50FPV`）
 > 命令来源：`../cat/隐藏CAT命令列表.md`（126 条命令表里 24 条未公开，`SP` 是其中权限最高的一条；取证过程见 `../cat/分析过程.md`）
 > 功率链取证：`../hardware/可复现分析过程.md`、`功率解锁方案.md`
-> 工具：`power/power_cat_optimized.py`（本方案专用）；通用读写见 `../cat/ftdx10_hidden_cat_gui.py`
+> 工具：`../../yaesu_toolkit/power.py --model ftdx10`（档位/RF/MAX）；通用读写见 `../cat/ftdx10_hidden_cat_gui.py`
 > 所有**固件代码地址** = `decoded/firmware/FTDX10_MAIN_V0115.bin` 的**文件偏移**（本文档内即运行时地址）；FRAM 地址单独以 `FRAM[...]` 标注。
+>
+> **工具迁移说明**：旧 `power_cat_optimized.py` 已移除。现行命令为
+> `../yaesu_toolkit/power.py --model ftdx10`（`list/probe/show/set-class/set-power`）；
+> 下文出现的 `dump/diff/restore/ex-read/ex-set/set-rf` 属于旧脚本历史用法，
+> 请改用 `../cat/ftdx10_hidden_cat_gui.py` 的 FRAM 全表/读回功能。
 
 ---
 
@@ -223,21 +228,20 @@
 如果手上有 50W 机和 100W 机，**先各读一次做对照**，这是风险最低、也最有说服力的路径：
 
 ```bash
-python3 power/power_cat_optimized.py -p /dev/ttyUSB0 dump A_50W.json  --note "50W机"
-python3 power/power_cat_optimized.py -p /dev/ttyUSB0 dump B_100W.json --note "100W机"
-python3 power/power_cat_optimized.py diff A_50W.json B_100W.json
+python3 ../yaesu_toolkit/power.py --model ftdx10 -p /dev/ttyUSB0 show
+# 两台机的完整 FRAM 对照用 ../cat/ftdx10_hidden_cat_gui.py 的 FRAM 全表导出
 ```
 
-- 若输出显示"**差别只在 PWR 档：0x00 vs 0x18**"，即证实本方案的判断；
-  直接 `restore B_100W.json --apply` 就是「照抄 100W 机」——连校验都不用自己算。
-- 若 100W 机在 `MAX POWER` / `AC` 上还有别的差异，`diff` 会一起列出来，照抄即可。
+- 若对比显示"**差别只在 PWR 档：0x00 vs 0x18**"，即证实本方案的判断；
+  可用 GUI 的 FRAM 全表写回 100W 机的对应区域。
+- 若 100W 机在 `MAX POWER` / `AC` 上还有别的差异，GUI 全表对比会一起显示。
 
 ### 4.2 改功率等级（核心一步）
 
 ```bash
-python3 power/power_cat_optimized.py -p /dev/ttyUSB0 read                 # 先看现状
-python3 power/power_cat_optimized.py -p /dev/ttyUSB0 set-class 100        # dry-run：只打印
-python3 power/power_cat_optimized.py -p /dev/ttyUSB0 set-class 100 --apply # 真写（读-改-写 + 回读校验）
+python3 ../yaesu_toolkit/power.py --model ftdx10 -p /dev/ttyUSB0 show
+python3 ../yaesu_toolkit/power.py --model ftdx10 -p /dev/ttyUSB0 set-class 100
+python3 ../yaesu_toolkit/power.py --model ftdx10 -p /dev/ttyUSB0 set-class 100 --apply
 ```
 
 脚本会：读 `FRAM[6..7]` → `new = (old & ~0x18) | 0x18` → 写回两字节 → 回读比对。
@@ -255,7 +259,7 @@ python3 power/power_cat_optimized.py -p /dev/ttyUSB0 set-class 100 --apply # 真
 | 面板 RF POWER | 面板 RF POWER 旋钮（或标准 CAT `PCnnn;`） | **写的是 F**；由固件按档夹取；每次只改当前频段 |
 | 面板 MAX POWER | 菜单 → MAX POWER（HF/50M/70M/AM） | **写的是 AC**；最稳妥，由固件自己保存并夹取 |
 | 文档命令 `EX` | `EX040401100;`（HF=100）等，见 §5 | **写的是 AC**（MAX POWER）；需先确认菜单编号 |
-| 本脚本 | `set-rf hf=100 50m=100 70m=50 am=25 --apply` | 只写 **RF POWER（F）**；不动 MAX POWER（AC）；单独用通常不会提高实际功率 |
+| `power.py` | `set-power 100 --apply` | 同时写档位、RF POWER（F）与 MAX POWER（AC），并按档夹取 |
 
 > 关于"改完等级后功率值会不会自动变成 100"：不会，但原因不是"重建例程不会跑"。
 > 按档写 F/AC 默认值的 `0x810C` 位于整块重建链 `0x7EA2 → 0x7EA6 → … → 0x7EC2 → 0x8074 → 0x8086 → 0x810C` 上；
@@ -274,9 +278,9 @@ python3 power/power_cat_optimized.py -p /dev/ttyUSB0 set-class 100 --apply # 真
 ### 4.4 复核与回滚
 
 ```bash
-python3 power/power_cat_optimized.py -p /dev/ttyUSB0 read          # 等级应为 100W（改档后需先断电重开）
+python3 ../yaesu_toolkit/power.py --model ftdx10 -p /dev/ttyUSB0 show
 # 面板：菜单里 HF/50M 的 MAX POWER 区间应从 5-50 变成 5-100（可观察证据）
-python3 power/power_cat_optimized.py -p /dev/ttyUSB0 restore A_50W.json --apply   # 回滚
+# 回滚：用 GUI 的 FRAM 全表写回备份，或改回原档位/功率
 ```
 
 ---
@@ -293,43 +297,40 @@ python3 power/power_cat_optimized.py -p /dev/ttyUSB0 restore A_50W.json --apply 
 | 03 | 70M MAX POWER | 5 ~ 50 |
 | 04 | AM MAX POWER | 5 ~ 25 |
 
-```bash
-python3 power/power_cat_optimized.py -p /dev/ttyUSB0 ex-read --p1 4 --p2 4 --p3 1   # 读 HF MAX POWER
-python3 power/power_cat_optimized.py -p /dev/ttyUSB0 ex-set 100 --p1 4 --p2 4 --p3 1 --apply
+用 GUI 的“读取/写入 EX”功能，或手工发 CAT：
+
+```text
+EX040401100;     # HF MAX POWER = 100
 ```
 
-- 若 `ex-read` 回 `?;`，说明你这台机器的菜单编号不同：查手册 Table 2（MENU Chart）核对
+- 若 `EX` 回 `?;`，说明这台机器的菜单编号不同：查手册 Table 2（MENU Chart）核对
   P1/P2/P3，或干脆用面板菜单（结果一样）。
 - **`EX` 的这几项写的是 AC（MAX POWER）**，并且会被档位区间夹取，所以顺序必须是：
   先改等级 → 重启 → 再用 `EX`/菜单设 100。此时 F（RF POWER）若仍是 50W 档的 50，
   有效值仍只有 50；要同时抬高 F，用 `set-power`（或面板 RF POWER / `PCnnn;`）。
 - **RF POWER（F）不在 `EX` 的这几项里**：标准 CAT 的 `PCnnn;` 设置当前频段的 RF POWER，
-  面板 RF POWER 旋钮同理。本工具的 `set-rf`/`set-power` 用 SPW 直接写四个频段。
+  面板 RF POWER 旋钮同理。
 - 若用 `set-power`，档位与 RF POWER/MAX POWER 已一起写，不需要再走 `EX`。
 
 ---
 
-## 6. 脚本 `power/power_cat_optimized.py`
+## 6. 脚本 `../../yaesu_toolkit/power.py`
 
-> 完整用法（连接、命令详解、快照 v3、固定布局、故障排查）见
-> [`power_cat_使用说明.md`](power_cat_使用说明.md)。
+> 完整用法（连接、命令详解、固定布局、故障排查）见
+> [`power_cat_使用说明.md`](power_cat_使用说明.md)。旧的多功能
+> `power_cat_optimized.py` 已移除；FRAM 快照/恢复请用
+> `../cat/ftdx10_hidden_cat_gui.py`。
 
 ```bash
-python3 power/power_cat_optimized.py list                          # 地址表 + 档位区间表
-python3 power/power_cat_optimized.py -p /dev/ttyUSB0 read [--json]  # 一键读取
-python3 power/power_cat_optimized.py -p /dev/ttyUSB0 cap            # 读能力/区间
-python3 power/power_cat_optimized.py -p /dev/ttyUSB0 dump A.json --note "50W机"
-python3 power/power_cat_optimized.py diff A.json B.json
-python3 power/power_cat_optimized.py -p /dev/ttyUSB0 set-power 100 [--band am=25] [--ac auto|keep|N] [--apply]
-python3 power/power_cat_optimized.py -p /dev/ttyUSB0 set-class {100|50|20|10} [--apply]
-python3 power/power_cat_optimized.py -p /dev/ttyUSB0 set-rf hf=100 50m=100 70m=50 am=25 [--apply]
-python3 power/power_cat_optimized.py -p /dev/ttyUSB0 restore A.json [--apply]
-python3 power/power_cat_optimized.py -p /dev/ttyUSB0 ex-read [--p1 4 --p2 4 --p3 1]
-python3 power/power_cat_optimized.py -p /dev/ttyUSB0 ex-set 100 [--p1 4 --p2 4 --p3 1] [--apply]
+python3 ../yaesu_toolkit/power.py --model ftdx10 list
+python3 ../yaesu_toolkit/power.py --model ftdx10 -p /dev/ttyUSB0 probe
+python3 ../yaesu_toolkit/power.py --model ftdx10 -p /dev/ttyUSB0 show
+python3 ../yaesu_toolkit/power.py --model ftdx10 -p /dev/ttyUSB0 set-power 100 --apply
+python3 ../yaesu_toolkit/power.py --model ftdx10 -p /dev/ttyUSB0 set-class 100 --apply
 ```
 
 - 串口：USB 虚拟串口的 **Enhanced COM Port**（或后板 RS-232C），8N1 无流控；
-  波特率必须等于菜单 **08 CAT RATE**（出厂默认 9600，用 `-b` 指定）。
+  波特率必须等于菜单 **08 CAT RATE**（用 `-b` 指定，默认 9600）。
 - **默认 dry-run**，只打印计划/将发送的字节；加 `--apply` 才真正写。
 - 所有写入都是**读-改-写 + 写后回读校验**。
 - `set-power` = 自动选档 + 按档夹取 + 同步 RF POWER/MAX POWER；目标值 =
@@ -342,14 +343,14 @@ python3 power/power_cat_optimized.py -p /dev/ttyUSB0 ex-set 100 [--p1 4 --p2 4 -
 - 依赖：`pyserial`（`pip install pyserial`）。
 
 与 GUI 的分工：`../cat/ftdx10_hidden_cat_gui.py` 是**通用**隐藏命令工具（整片 FRAM 备份/恢复、
-PE 校准、终端等）；本脚本只做**功率语义**——解码/编码、两台机对照、功率参数的一键回滚。
+PE 参数均衡、终端等）；本脚本只做**功率语义**——解码/编码、两台机对照、功率参数的一键回滚。
 
 ---
 
 ## 7. 风险、局限与未验证项
 
 1. **来源是静态逆向**：`SP` 属于未公开服务命令，本文档与脚本**未在真机上执行过写操作**。
-   请先用只读命令（`read` / `dump` / `ex-read`）验证链路，再考虑写入。
+   请先用只读命令（`probe` / `show`）或 GUI 的 FRAM 读取验证链路，再考虑写入。
 2. **写坏 `FRAM[7]` 的后果**：配置位（尤其 bit3-4）异常可能导致功率行为异常，极端情况下无法进入正常工作状态。缓解：
    ① 一律读-改-写；② 先 `dump` 备份；③ 出错立即 `restore`。
    （若彻底写坏，最终保底仍是重刷官方固件——见 `../hardware/固件升级.md`。）
@@ -367,21 +368,18 @@ PE 校准、终端等）；本脚本只做**功率语义**——解码/编码、
 ## 附：一行命令版（照抄）
 
 ```bash
-# ① 备份（只读）
-python3 power/power_cat_optimized.py -p /dev/ttyUSB0 dump my_50W.json --note "原始50W"
+# ① 备份（只读）：用 GUI 导出完整 FRAM
+python3 cat/ftdx10_hidden_cat_gui.py --help
 
 # ② 一键：档位 + RF POWER（F）+ MAX POWER（AC），先 dry-run 看计划
-python3 power/power_cat_optimized.py -p /dev/ttyUSB0 set-power 100
-python3 power/power_cat_optimized.py -p /dev/ttyUSB0 set-power 100 --apply
+python3 ../yaesu_toolkit/power.py --model ftdx10 -p /dev/ttyUSB0 set-power 100
+python3 ../yaesu_toolkit/power.py --model ftdx10 -p /dev/ttyUSB0 set-power 100 --apply
 
 # ③ 整机断电重开（档位生效），然后复核
-python3 power/power_cat_optimized.py -p /dev/ttyUSB0 read
+python3 ../yaesu_toolkit/power.py --model ftdx10 -p /dev/ttyUSB0 show
 #    应显示 100W，HF/50M=100、70M=50、AM=25（RF POWER 与 MAX POWER 都是）
 
-# 回滚（同样断电重开）
-python3 power/power_cat_optimized.py -p /dev/ttyUSB0 restore my_50W.json --apply
+# 回滚（同样断电重开）：用 GUI 的 FRAM 全表写回备份
 ```
 
-> 旧的分步流程 `set-class 100 --apply` → 重启 → `set-rf ... --apply` → 再重启 仍然可用，
-> 但要多一次断电，而且 `set-rf`（旧名 `set-max`）只写 F；面板 RF POWER 也只写 F，
-> 面板 MAX POWER/`EX` 只写 AC。`set-power` 一次写全，优先用它。
+> `set-class` 只改档位；`set-power` 一次写档位、F、AC，优先用它。

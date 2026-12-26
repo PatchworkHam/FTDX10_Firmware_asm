@@ -17,7 +17,7 @@
 | `../power/patched/MAIN_V0115_M_mask100W.srec` | 成品 | 对应 S-record（738,410 B，MD5 `c1c0cb05519d990d56171e2773d1d178`） |
 | `../power/patched/srec_patch.py` | 工具 | S-record 字节补丁器（自动重算校验和） |
 | `../power/CAT功率修改方案.md` | 方案 CAT | **不刷固件**的备选方案：用未公开 CAT 命令 `SP` 的 `SPW/SPR` 改外部 FRAM（配置字节 `0x0007` + 各频段 RF POWER `0x0335–0x0338` / MAX POWER `0x046A–0x046D`），含两台机对照与回滚 |
-| `../power/power_cat_optimized.py` | 工具 | 方案 CAT 的 FTDX10 专用脚本（读/写/对照/回滚，默认 dry-run） |
+| `../../yaesu_toolkit/power.py` | 工具 | 方案 CAT 的 FTDX10 工具（`--model ftdx10`，默认 dry-run） |
 
 ---
 
@@ -36,17 +36,17 @@
 ## 快速自检
 
 ```bash
-# 在仓库根目录执行
+# 在 FTDX10_Firmware/ 下执行
 
-# h8.py 自动读取 hardware/files/disasm/main_disasm.txt
-python3 hardware/files/scripts/h8.py find 'and\.b\s+#0x18' 9999 | tail -1   # 应 12 处
+# h8.py 读取 hardware/files/disasm/main_disasm.txt
+python3 ../yaesu_toolkit/h8.py --disasm hardware/files/disasm/main_disasm.txt find 'and\.b\s+#0x18' 9999 | tail -1   # 应 12 处
 
 # 短接点/升级逻辑证据
-python3 hardware/files/scripts/h8.py show 0xa26 0xa60
+python3 ../yaesu_toolkit/h8.py --disasm hardware/files/disasm/main_disasm.txt show 0xa26 0xa60
 ```
 
 > 功率成品（`MAIN_V0115_M_mask100W.*`）复核见 `../power/README.md` 与
-> `../power/verify/`；完整流程见 `可复现分析过程.md`（§5–§6 为功率链；§7 为 EXP，§8 为升级）；补丁生成与校验见 `../power/功率解锁方案.md` §2。
+> `../power/`；完整流程见 `可复现分析过程.md`（§5–§6 为功率链；§7 为 EXP，§8 为升级）；补丁生成与校验见 `../power/功率解锁方案.md` §2。
 
 ---
 
@@ -57,7 +57,7 @@ python3 hardware/files/scripts/h8.py show 0xa26 0xa60
 | 目录 | 内容 |
 |---|---|
 | `files/disasm/` | MAIN（H8SX）、DISPLAY（ARM）完整反汇编清单 |
-| `files/scripts/` | 通用复现脚本 `h8.py`；功率专用复核脚本在 `../power/verify/` |
+| `files/scripts/` | 已移除；反汇编浏览器用 `../../yaesu_toolkit/h8.py` |
 | `files/evidence/` | 原理图/PCB 截图与 `p32.svg`（矢量原件）、网络表、配置点清单 `cfg_sites.txt` |
 | `files/reference/` | H8SX/1645、H8SX/1650、FTDX10 手册 |
 | `files/tools/` | 独立反汇编器 `objdump`（binutils 2.42, h8300） |

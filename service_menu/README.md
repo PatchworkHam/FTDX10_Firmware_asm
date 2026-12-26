@@ -1,5 +1,7 @@
 # 0xFFAB00 / FRAM 0x0344：服务菜单项目编号与 0x27A8 表
 
+> 相关分析脚本已并入仓库顶层 `yaesu_toolkit/`（模块：cat_tables.py --model ftdx10）；仓库上传后改用 git 引用。
+
 > 适用镜像：`decoded/firmware/FTDX10_MAIN_V0115.bin`（MAIN V01-15，SHA-256 `370986128f5f1fde1e65bed3ceecb98b88b1fcde9ab13ce2703b4d0b8e34feef`）。
 > 证据以固件地址/字节为准。
 
@@ -7,7 +9,7 @@
 
 - `README.md`：隐藏开机菜单（面板按键入口）、DISPLAY 侧隐藏界面（`testmode` 自检、`cli`/`root` 任务、触摸/按键诊断字符串）、服务菜单项目编号、`0x27A8` 10 B 项目表、`0x3324` 标签表、`0x1FE2` 校准映射与 `SPN` 语义。
 - `服务菜单项目表.csv`：294 项完整导出（含 `item_*` / `apply_*` 地址）。
-- `gen_service_table.py`：从固件生成上述 CSV。
+- CSV 由 `../yaesu_toolkit/cat_tables.py --model ftdx10` 从固件生成。
 
 ---
 
@@ -633,8 +635,8 @@ N=0x125 @0x4FC1: "3-245[T]  CART LIMIT 70"
 ## 10. 复现脚本
 
 ```bash
-# 生成完整 CSV（含 item/apply 地址）
-python3 service_menu/gen_service_table.py
+# 在 FTDX10_Firmware/ 下重新生成完整 CSV
+python3 ../yaesu_toolkit/cat_tables.py --model ftdx10
 
 # 或只打印每项的关键字段
 python3 - <<'PY'

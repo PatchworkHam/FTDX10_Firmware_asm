@@ -1,5 +1,7 @@
 # `TS/` — TS 波段方案、5 MHz 发射与最大范围
 
+> 相关分析脚本已并入仓库顶层 `yaesu_toolkit/`（模块：ts.py --model ftdx10）；仓库上传后改用 git 引用。
+
 > 对象：`decoded/firmware/FTDX10_MAIN_V0115.bin`（MAIN V01-15，2024-02-16）。
 > 固件代码地址 = **文件偏移**；FRAM 地址写作 `FRAM[...]`；RAM 地址为 H8SX 运行时地址。
 > 所有结论都给出可复核地址。本文与脚本**尚未实机验证**。
@@ -9,8 +11,8 @@
 | 文件 | 内容 |
 |---|---|
 | [`TS频段表与5MHz发射.md`](TS频段表与5MHz发射.md) | 完整研究：TS 存储/选择器、8 张表逐段解析、5 MHz 预设、5 MHz 开启方法、最大范围对比、证据与置信度 |
-| [`yaesu_ts_cat.py`](yaesu_ts_cat.py) | CAT `SPR/SPW` 读写 `FRAM[0x0007]` 的 TS/EXP 工具（读、预览、写入、回读、离线查表） |
-| [`使用说明.md`](使用说明.md) | 脚本用法、修改点、风险与实机验证步骤 |
+| [`../../yaesu_toolkit/ts.py`](../../yaesu_toolkit/ts.py) | CAT `SPR/SPW` 读写 `FRAM[0x0007]` 的 TS/EXP 工具（`--model ftdx10`，读、预览、写入、回读、离线查表） |
+| [`使用说明.md`](使用说明.md) | 修改点、风险与实机验证步骤 |
 
 ## 一页结论
 
@@ -31,16 +33,16 @@
 
 ```bash
 # 离线查看全部 TS 表（不连设备）
-python3 TS/yaesu_ts_cat.py --table all
+python3 ../yaesu_toolkit/ts.py --model ftdx10 list
 
 # 只读当前 TS/EXP/PWR 与覆盖
-python3 TS/yaesu_ts_cat.py -p /dev/ttyUSB0 --read
+python3 ../yaesu_toolkit/ts.py --model ftdx10 -p /dev/ttyUSB0 show
 
 # 预览改成 TS=2（默认不写）
-python3 TS/yaesu_ts_cat.py -p /dev/ttyUSB0 --ts 2
+python3 ../yaesu_toolkit/ts.py --model ftdx10 -p /dev/ttyUSB0 set --ts 2
 
 # 实际写入并回读
-python3 TS/yaesu_ts_cat.py -p /dev/ttyUSB0 --ts 2 --apply
+python3 ../yaesu_toolkit/ts.py --model ftdx10 -p /dev/ttyUSB0 set --ts 2 --apply
 ```
 
 改完必须**整机断电重启**（不要用 `ZZPE001001;` 代替——它等价于 ALL RESET，会重写 400B 用户设置并应用 JP1006）。

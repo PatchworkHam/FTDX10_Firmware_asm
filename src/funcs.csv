@@ -1,0 +1,1399 @@
+# 函数清单: 已实现函数的地址/名称/长度/源文件 (tests/fullimage.py 按此构建)
+# addr,size,name,source,status,comment,span
+addr,size,name,source,status,comment,span
+0x000400,0x4,isr_default,sources/asm/misc.s,ok,默认/未使用中断处理,0x4
+0x000404,0,isr_65,,todo,中断向量 65,0x1EC
+0x0005F0,0,isr_67,,todo,中断向量 67,0x15A
+0x00074A,0,isr_81,,todo,中断向量 81,0xA
+0x000754,0,reset_entry,,todo,复位入口 (向量 0),0x172
+0x0008C6,0,boot_check_update_mode,,todo,启动: 检查升级/正常模式,0x38
+0x0008FE,0xA,boot_enter_normal_mode,sources/boot.c,ok,启动: 进入正常模式,0xA
+0x000908,0,boot_request_reset,,todo,启动: 请求复位,0xE
+0x000916,0,boot_clear_reset,,todo,启动: 清除复位请求,0xE
+0x000924,0,boot_port_init,,todo,启动: I/O 端口初始化,0x50
+0x000974,0,boot_read_panel_id,,todo,启动: 读取面板/机型 ID,0x1E
+0x0009A8,0,boot_clear_ram,,todo,启动: 清零 RAM 区,0x48
+0x0009F0,0,delay_short,,todo,延时: 短,0x8
+0x0009F8,0,delay_medium,,todo,延时: 中,0x8
+0x000A00,0,delay_long,,todo,延时: 长,0x8
+0x000A08,0,delay_xlong,,todo,延时: 超长,0x8
+0x000A10,0,delay_tick,,todo,延时: 基本节拍,0x16
+0x000A26,0,config_byte_write,,todo,写配置字节对 (0xFF2006/07),0x12
+0x000A38,0,config_byte_read,,todo,读配置字节对 (0xFF2006/07),0x28
+0x000A60,0,delay_loop,,todo,延时循环,0x16
+0x000A76,0,delay_fn_000A76,,todo,"调用 boot_fn_0173F6, delay_long; I/O 0xFF23D7, 0xFFFBA3",0x1C
+0x000A92,0,boot_interrupt_init,,todo,启动: 中断控制器初始化,0x24
+0x000AB6,0,boot_fn_000AB6,,todo,"调用 boot_fn_0173F6, delay_long, boot_fn_0173F6, delay_long ...; I/O 0xFF23D7, 0xFFFBA3",0x48
+0x000AFE,0,boot_fn_000AFE,,todo,"I/O 0xFF2008, 0xFF2007",0x54
+0x000B52,0,isr_fn_000B52,,todo,"I/O 0xFFFDC8, 0xFFFDC9, 0xFFFDCA, 0xFFFDCB ...",0x54
+0x000BA6,0,reset_fn_000BA6,,todo,"I/O 0xFFFFC1, 0xFFFFC5, 0xFFFFC8, 0xFFFFCA ...",0x11C
+0x001052,0xC8,task_tx_ptt_sequence,sources/asm/task.s,ok,周期任务: 发射/PTT 时序,0xC8
+0x00111A,0,isr_66,,todo,中断向量 66,0x1E
+0x001138,0,system_restart,,todo,系统重启/休眠,0xC6
+0x0011FE,0,restart_delay,,todo,重启前延时 (0xFFEE56),0x3A
+0x001238,0,tx_enable_path,,todo,发射使能通路 (0xFF200C/0xFFFBA4),0xE6
+0x00131E,0,sync_wait_handshake,,todo,等待同步握手 (0xFFFFF4/F5),0x54
+0x001372,0x12,task_fn_001372,sources/task.c,ok,显示清除步骤 (自动生成),0x12
+0x001384,0x10,panel_latch_update,sources/misc.c,ok,面板锁存更新 (0xFF201F),0x10
+0x001394,0,boot_settings_load,,todo,启动: 设置装载,0x2E
+0x0013C2,0,settings_version_check,,todo,设置版本检查,0x38
+0x0013FA,0,cat_fn_0013FA,,todo,"调用 jump_table_dispatch, jump_table_dispatch, cat_fn_001562, jump_table_dispatch; I/O 0xFF2003, 0xFF2000, 0xFF2002, 0xFF2062",0x108
+0x001502,0,power_split_config,,todo,启动: 拆分 TS/PWR 配置,0x38
+0x00153A,0,power_split_config_2,,todo,启动: 拆分 TS/PWR 配置 (续),0x28
+0x001562,0xE,cat_fn_001562,sources/cat.c,ok,调用 service_fn_002680; I/O 0xFF2020,0xE
+0x001570,0xA,settings_reinit,sources/misc.c,ok,设置重初始化,0xA
+0x0015C2,0,cat_fn_0015C2,,todo,"I/O 0xFF2013, 0xFFAB00, 0xFFAB02",0x60
+0x001622,0x6,service_item_access,sources/misc.c,ok,服务菜单项访问,0x6
+0x001628,0x6,panel_fn_001628,sources/misc.c,ok,调用 unclassified_00218A,0x6
+0x00162E,0,task_fn_00162E,,todo,"调用 cat_fn_03D1B6, cat_fn_001FE2; I/O 0xFFAB00, 0xFF2432",0x34
+0x001662,0,cat_fn_001662,,todo,"调用 cat_fn_001FE2, cat_fn_03D1B6; I/O 0xFF2428, 0xFFAAAF, 0xFF242F, 0xFFAAB0 ...",0x9C
+0x001F02,0xA,alc_fn_001F02,sources/asm/misc.s,ok,I/O 0xFFA94B,0xA
+0x001F32,0,task_fn_001F32,,todo,"I/O 0xFF2020, 0xFFAB00",0x1E
+0x001F50,0,cat_fn_001F50,,todo,"I/O 0xFF2020, 0xFFAB00",0x2A
+0x001F7A,0,task_fn_001F7A,,todo,调用 cat_fn_001FE2; I/O 0xFF2020,0x1E
+0x001F98,0,task_fn_001F98,,todo,调用 cat_fn_001FE2; I/O 0xFF2020,0x22
+0x001FBA,0,task_fn_001FBA,,todo,调用 cat_fn_001FE2; I/O 0xFF2020,0x28
+0x001FE2,0,cat_fn_001FE2,,todo,I/O 0xFFAB00,0x1A8
+0x00218A,0,system_fn_00218A,,todo,"调用 cat_fn_035A22, cat_fn_001FE2; I/O 0xFFAB00, 0xFF2013, 0xFF200E",0x4F6
+0x002680,0,service_fn_002680,,todo,"调用 service_fn_00A0C2, service_fn_00A0C2, service_fn_012980, display_state_save ...; I/O 0xFFAB00, 0xFF2012, 0xFFAAC6, 0xFF2070 ...",0x128
+0x004FDA,0,isr_88,,todo,中断向量 88,0x132
+0x005230,0,task_fn_005230,,todo,"I/O 0xFF203F, 0xFF2030, 0xFF2020",0x46
+0x005276,0,cat_fn_005276,,todo,"I/O 0xFF203F, 0xFF2030",0x28
+0x00529E,0,cat_fn_00529E,,todo,叶子函数,0xA
+0x0052A8,0,task_fn_0052A8,,todo,叶子函数,0xA
+0x0052B2,0,task_fn_0052B2,,todo,I/O 0xFF2030,0x14
+0x0052C6,0,cat_fn_0052C6,,todo,I/O 0xFF2030,0x14
+0x0052DA,0,cat_fn_0052DA,,todo,I/O 0xFF2030,0x16
+0x0052F0,0,cat_fn_0052F0,,todo,叶子函数,0xA
+0x0052FA,0,cat_fn_0052FA,,todo,叶子函数,0xA
+0x005304,0,cat_fn_005304,,todo,I/O 0xFF203F,0x24
+0x005328,0,task_fn_005328,,todo,"调用 task_fn_00E7E6, task_fn_00E7F0, task_fn_03C0B4, task_fn_0055C8; I/O 0xFF203F, 0xFF2439, 0xFF246A, 0xFF203E ...",0x138
+0x005460,0,task_fn_005460,,todo,"I/O 0xFF246B, 0xFF246C, 0xFF246D, 0xFFFFC5 ...",0x32
+0x005492,0,task_fn_005492,,todo,"I/O 0xFF203F, 0xFF203E",0x28
+0x0054BA,0,task_fn_0054BA,,todo,"I/O 0xFF246B, 0xFF246C",0x12
+0x0054CC,0,task_fn_0054CC,,todo,"I/O 0xFF203F, 0xFF2469, 0xFF2392, 0xFF203E ...",0x78
+0x005544,0,task_fn_005544,,todo,"调用 task_fn_0055C8, task_fn_005492; I/O 0xFF203E, 0xFF2468, 0xFF2439, 0xFF246A ...",0x84
+0x0055C8,0,task_fn_0055C8,,todo,"调用 task_fn_0054BA, task_fn_005460; I/O 0xFF203F, 0xFF2466, 0xFF245E, 0xFF245C ...",0x7C
+0x0058A2,0xA,task_alc_meter,sources/task.c,ok,周期任务: ALC/表头,0xA
+0x0058AC,0,alc_meter_reset,,todo,ALC 表头复位,0x3CC
+0x005C78,0,boot_fn_005C78,,todo,调用 boot_fn_005CA4,0x16
+0x005C8E,0,alc_meter_apply,,todo,ALC 表头输出,0x16
+0x005CA4,0,boot_fn_005CA4,,todo,"调用 boot_fn_03504A, task_fn_0350EE, task_fn_0350EE, task_fn_0350EE ...; I/O 0xFF989E, 0xFF989F, 0xFF98A0",0x28
+0x005CCC,0x30,task_audio_dsp,sources/task.c,ok,周期任务: 音频/DSP,0x30
+0x005CFC,0,audio_chain_update,,todo,音频链路更新,0x112
+0x005E0E,0,audio_chain_output,,todo,音频链路输出,0x90
+0x005E9E,0,audio_fn_005E9E,,todo,"I/O 0xFF2583, 0xFF2584",0x6A
+0x005F0A,0,boot_audio_init,,todo,启动: 音频初始化,0x7A
+0x005F8C,0,boot_fn_005F8C,,todo,调用 boot_fn_005FA2; I/O 0xFFFF82,0x16
+0x005FA2,0,boot_fn_005FA2,,todo,"调用 boot_fn_035C3E, boot_fn_035C3E, boot_fn_035C3E; I/O 0xFFFF82, 0xFFFF80, 0xFFFF81, 0xFFFF84 ...",0x3E
+0x005FE0,0,task_fn_005FE0,,todo,"调用 audio_fn_005E9E, audio_fn_005E9E; I/O 0xFF206E, 0xFFABE3, 0xFF2029, 0xFF26BE ...",0x74
+0x006054,0,audio_chain_step1,,todo,音频链路步骤 1,0x42
+0x006096,0,audio_chain_step2,,todo,音频链路步骤 2,0x52
+0x0060E8,0,audio_fn_0060E8,,todo,调用 audio_fn_006104; I/O 0xFF2576,0x10
+0x0060F8,0,isr_fn_0060F8,,todo,调用 audio_fn_006104; I/O 0xFF2576,0xC
+0x006104,0,audio_fn_006104,,todo,"调用 audio_fn_006116; I/O 0xFF2576, 0xFF2578",0x12
+0x006116,0,audio_fn_006116,,todo,叶子函数,0x10
+0x006146,0,audio_chain_step3,,todo,音频链路步骤 3,0x4C
+0x006192,0,audio_chain_step5,,todo,音频链路步骤 5,0x16C
+0x0062FE,0,audio_fn_0062FE,,todo,叶子函数,0x6
+0x006304,0,audio_fn_006304,,todo,叶子函数,0x6
+0x00680A,0,task_fn_00680A,,todo,"调用 display_prepare, jump_table_dispatch, task_fn_00690E, audio_fn_005E9E; I/O 0xFF206C, 0xFF257B",0x60
+0x00690E,0,task_fn_00690E,,todo,"I/O 0xFF207D, 0xFF2070, 0xFF207C",0x1C
+0x00692A,0,system_fn_00692A,,todo,"I/O 0xFF207D, 0xFF2070, 0xFF207C",0x1C
+0x006974,0,system_fn_006974,,todo,"I/O 0xFF2087, 0xFF2070, 0xFF2086",0x1C
+0x0069BA,0,system_fn_0069BA,,todo,"I/O 0xFF2091, 0xFF2070, 0xFF2090",0x1C
+0x0069D6,0,system_fn_0069D6,,todo,"I/O 0xFF209B, 0xFF2070, 0xFF209A",0x1C
+0x0069F2,0,system_fn_0069F2,,todo,I/O 0xFF2070,0x10
+0x006A06,0,system_fn_006A06,,todo,I/O 0xFF2070,0x10
+0x006A1A,0,system_fn_006A1A,,todo,调用 unclassified_006A2A,0x10
+0x006A2A,0,system_fn_006A2A,,todo,"调用 jump_table_dispatch, task_fn_00690E; I/O 0xFF206C",0x4A
+0x006ACE,0,cat_fn_006ACE,,todo,"调用 jump_table_dispatch, task_fn_00690E; I/O 0xFF206C",0x44
+0x006C3A,0,task_fn_006C3A,,todo,"调用 menu_mode_is_group_a, audio_fn_005E9E; I/O 0xFF200D, 0xFF2072, 0xFF2582",0x3E
+0x006C78,0,task_fn_006C78,,todo,"调用 task_fn_00ABA4, audio_fn_005E9E; I/O 0xFF2080, 0xFF2439, 0xFFAAFE, 0xFFAC25 ...",0x6C
+0x006CEA,0,task_fn_006CEA,,todo,"调用 task_fn_00ABA4, alc_fn_00C7B6, task_fn_00C828, audio_fn_005E9E ...; I/O 0xFF200D, 0xFF2080, 0xFF26C2, 0xFF2029 ...",0x7E
+0x006D6E,0,audio_fn_006D6E,,todo,"调用 cat_fn_00AB88; I/O 0xFFAB06, 0xFF2029, 0xFF2016",0xA2
+0x006E10,0,audio_fn_006E10,,todo,"调用 display_mode_index, display_mode_classify, jump_table_dispatch, audio_fn_006D6E ...; I/O 0xFF2015, 0xFFABCB, 0xFFAAC1, 0xFF2030 ...",0x1DE
+0x006FEE,0,audio_chain_step4,,todo,音频链路步骤 4,0x2A
+0x007018,0,audio_chain_config,,todo,音频链路配置,0xD8
+0x0070F0,0,audio_fn_0070F0,,todo,"调用 audio_fn_00E2E0, menu_mode_is_group_a",0x14
+0x007104,0,audio_chain_init,,todo,音频链路初始化,0xB8
+0x007222,0,task_fn_007222,,todo,"调用 display_mode_index, audio_fn_005E9E; I/O 0xFF200D, 0xFFAAC0, 0xFF26BA",0x4A
+0x00729C,0,task_fn_00729C,,todo,"调用 display_mode_index, audio_fn_005E9E; I/O 0xFF200D, 0xFFAAC0, 0xFF26BB",0x4A
+0x007316,0,task_fn_007316,,todo,"调用 display_mode_index, audio_fn_005E9E; I/O 0xFF200D, 0xFFAAC0, 0xFF26BC",0x50
+0x007366,0,task_fn_007366,,todo,"调用 display_mode_index, audio_fn_005E9E; I/O 0xFF200D, 0xFFAAC0, 0xFF26BD",0x50
+0x0073B6,0,task_fn_0073B6,,todo,"调用 audio_fn_005E9E; I/O 0xFF22FE, 0xFF200E, 0xFF2302",0x32
+0x0073E8,0,task_fn_0073E8,,todo,"调用 display_mode_index, display_mode_classify, task_fn_00744E, audio_fn_005E9E; I/O 0xFF200D, 0xFF2046, 0xFF256A, 0xFF256B",0x5A
+0x00744E,0,task_fn_00744E,,todo,I/O 0xFFABC0,0x1A
+0x007468,0,task_fn_007468,,todo,"调用 display_mode_index, display_mode_classify, jump_table_dispatch, audio_fn_005E9E; I/O 0xFF2029, 0xFFABA6, 0xFFAAC0, 0xFFAC1B ...",0xE0
+0x007552,0,task_fn_007552,,todo,"调用 audio_fn_005E9E, audio_fn_005E9E, audio_fn_005E9E; I/O 0xFF2029, 0xFF206F, 0xFF20B2",0x70
+0x0075C2,0,task_fn_0075C2,,todo,"调用 menu_mode_is_group_a, audio_fn_005E9E, audio_fn_005E9E; I/O 0xFF2070, 0xFF256C, 0xFF2029, 0xFF201A ...",0xC2
+0x007684,0,task_fn_007684,,todo,"调用 menu_mode_is_group_a, audio_fn_005E9E; I/O 0xFFA972, 0xFF2366, 0xFFA973, 0xFF256E ...",0x54
+0x0076D8,0,task_fn_0076D8,,todo,"调用 task_fn_012ABA, audio_fn_005E9E, display_mode_index, display_mode_classify ...; I/O 0xFF2046, 0xFF2027, 0xFF2022, 0xFF256F ...",0x1C2
+0x00792A,0,task_fn_00792A,,todo,"调用 task_fn_00795C, audio_fn_005E9E; I/O 0xFF200D, 0xFF2570",0x32
+0x00795C,0,task_fn_00795C,,todo,"调用 display_mode_index, jump_table_dispatch; I/O 0xFF2077",0x48
+0x0079DA,0,task_fn_0079DA,,todo,"调用 task_fn_0079F6, audio_fn_005E9E; I/O 0xFF255E",0x1C
+0x0079F6,0,task_fn_0079F6,,todo,"调用 menu_mode_is_group_a, alc_fn_00C34A, task_fn_00C3BC; I/O 0xFFABA7",0x26
+0x007A1C,0,task_fn_007A1C,,todo,"调用 display_mode_index, display_mode_classify, audio_fn_005E9E; I/O 0xFF2439, 0xFF2571",0x32
+0x007A4E,0,task_fn_007A4E,,todo,"调用 task_fn_00AC2E, audio_fn_005E9E; I/O 0xFF2015, 0xFF2029, 0xFF2572",0x44
+0x007A92,0,task_fn_007A92,,todo,"调用 display_mode_index, display_mode_classify, jump_table_dispatch, audio_fn_005E9E; I/O 0xFF2564",0xA0
+0x007B32,0,isr_146,,todo,中断向量 146,0x4A
+0x007B7C,0,isr_144,,todo,中断向量 144,0x22
+0x007B9E,0,isr_145,,todo,中断向量 145,0xA4
+0x007C42,0,isr_fn_007C42,,todo,"调用 isr_fn_0060F8; I/O 0xFF26B4, 0xFF2573, 0xFF200A, 0xFF200F ...",0xC2
+0x007D04,0,boot_clock_init,,todo,启动: 时钟/总线初始化,0x46
+0x007D4A,0,boot_fn_007D4A,,todo,"调用 boot_fn_000AFE, boot_fn_007E2E, settings_save_block1; I/O 0xFFABE8, 0xFFAC23, 0xFFAC2A, 0xFFAAC0 ...",0xA2
+0x007DEC,0,cat_fn_007DEC,,todo,"调用 cat_fn_009FF8, cat_fn_009FF8; I/O 0xFF2012, 0xFF200D",0x42
+0x007E2E,0,boot_fn_007E2E,,todo,"调用 boot_fn_00A4E2, boot_fn_008F7E, boot_fn_008FA6, boot_fn_00A4E2 ...",0x4C
+0x007E7A,0,boot_fn_007E7A,,todo,"调用 boot_fn_00A4E2, settings_write_config",0x2C
+0x007EA6,0x2A,boot_fn_007EA6,sources/boot.c,ok,"调用 boot_fn_008436, boot_fn_008A8C, boot_fn_008B3E, boot_fn_008C02 ...",0x2A
+0x007ED0,0,cat_fn_007ED0,,todo,叶子函数,0x1C
+0x008074,0,boot_fn_008074,,todo,调用 boot_fn_00A5C2,0x12
+0x008086,0xE,system_fn_008086,sources/misc.c,ok,"调用 unclassified_00810C, unclassified_0080E4, unclassified_0080C0",0xE
+0x0080AC,0,system_fn_0080AC,,todo,I/O 0xFF2007,0x14
+0x0080C0,0,system_fn_0080C0,,todo,"调用 unclassified_01BE52, fram_write_word; I/O 0xFFABCB",0x24
+0x0080E4,0,system_fn_0080E4,,todo,"调用 system_fn_0080AC, fram_write_word; I/O 0xFFABBA",0x28
+0x00810C,0,system_fn_00810C,,todo,"调用 fram_write_word, fram_write_word, fram_write_word, fram_write_word ...; I/O 0xFF2007, 0xFFAAF1, 0xFFAAF2, 0xFFAAF3 ...",0x19A
+0x008436,0,boot_fn_008436,,todo,"调用 boot_fn_00856E, boot_fn_00856E, boot_fn_00856E, boot_fn_00856E ...",0x9E
+0x0084D4,0,system_fn_0084D4,,todo,"调用 boot_fn_008580, fram_write_word, fram_write_word, fram_write_word ...; I/O 0xFF2007",0x9A
+0x00856E,0,boot_fn_00856E,,todo,调用 boot_fn_008580,0x12
+0x008580,0,boot_fn_008580,,todo,"调用 fram_write_word, fram_write_word, fram_write_word, fram_write_word ...; I/O 0xFF2007",0x1FA
+0x00877A,0,cat_fn_00877A,,todo,"调用 cat_fn_035AB8, cat_fn_035AB8, cat_fn_035AB8, cat_fn_035AB8 ...; I/O 0xFF2007",0x74
+0x008A8C,0,boot_fn_008A8C,,todo,调用 boot_fn_00A5C2,0x1A
+0x008B3E,0,boot_fn_008B3E,,todo,"调用 boot_fn_00A5C2, boot_fn_00A5C2",0x28
+0x008C02,0,boot_fn_008C02,,todo,调用 boot_fn_008C0A,0x8
+0x008C0A,0,boot_fn_008C0A,,todo,"调用 boot_fn_00A5C2, boot_fn_00A5C2",0x24
+0x008CC4,0,boot_fn_008CC4,,todo,调用 fram_write_word,0x14
+0x008CD8,0,boot_fn_008CD8,,todo,调用 boot_fn_00A5C2,0x14
+0x008D20,0,isr_fn_008D20,,todo,"调用 boot_fn_00A5C2; I/O 0xFF200C, 0xFFAAC6, 0xFFAAC0",0x40
+0x008D60,0,boot_fn_008D60,,todo,"调用 boot_fn_00A4E2; I/O 0xFFAAC6, 0xFFAAC0",0x2E
+0x008D8E,0,boot_fn_008D8E,,todo,"调用 boot_fn_011C18, boot_fn_00A4E2; I/O 0xFF98B1",0x22
+0x008DB0,0,cat_fn_008DB0,,todo,"调用 boot_fn_011C18, boot_fn_00A5C2; I/O 0xFF2110, 0xFFAAC0, 0xFF216A, 0xFF98AC",0x3E
+0x008DEE,0,boot_fn_008DEE,,todo,调用 boot_fn_00A5C2,0x14
+0x008E50,0,settings_fn_008E50,,todo,"调用 settings_fn_008EA4, config_byte_read",0xC
+0x008E86,0,cat_fn_008E86,,todo,叶子函数,0x6
+0x008E8C,0,boot_fn_008E8C,,todo,"调用 fram_write_word, fram_write_word",0x12
+0x008E9E,0,cat_fn_008E9E,,todo,叶子函数,0x6
+0x008EA4,0,settings_fn_008EA4,,todo,"调用 fram_write_word, fram_write_word",0x12
+0x008EB6,0,boot_fn_008EB6,,todo,叶子函数,0x6
+0x008EBC,0,boot_fn_008EBC,,todo,"调用 fram_read_word, fram_read_word, fram_read_word, fram_read_word",0x34
+0x008EF0,0,cat_fn_008EF0,,todo,"调用 cat_fn_008E9E, boot_fn_00A5C2, cat_fn_008E86",0x1C
+0x008F0C,0,settings_read_config,,todo,读配置字节对,0x12
+0x008F1E,0,settings_write_config,,todo,写配置字节对,0x1A
+0x008F38,0,boot_fn_008F38,,todo,"调用 fram_read_word, fram_read_word; I/O 0xFF2004",0x22
+0x008F5A,0,boot_fn_008F5A,,todo,调用 fram_write_word; I/O 0xFF2004,0x10
+0x008F6A,0,settings_save_block0,,todo,设置块 0 保存 (RAM->FRAM),0x14
+0x008F7E,0,boot_fn_008F7E,,todo,调用 boot_fn_00A4E2,0x14
+0x008F92,0,settings_save_block1,,todo,设置块 1 保存 (RAM->FRAM),0x14
+0x008FA6,0,boot_fn_008FA6,,todo,调用 boot_fn_00A4E2,0x14
+0x008FBA,0,cat_fn_008FBA,,todo,调用 boot_fn_00A5C2; I/O 0xFF201F,0x1C
+0x008FD6,0,cat_fn_008FD6,,todo,I/O 0xFFA934,0x1C
+0x008FF2,0,cat_fn_008FF2,,todo,"调用 fram_read_word, boot_fn_00A4E2",0x4E
+0x009040,0,cat_fn_009040,,todo,"调用 fram_write_word, boot_fn_00A5C2; I/O 0xFFA934",0x50
+0x009090,0,cat_fn_009090,,todo,调用 boot_fn_00A4E2; I/O 0xFFA934,0x1E
+0x0090AE,0,cat_fn_0090AE,,todo,调用 boot_fn_00A4E2,0x14
+0x0090C2,0,cat_fn_0090C2,,todo,调用 boot_fn_00A5C2; I/O 0xFFA934,0x1E
+0x0090F4,0,cat_fn_0090F4,,todo,调用 boot_fn_00A4E2; I/O 0xFFA934,0x1E
+0x009112,0,cat_fn_009112,,todo,调用 boot_fn_00A4E2,0x14
+0x009126,0,cat_fn_009126,,todo,调用 boot_fn_00A5C2; I/O 0xFFA934,0x1E
+0x009158,0,cat_fn_009158,,todo,调用 boot_fn_00A5C2,0x14
+0x00916C,0,cat_fn_00916C,,todo,叶子函数,0xC
+0x009178,0,cat_fn_009178,,todo,叶子函数,0xC
+0x009184,0,cat_fn_009184,,todo,叶子函数,0xC
+0x009190,0,cat_fn_009190,,todo,叶子函数,0xC
+0x00919C,0,isr_fn_00919C,,todo,叶子函数,0xC
+0x0091DA,0,cat_fn_0091DA,,todo,叶子函数,0xE
+0x009282,0,cat_fn_009282,,todo,叶子函数,0xE
+0x0092AC,0,cat_fn_0092AC,,todo,叶子函数,0xE
+0x0092BA,0,cat_fn_0092BA,,todo,叶子函数,0xE
+0x00930E,0,cat_fn_00930E,,todo,叶子函数,0xE
+0x00931C,0,menu_fn_00931C,,todo,叶子函数,0xE
+0x00932A,0,cat_fn_00932A,,todo,叶子函数,0xE
+0x009338,0,cat_fn_009338,,todo,叶子函数,0xE
+0x009346,0,cat_fn_009346,,todo,叶子函数,0xE
+0x009354,0,cat_fn_009354,,todo,叶子函数,0xE
+0x00939A,0,cat_fn_00939A,,todo,叶子函数,0xE
+0x0093A8,0,system_fn_0093A8,,todo,叶子函数,0xE
+0x0093B6,0,cat_fn_0093B6,,todo,叶子函数,0xE
+0x009418,0,cat_fn_009418,,todo,叶子函数,0xE
+0x009434,0,cat_fn_009434,,todo,叶子函数,0xE
+0x009488,0,cat_fn_009488,,todo,叶子函数,0xE
+0x0096C6,0,cat_fn_0096C6,,todo,调用 fram_write_word; I/O 0xFFAC1A,0x10
+0x0096D6,0,cat_fn_0096D6,,todo,调用 fram_write_word; I/O 0xFFAC20,0x10
+0x0096E6,0,cat_fn_0096E6,,todo,调用 fram_write_word; I/O 0xFFABCC,0x10
+0x0096F6,0,isr_fn_0096F6,,todo,"调用 display_prepare_clear, isr_fn_00A71A, isr_fn_009718, display_prepare_set ...",0x22
+0x009718,0,isr_fn_009718,,todo,"I/O 0xFF2009, 0xFFAABD, 0xFFAABC",0x40
+0x009758,0,isr_fn_009758,,todo,"调用 cat_fn_009FC6, isr_fn_0097DA, cat_fn_009158, cat_fn_009FC6 ...; I/O 0xFF2009, 0xFFAABF, 0xFFAABE, 0xFFAABD",0x74
+0x0097DA,0,isr_fn_0097DA,,todo,叶子函数,0x6
+0x0097E0,0,isr_fn_0097E0,,todo,"调用 fram_write_word, boot_fn_00A5C2; I/O 0xFF206C",0x24
+0x009804,0,cat_fn_009804,,todo,I/O 0xFF206C,0xC
+0x009810,0,cat_fn_009810,,todo,I/O 0xFF206D,0xC
+0x009828,0,cat_fn_009828,,todo,I/O 0xFF206F,0xC
+0x009834,0,cat_fn_009834,,todo,I/O 0xFF2070,0xC
+0x009840,0,cat_fn_009840,,todo,I/O 0xFF2071,0xC
+0x00984C,0,power_fn_00984C,,todo,I/O 0xFF2072,0xC
+0x00987C,0,cat_fn_00987C,,todo,I/O 0xFF2076,0xC
+0x009888,0,cat_fn_009888,,todo,I/O 0xFF2077,0xC
+0x009894,0,cat_fn_009894,,todo,I/O 0xFF2080,0xC
+0x0098A0,0,system_fn_0098A0,,todo,I/O 0xFF2081,0xC
+0x0098B8,0,system_fn_0098B8,,todo,I/O 0xFF208B,0xA
+0x0098CC,0,system_fn_0098CC,,todo,I/O 0xFF2095,0xA
+0x0098E0,0,system_fn_0098E0,,todo,"调用 cat_fn_009D9C, isr_fn_009AF4, isr_fn_009C94, fram_write_word; I/O 0xFF209F, 0xFF2012, 0xFFAABD, 0xFFAABC ...",0xF4
+0x0099D4,0,cat_fn_0099D4,,todo,"调用 isr_fn_008D20, cat_fn_009D54, cat_fn_009158, cat_fn_009D5A ...; I/O 0xFF2012, 0xFF2009, 0xFFAABD, 0xFFAABC ...",0xEE
+0x009AC2,0x6,cat_fn_009AC2,sources/cat.c,ok,调用 isr_fn_009AC8,0x6
+0x009AC8,0,isr_fn_009AC8,,todo,"调用 isr_fn_009AF4, isr_fn_009C8C; I/O 0xFF2012, 0xFFAAC3",0x2C
+0x009AF4,0,isr_fn_009AF4,,todo,"调用 isr_fn_009B30, isr_fn_00919C; I/O 0xFF2012, 0xFFAAC6",0x3C
+0x009B30,0,isr_fn_009B30,,todo,"调用 cat_fn_0336DE, cat_fn_0336DE, cat_fn_0336DE; I/O 0xFF2019, 0xFFAAC0, 0xFFAAC7",0x8C
+0x009C8C,0,isr_fn_009C8C,,todo,调用 isr_fn_009C94,0x8
+0x009C94,0,isr_fn_009C94,,todo,"I/O 0xFF2012, 0xFFAAC6, 0xFFAAC8, 0xFFAAC9 ...",0xC0
+0x009D54,0,cat_fn_009D54,,todo,叶子函数,0x6
+0x009D5A,0,cat_fn_009D5A,,todo,叶子函数,0x4
+0x009D5E,0,cat_fn_009D5E,,todo,调用 boot_fn_00A5C2,0x12
+0x009D70,0,cat_fn_009D70,,todo,"调用 cat_fn_009D9C, cat_fn_009D5E, cat_fn_0110C8, cat_fn_009F24 ...",0x2C
+0x009D9C,0x4,cat_fn_009D9C,sources/asm/cat.s,ok,调用 cat_fn_00A2F2,0x4
+0x009DA0,0,system_fn_009DA0,,todo,叶子函数,0xC
+0x009DE8,0,cat_fn_009DE8,,todo,叶子函数,0xE
+0x009DF6,0,cat_fn_009DF6,,todo,调用 boot_fn_00A5C2,0x14
+0x009E0A,0,cat_fn_009E0A,,todo,调用 fram_write_word; I/O 0xFFAC4E,0x10
+0x009E1A,0,cat_fn_009E1A,,todo,调用 boot_fn_00A5C2,0x14
+0x009E2E,0,cat_fn_009E2E,,todo,"调用 cat_fn_009F14, cat_fn_009D9C, boot_fn_008580, cat_fn_009F14 ...; I/O 0xFFAC5D, 0xFFAC5E",0x64
+0x009E92,0,system_fn_009E92,,todo,"调用 unclassified_009F18, system_fn_009DA0, boot_fn_008580, unclassified_009F18 ...; I/O 0xFF238E, 0xFFAC5D, 0xFFAC5E",0x82
+0x009F14,0x4,cat_fn_009F14,sources/asm/cat.s,ok,调用 cat_fn_00A2F2,0x4
+0x009F18,0,system_fn_009F18,,todo,叶子函数,0xC
+0x009F24,0x4,cat_fn_009F24,sources/asm/cat.s,ok,调用 cat_fn_00A2F2,0x4
+0x009F28,0,cat_fn_009F28,,todo,叶子函数,0x2E
+0x009F56,0,cat_fn_009F56,,todo,I/O 0xFF2007,0x32
+0x009F88,0,task_fn_009F88,,todo,调用 cat_fn_009F56,0x24
+0x009FC6,0,cat_fn_009FC6,,todo,"调用 cat_fn_00A2F2, fram_write_word; I/O 0xFF2012",0x1C
+0x009FE6,0,cat_fn_009FE6,,todo,调用 fram_read_word,0x12
+0x009FF8,0,cat_fn_009FF8,,todo,"调用 boot_fn_008D60; I/O 0xFF2017, 0xFF2012, 0xFFAABD, 0xFFAABC ...",0x76
+0x00A06E,0,cat_fn_00A06E,,todo,"调用 service_fn_00A444, cat_fn_00A294, cat_fn_00A240, cat_fn_00A284 ...; I/O 0xFFAABD, 0xFFAABF",0x54
+0x00A0C2,0x12,service_fn_00A0C2,sources/misc.c,ok,"调用 service_fn_00A1DA, service_fn_00A0D4, display_state_save, service_fn_00B9E2",0x12
+0x00A0D4,0,service_fn_00A0D4,,todo,"调用 cat_fn_032E1E, cat_fn_00A6CE, cat_fn_0099D4; I/O 0xFF2013, 0xFF2012, 0xFFAABC, 0xFFAABE ...",0x106
+0x00A1DA,0,service_fn_00A1DA,,todo,"调用 service_fn_00A444, service_fn_00BE6E, isr_fn_009C94; I/O 0xFF2012, 0xFFAAC3, 0xFFAAC4, 0xFFAC59 ...",0x66
+0x00A240,0,cat_fn_00A240,,todo,"调用 fram_read_word, boot_fn_00A4E2; I/O 0xFF206C",0x22
+0x00A262,0,cat_fn_00A262,,todo,"调用 fram_read_word, boot_fn_00A4E2; I/O 0xFF206C",0x22
+0x00A284,0,cat_fn_00A284,,todo,叶子函数,0x6
+0x00A28A,0,cat_fn_00A28A,,todo,调用 cat_fn_00A2A8,0xA
+0x00A294,0,cat_fn_00A294,,todo,"调用 cat_fn_009F24, cat_fn_00A2F2",0xA
+0x00A29E,0,cat_fn_00A29E,,todo,叶子函数,0xA
+0x00A2A8,0,cat_fn_00A2A8,,todo,"调用 boot_fn_00A4E2; I/O 0xFF200E, 0xFF206D, 0xFF20B4, 0xFF2017",0x3E
+0x00A2E6,0,cat_fn_00A2E6,,todo,I/O 0xFFAAC0,0xC
+0x00A2F2,0,cat_fn_00A2F2,,todo,"I/O 0xFF2012, 0xFFAC5D, 0xFFAC5E",0x1A
+0x00A30C,0,cat_fn_00A30C,,todo,"I/O 0xFF2012, 0xFFAC5D, 0xFFAC5E",0x1A
+0x00A326,0,cat_fn_00A326,,todo,调用 boot_fn_00A4E2; I/O 0xFF238E,0x20
+0x00A346,0,cat_fn_00A346,,todo,调用 boot_fn_00A5C2; I/O 0xFF238E,0x20
+0x00A366,0,boot_timer_init,,todo,启动: 定时器初始化,0x24
+0x00A38A,0,dsp_fn_00A38A,,todo,"调用 cat_fn_00A2F2, cat_fn_009F28, cat_fn_009F28, unclassified_00A416 ...; I/O 0xFF2387, 0xFF230C, 0xFF2304, 0xFF2308",0x8C
+0x00A416,0,dsp_fn_00A416,,todo,调用 boot_fn_00A4E2,0x1A
+0x00A444,0,service_fn_00A444,,todo,"I/O 0xFFAC5A, 0xFF2012, 0xFFAC5C, 0xFFAC4E",0x46
+0x00A48A,0,task_fn_00A48A,,todo,"调用 cat_fn_00A2A8, service_fn_00A0D4; I/O 0xFF2017",0x1E
+0x00A4A8,0,fram_read_word,,todo,FRAM 读原语,0x3A
+0x00A4E2,0,boot_fn_00A4E2,,todo,"调用 delay_fn_03C8E0, fram_fn_00A662, fram_fn_00A662, fram_fn_00A662 ...; I/O 0xFFFF35, 0xFFFF5E",0x46
+0x00A528,0,fram_write_word,,todo,FRAM 写原语,0x9A
+0x00A5C2,0,boot_fn_00A5C2,,todo,"调用 delay_fn_03C8E0, fram_fn_00A662, fram_fn_00A662, fram_fn_00A662 ...; I/O 0xFFFF35, 0xFFFF5E",0xA0
+0x00A662,0,fram_fn_00A662,,todo,"调用 fram_fn_035C5C, fram_fn_035C5C; I/O 0xFFFF5E",0x38
+0x00A69A,0,fram_fn_00A69A,,todo,"调用 fram_fn_035C5C, fram_fn_035C5C; I/O 0xFFFF5E, 0xFFFF4E",0x34
+0x00A6CE,0,cat_fn_00A6CE,,todo,"调用 cat_fn_00BE42, cat_fn_00BE42; I/O 0xFF2012, 0xFF2009",0x26
+0x00A6F4,0,cat_fn_00A6F4,,todo,"调用 cat_fn_00BE42, cat_fn_00BE42; I/O 0xFF2012, 0xFF2009",0x26
+0x00A71A,0,isr_fn_00A71A,,todo,"I/O 0xFF2012, 0xFF2009",0x32
+0x00A74C,0,task_fn_00A74C,,todo,I/O 0xFF200D,0xC
+0x00A758,0xA,display_prepare_check,sources/asm/display.s,ok,显示准备检查 (0xFF200D.b6),0xA
+0x00A762,0xC,display_prepare_select,sources/asm/display.s,ok,显示准备选择 (0xFFAAC1.b4),0xC
+0x00A76E,0x22,display_prepare_from_flags,sources/asm/display.s,ok,显示准备-按 0xFF2019 标志选择,0x22
+0x00A790,0xC,display_prepare,sources/asm/display.s,ok,显示准备,0xC
+0x00A79C,0xC,display_prepare_invert,sources/asm/display.s,ok,显示准备-反转选择,0xC
+0x00A7A8,0xC,display_prepare_by_config,sources/asm/display.s,ok,显示准备-按配置 0xFF8A32 选择,0xC
+0x00A7B4,0xA,display_prepare_by_flag,sources/asm/display.s,ok,显示准备-按 0xFF2022.b0 选择,0xA
+0x00A7BE,0x10,display_prepare_clear,sources/asm/display.s,ok,显示准备-清除模式,0x10
+0x00A7CE,0x22,display_prepare_set,sources/asm/display.s,ok,显示准备-设置模式,0x22
+0x00A7F0,0x1E,display_state_save,sources/asm/display.s,ok,显示状态保存 (0xFF206C -> 影子缓冲),0x1E
+0x00A80E,0,cat_fn_00A80E,,todo,叶子函数,0xE
+0x00A81C,0,cat_fn_00A81C,,todo,叶子函数,0x10
+0x00A82C,0,cat_fn_00A82C,,todo,叶子函数,0x20
+0x00A84C,0,task_fn_00A84C,,todo,"I/O 0xFF20C6, 0xFFAAC0, 0xFF2120",0x30
+0x00A87C,0,task_fn_00A87C,,todo,I/O 0xFFAAC1,0xC
+0x00A888,0xA,cat_fn_00A888,sources/cat.c,ok,I/O 0xFF200E,0xA
+0x00A892,0,cat_fn_00A892,,todo,"调用 cat_fn_009158, cat_fn_00916C",0x8
+0x00A89A,0x4,cat_fn_00A89A,sources/asm/cat.s,ok,调用 cat_fn_009FF8,0x4
+0x00A89E,0xA,service_fn_00A89E,sources/misc.c,ok,I/O 0xFF200E,0xA
+0x00A8A8,0,cat_fn_00A8A8,,todo,I/O 0xFF2012,0xA
+0x00A8B2,0,alc_fn_00A8B2,,todo,I/O 0xFFAABC,0x28
+0x00A8DA,0,alc_fn_00A8DA,,todo,I/O 0xFFAABE,0x28
+0x00A902,0,cat_fn_00A902,,todo,I/O 0xFF2012,0xA
+0x00A90C,0,cat_fn_00A90C,,todo,I/O 0xFFAABC,0x28
+0x00A934,0,cat_fn_00A934,,todo,I/O 0xFFAABE,0x28
+0x00A95C,0,cat_fn_00A95C,,todo,"I/O 0xFF2012, 0xFFAABC, 0xFFAABE",0x62
+0x00A9BE,0,cat_fn_00A9BE,,todo,"调用 cat_fn_00AA96, cat_fn_00AAF2, cat_fn_009158, cat_fn_00AA96 ...; I/O 0xFF2012, 0xFFAABC, 0xFFAABE",0x46
+0x00AA04,0,cat_fn_00AA04,,todo,"调用 cat_fn_00AA96, cat_fn_00AAF2, cat_fn_009158, cat_fn_00AA96 ...; I/O 0xFF2012, 0xFFAABC, 0xFFAABE",0x46
+0x00AA4A,0,cat_fn_00AA4A,,todo,"I/O 0xFF2012, 0xFFAABC, 0xFF206D, 0xFFAABE",0x2E
+0x00AA78,0,cat_fn_00AA78,,todo,I/O 0xFF2012,0xA
+0x00AA82,0,cat_fn_00AA82,,todo,"调用 cat_fn_00AA4A, cat_fn_009158, cat_fn_00AA4A, cat_fn_00916C",0x14
+0x00AA96,0,cat_fn_00AA96,,todo,"I/O 0xFF2012, 0xFFAABC, 0xFFAABD, 0xFFAABE ...",0x3E
+0x00AAF2,0,cat_fn_00AAF2,,todo,"I/O 0xFF2012, 0xFFAABD, 0xFFAABF",0x2E
+0x00AB3E,0,cat_fn_00AB3E,,todo,"调用 cat_fn_009158, cat_fn_00916C; I/O 0xFF2012, 0xFFAABD, 0xFFAABF",0x3A
+0x00AB78,0,meter_fn_00AB78,,todo,I/O 0xFF2363,0x8
+0x00AB88,0,cat_fn_00AB88,,todo,调用 cat_fn_03298E,0xC
+0x00AB94,0,cat_fn_00AB94,,todo,I/O 0xFF2363,0x8
+0x00AB9C,0,task_fn_00AB9C,,todo,I/O 0xFF2361,0x8
+0x00ABA4,0,task_fn_00ABA4,,todo,I/O 0xFF2360,0x8
+0x00ABAC,0x4,alc_fn_00ABAC,sources/asm/misc.s,ok,调用 cat_fn_03298E,0x4
+0x00ABB0,0,task_fn_00ABB0,,todo,叶子函数,0x8
+0x00ABB8,0,power_fn_00ABB8,,todo,I/O 0xFF2363,0x8
+0x00ABC0,0,cat_fn_00ABC0,,todo,调用 cat_fn_03298E,0x8
+0x00ABC8,0,cat_fn_00ABC8,,todo,I/O 0xFF2363,0x8
+0x00ABD0,0x4,cat_fn_00ABD0,sources/asm/cat.s,ok,调用 cat_fn_03298E,0x4
+0x00ABD4,0,task_fn_00ABD4,,todo,叶子函数,0x8
+0x00ABF0,0,cat_fn_00ABF0,,todo,调用 cat_fn_03298E,0x14
+0x00AC0C,0,menu_mode_is_group_a,,todo,菜单模式组判定 (模式 5/0xB),0xE
+0x00AC1A,0,cat_fn_00AC1A,,todo,调用 cat_fn_03298E,0x14
+0x00AC2E,0,task_fn_00AC2E,,todo,调用 cat_fn_03298E,0x1A
+0x00AC48,0x4,cat_fn_00AC48,sources/asm/cat.s,ok,调用 cat_fn_03298E,0x4
+0x00AC4C,0,task_fn_00AC4C,,todo,叶子函数,0x4
+0x00AC50,0,cat_fn_00AC50,,todo,I/O 0xFF2363,0xA
+0x00AC5A,0,meter_fn_00AC5A,,todo,I/O 0xFF2363,0x16
+0x00AC70,0,task_fn_00AC70,,todo,调用 cat_fn_03298E,0x14
+0x00ACEC,0x12,cat_fn_00ACEC,sources/cat.c,ok,"I/O 0xFF2021, 0xFF2060",0x12
+0x00AE88,0,cat_fn_00AE88,,todo,调用 cat_fn_035AAC; I/O 0xFF2071,0x1C
+0x00AEE2,0,cat_fn_00AEE2,,todo,"调用 cat_fn_00EDCA, cat_fn_00A326; I/O 0xFF238B, 0xFF238C, 0xFF238E",0x1C
+0x00AF88,0,cat_fn_00AF88,,todo,"调用 cat_fn_03D1D4, cat_fn_00B026, task_fn_005230; I/O 0xFF204A, 0xFF203D, 0xFF2047, 0xFF202A ...",0x9E
+0x00B026,0,cat_fn_00B026,,todo,"调用 cat_fn_03AF70, cat_fn_013DA4, cat_fn_00DEEC, cat_fn_01258A ...; I/O 0xFF2021, 0xFF2068, 0xFFAAC0, 0xFFAABC ...",0x254
+0x00B42E,0,cat_fn_00B42E,,todo,"调用 cat_fn_03D1D4, cat_fn_03AF70, cat_fn_013DA4, cat_fn_00DEEC ...; I/O 0xFF204A, 0xFF203D, 0xFF2047, 0xFF202A ...",0xF8
+0x00B526,0,cat_fn_00B526,,todo,"调用 tx_led_update, task_fn_005230; I/O 0xFF201A",0x14
+0x00B53A,0,tx_led_update,,todo,发射指示 LED 更新 (0xFF201A),0x20
+0x00B566,0,cat_fn_00B566,,todo,"调用 cat_fn_03D1D4, cat_fn_03AF70, cat_fn_013DA4, cat_fn_00DEEC ...; I/O 0xFF203D, 0xFF2047, 0xFF202A, 0xFF201A ...",0x146
+0x00B6AC,0x16,cat_fn_00B6AC,sources/cat.c,ok,"调用 cat_fn_009178; I/O 0xFFAAC0, 0xFFAAC1",0x16
+0x00B6C2,0xE,cat_fn_00B6C2,sources/cat.c,ok,调用 cat_fn_009178; I/O 0xFFAAC1,0xE
+0x00B6D0,0,cat_fn_00B6D0,,todo,"调用 display_prepare_invert, cat_fn_00A902, cat_fn_009F24, cat_fn_0110C8 ...; I/O 0xFFABB6, 0xFFABB7, 0xFF2019, 0xFF2064 ...",0xA4
+0x00B774,0,cat_fn_00B774,,todo,"调用 display_prepare_invert, cat_fn_032E1E, cat_fn_00A80E, cat_fn_00A81C ...; I/O 0xFFAAC0, 0xFF2110, 0xFF2019, 0xFFAAC1 ...",0x104
+0x00B904,0,cat_fn_00B904,,todo,I/O 0xFF2026,0xA
+0x00B90E,0,task_fn_00B90E,,todo,"调用 task_fn_02EEF6, cat_fn_02ED1A, cat_fn_0300EE; I/O 0xFF2365, 0xFF2026, 0xFF2025, 0xFFFF43 ...",0x5E
+0x00B96C,0,cat_fn_00B96C,,todo,"调用 cat_fn_02ED38, cat_fn_02EE08, cat_fn_02ED04, cat_fn_02FB64 ...; I/O 0xFF2023, 0xFF2024, 0xFF2026, 0xFF969C",0x76
+0x00B9E2,0,service_fn_00B9E2,,todo,"调用 cat_fn_02ED38, cat_fn_02EE08, cat_fn_02ED04, cat_fn_02FD98 ...; I/O 0xFF2019, 0xFF2026, 0xFF2025, 0xFF2024 ...",0xA6
+0x00BA88,0,cat_fn_00BA88,,todo,"调用 cat_fn_02EE56, cat_fn_02ED38, cat_fn_02EE08, cat_fn_02FB64 ...; I/O 0xFF2022, 0xFF200D, 0xFF2026, 0xFF2023 ...",0x9C
+0x00BB24,0,cat_fn_00BB24,,todo,调用 cat_fn_03AFF4; I/O 0xFFA14A,0xE
+0x00BB32,0,cat_fn_00BB32,,todo,"调用 cat_fn_03AF70; I/O 0xFF2064, 0xFFA14A",0x1A
+0x00BB4C,0,cat_fn_00BB4C,,todo,"调用 cat_fn_00DEEC, cat_fn_03AD46, cat_fn_009184, cat_fn_00A888 ...; I/O 0xFF204A, 0xFF203D, 0xFF2047, 0xFF2022 ...",0xB6
+0x00BC02,0,cat_fn_00BC02,,todo,I/O 0xFF2034,0xA
+0x00BC0C,0,cat_fn_00BC0C,,todo,"调用 cat_fn_03D1D4, cat_fn_03AF70, cat_fn_013DA4, cat_fn_00DEEC ...; I/O 0xFF2034, 0xFF204A, 0xFF203D, 0xFF2047 ...",0x220
+0x00BE42,0,cat_fn_00BE42,,todo,"调用 cat_fn_00A95C, cat_fn_009184, cat_fn_009184; I/O 0xFF2012, 0xFFAAC3",0x2C
+0x00BE6E,0,service_fn_00BE6E,,todo,"调用 service_fn_00A89E; I/O 0xFF2012, 0xFFABB9, 0xFFAC4E",0x50
+0x00BEBE,0,cat_fn_00BEBE,,todo,"调用 cat_fn_03AFE8, display_prepare, cat_fn_00A902, cat_fn_0110C8 ...; I/O 0xFFA14A, 0xFFAC58, 0xFFAC4C, 0xFF2012 ...",0xBC
+0x00BF7A,0,cat_fn_00BF7A,,todo,"调用 cat_fn_009184, cat_fn_00A89A, cat_fn_00C12A, cat_fn_009184 ...; I/O 0xFF2012, 0xFFABB9, 0xFFAC4E, 0xFFAC5B ...",0xBE
+0x00C082,0,cat_fn_00C082,,todo,I/O 0xFF2012,0xA
+0x00C08C,0,cat_fn_00C08C,,todo,"调用 cat_fn_00C12A, cat_fn_009190; I/O 0xFFAC5A, 0xFFAC59, 0xFFAAC4",0x2A
+0x00C0B6,0,cat_fn_00C0B6,,todo,"调用 cat_fn_00C12A, cat_fn_009190; I/O 0xFFAC5C, 0xFFAC5B, 0xFFAAC5",0x2A
+0x00C12A,0,cat_fn_00C12A,,todo,"调用 cat_fn_00C15A; I/O 0xFF2012, 0xFFAC59, 0xFFAC5B",0x1E
+0x00C15A,0,cat_fn_00C15A,,todo,"I/O 0xFFAC4E, 0xFFABB9",0x18
+0x00C2C6,0,cat_fn_00C2C6,,todo,"调用 display_mode_index, jump_table_dispatch, cat_fn_00987C; I/O 0xFF2076",0x4A
+0x00C34A,0,alc_fn_00C34A,,todo,"调用 display_mode_index, jump_table_dispatch; I/O 0xFF2076",0x46
+0x00C3BC,0,task_fn_00C3BC,,todo,"调用 display_mode_index, jump_table_dispatch; I/O 0xFF207A, 0xFF207B",0x4A
+0x00C44E,0,cat_fn_00C44E,,todo,"调用 display_mode_index, jump_table_dispatch; I/O 0xFF207A, 0xFF207B",0x4A
+0x00C4DE,0,cat_fn_00C4DE,,todo,"调用 cat_fn_03D1D4, cat_fn_03AF70, cat_fn_013DA4, cat_fn_00DEEC ...; I/O 0xFF2017, 0xFF203D, 0xFF2047, 0xFF2050 ...",0x94
+0x00C728,0,cat_fn_00C728,,todo,"调用 display_mode_index, jump_table_dispatch, cat_fn_00987C; I/O 0xFF2076",0x4A
+0x00C7B6,0,alc_fn_00C7B6,,todo,"调用 display_mode_index, jump_table_dispatch; I/O 0xFF2076",0x46
+0x00C828,0,task_fn_00C828,,todo,"调用 display_mode_index, jump_table_dispatch; I/O 0xFF2078, 0xFF2079",0x4A
+0x00C8BA,0,cat_fn_00C8BA,,todo,"调用 display_mode_index, jump_table_dispatch; I/O 0xFF2078, 0xFF2079",0x4A
+0x00C958,0,menu_fn_00C958,,todo,"调用 cat_fn_009894, display_state_save, cat_fn_00A888; I/O 0xFF2080",0x28
+0x00C9AC,0,task_fn_00C9AC,,todo,"调用 display_mode_index, jump_table_dispatch; I/O 0xFF2077",0x54
+0x00CA3A,0,cat_fn_00CA3A,,todo,"调用 display_mode_index, jump_table_dispatch; I/O 0xFF2077, 0xFF2070, 0xFF207C, 0xFF207D",0x70
+0x00CB68,0,alc_fn_00CB68,,todo,"调用 jump_table_dispatch; I/O 0xFF206C, 0xFF2077, 0xFF2070, 0xFF207C ...",0x82
+0x00CD22,0,alc_fn_00CD22,,todo,"调用 jump_table_dispatch; I/O 0xFF206C, 0xFF207E",0x46
+0x00D31A,0,cat_fn_00D31A,,todo,"调用 cat_fn_03D1D4, cat_fn_03AF70, cat_fn_013DA4, cat_fn_00DEEC ...; I/O 0xFF2034, 0xFF204A, 0xFF203D, 0xFF2047 ...",0x1B4
+0x00D4CE,0,cat_fn_00D4CE,,todo,"调用 cat_fn_030EAE, task_fn_005328; I/O 0xFF2016, 0xFF200B",0x1C
+0x00D4EA,0,task_fn_00D4EA,,todo,调用 task_fn_005492; I/O 0xFF2016,0x18
+0x00D6FC,0,cat_fn_00D6FC,,todo,"调用 cat_fn_0091DA, cat_fn_009184; I/O 0xFFAAD0, 0xFFAAC2",0x72
+0x00D76E,0,cat_fn_00D76E,,todo,"调用 cat_fn_0091DA, cat_fn_009184, cat_fn_009184; I/O 0xFFAAD0, 0xFFAAC2",0x82
+0x00D9B0,0xA,cat_fn_00D9B0,sources/asm/cat.s,ok,I/O 0xFFAAC3,0xA
+0x00D9BA,0,cat_fn_00D9BA,,todo,I/O 0xFFAB89,0x22
+0x00DA00,0,cat_fn_00DA00,,todo,"调用 cat_fn_03D1D4, cat_fn_03AF70, task_fn_005230, task_fn_005230 ...; I/O 0xFF204A, 0xFF203D, 0xFF2047, 0xFF2030 ...",0x202
+0x00DCBA,0x26,cat_fn_00DCBA,sources/cat.c,ok,"调用 cat_fn_008EF0, cat_fn_00932A, cat_fn_009338, cat_fn_005304 ...; I/O 0xFF2020",0x26
+0x00DCE0,0x4,cat_fn_00DCE0,sources/asm/cat.s,ok,调用 cat_fn_0052C6,0x4
+0x00DCE4,0,cat_fn_00DCE4,,todo,"调用 task_system_tick, cat_fn_00DE22; I/O 0xFF203F, 0xFF203E, 0xFF200C",0x13E
+0x00DE22,0,cat_fn_00DE22,,todo,"调用 jump_table_dispatch, cat_fn_00DEEC, task_fn_005230; I/O 0xFFAAF0, 0xFF200C, 0xFF200B",0xB4
+0x00DEEC,0,cat_fn_00DEEC,,todo,I/O 0xFF2020,0x12
+0x00DFE0,0,task_fn_00DFE0,,todo,"调用 task_fn_00A84C, task_fn_00ABB0, task_fn_00AC4C, task_fn_00ABD4; I/O 0xFFAB2A, 0xFFAB94",0x5E
+0x00E03E,0,task_fn_00E03E,,todo,"调用 task_fn_00A87C, task_fn_00ABB0, task_fn_00AC4C, task_fn_00ABD4; I/O 0xFFAB94, 0xFF200D, 0xFF2015",0x4A
+0x00E088,0,task_fn_00E088,,todo,"调用 task_fn_00A84C, task_fn_00ABB0, task_fn_00AC4C, task_fn_00ABD4 ...; I/O 0xFFAB0D, 0xFFAB0F, 0xFFAB0E, 0xFF200C ...",0x1AA
+0x00E232,0,task_fn_00E232,,todo,"调用 display_mode_index, jump_table_dispatch, cat_fn_009888, display_state_save ...; I/O 0xFF2077",0x90
+0x00E2C2,0,cat_fn_00E2C2,,todo,"调用 cat_fn_03D1D4; I/O 0xFF2017, 0xFF2064",0x1E
+0x00E2E0,0,audio_fn_00E2E0,,todo,I/O 0xFFAB06,0xA
+0x00E2EA,0,cat_fn_00E2EA,,todo,"调用 display_prepare, display_prepare_invert, cat_fn_00AB88; I/O 0xFFAAC1, 0xFF2017",0x2C
+0x00E348,0,cat_fn_00E348,,todo,"调用 cat_fn_03D852, cat_fn_030EAE, cat_fn_03AFDC, cat_fn_00E388 ...; I/O 0xFF200C, 0xFFA14A, 0xFF200B",0x40
+0x00E388,0,cat_fn_00E388,,todo,"调用 display_mode_index, jump_table_dispatch, cat_fn_00987C; I/O 0xFF2076",0x4A
+0x00E400,0,task_fn_00E400,,todo,"调用 display_mode_index, jump_table_dispatch; I/O 0xFF2076",0x48
+0x00E478,0,cat_fn_00E478,,todo,"调用 cat_fn_03D852, cat_fn_030EAE, task_fn_00E400",0x1A
+0x00E492,0,task_fn_00E492,,todo,"I/O 0xFFAAC1, 0xFFAAC0, 0xFF20DA, 0xFF2134",0x36
+0x00E50A,0,cat_fn_00E50A,,todo,"调用 cat_fn_009178; I/O 0xFF200E, 0xFF2029, 0xFFAAC1",0x1E
+0x00E56A,0,cat_fn_00E56A,,todo,"调用 cat_fn_03AF70, cat_fn_013DA4, cat_fn_00DEEC, cat_fn_01258A ...; I/O 0xFF204A, 0xFF2017, 0xFF2021, 0xFF2068 ...",0xAA
+0x00E614,0,cat_fn_00E614,,todo,调用 cat_fn_03299E,0x38
+0x00E68E,0xA,cat_fn_00E68E,sources/cat.c,ok,"调用 cat_fn_00E698, display_state_save",0xA
+0x00E698,0,cat_fn_00E698,,todo,"调用 display_mode_index, jump_table_dispatch, cat_fn_0093B6; I/O 0xFFAB14",0x56
+0x00E770,0,cat_fn_00E770,,todo,"调用 display_prepare_select, display_mode_index, jump_table_dispatch; I/O 0xFFAB14",0x4A
+0x00E7E6,0xA,task_fn_00E7E6,sources/asm/task.s,ok,I/O 0xFFAB15,0xA
+0x00E7F0,0xA,task_fn_00E7F0,sources/asm/task.s,ok,I/O 0xFFAB16,0xA
+0x00E7FA,0,cat_fn_00E7FA,,todo,"调用 display_mode_index, jump_table_dispatch; I/O 0xFFAB14",0x44
+0x00E868,0,cat_fn_00E868,,todo,"调用 display_mode_index, jump_table_dispatch, cat_fn_0093B6; I/O 0xFFAB14",0x48
+0x00E9B8,0,cat_fn_00E9B8,,todo,"调用 cat_fn_00F87C, cat_fn_00FB32, jump_table_dispatch; I/O 0xFFA262, 0xFF2047, 0xFFA263, 0xFFA251 ...",0x100
+0x00EC92,0,cat_fn_00EC92,,todo,"调用 cat_fn_00A346, cat_fn_00AEE2, jump_table_dispatch; I/O 0xFF2021, 0xFF238D",0x6C
+0x00EDCA,0,cat_fn_00EDCA,,todo,"调用 jump_table_dispatch, cat_fn_035826, cat_fn_0211F8, task_fn_005230 ...; I/O 0xFF2007, 0xFFA14A, 0xFF200B, 0xFF2055",0x1EE
+0x00F35C,0,cat_fn_00F35C,,todo,"调用 display_prepare, display_mode_index, cat_fn_03B030, cat_fn_00F462; I/O 0xFF2421, 0xFFA14A, 0xFF2045",0x94
+0x00F3FE,0,cat_fn_00F3FE,,todo,"I/O 0xFF203D, 0xFF2020, 0xFF2064, 0xFF2021 ...",0x64
+0x00F462,0,cat_fn_00F462,,todo,"调用 cat_fn_03D1DE, display_prepare, alc_fn_00ABAC, cat_fn_00AC48 ...; I/O 0xFF2067, 0xFF241C, 0xFFA934, 0xFF203C ...",0xA0
+0x00F502,0,cat_fn_00F502,,todo,"调用 cat_fn_03D1F2, cat_fn_0377D6, cat_fn_00AC50; I/O 0xFF2069, 0xFFA934, 0xFF241C, 0xFFA250 ...",0x64
+0x00F566,0,cat_fn_00F566,,todo,"调用 cat_fn_03D1F2, cat_fn_0377D0, cat_fn_03D7E8, cat_fn_00F760 ...; I/O 0xFF2069, 0xFFA934, 0xFF241C, 0xFFA250 ...",0x1F2
+0x00F760,0,cat_fn_00F760,,todo,"I/O 0xFF241C, 0xFF2539, 0xFFA250, 0xFFA251",0x1A
+0x00F77A,0,task_fn_00F77A,,todo,"调用 alc_fn_00ABAC, cat_fn_00AB94, cat_fn_0315A2, task_fn_00F7C6; I/O 0xFF202A, 0xFF253A, 0xFF2539, 0xFF2069",0x4C
+0x00F7C6,0,task_fn_00F7C6,,todo,"I/O 0xFF202A, 0xFF2030, 0xFF241C, 0xFF2539 ...",0x4C
+0x00F812,0,cat_fn_00F812,,todo,"调用 cat_fn_031992, cat_fn_0316E0, cat_fn_031A00, cat_fn_031EA4 ...; I/O 0xFF202A, 0xFF2490, 0xFF2539, 0xFF253A ...",0x6A
+0x00F87C,0,cat_fn_00F87C,,todo,"调用 jump_table_dispatch, cat_fn_00FAB2; I/O 0xFFA25E, 0xFF2047, 0xFFA25D",0x156
+0x00F9F4,0,cat_fn_00F9F4,,todo,"调用 cat_fn_03D556; I/O 0xFF2047, 0xFFA25D",0x4A
+0x00FA6A,0,cat_fn_00FA6A,,todo,"I/O 0xFF2047, 0xFFA262, 0xFFA260, 0xFFA25E",0x48
+0x00FAB2,0,cat_fn_00FAB2,,todo,"I/O 0xFF2047, 0xFFA262, 0xFFA260",0x38
+0x00FAEA,0,task_fn_00FAEA,,todo,"I/O 0xFFA262, 0xFFA260",0x28
+0x00FB12,0,task_fn_00FB12,,todo,"调用 cat_fn_00FAB2; I/O 0xFFA262, 0xFFA260, 0xFFA25E",0x20
+0x00FB32,0,cat_fn_00FB32,,todo,"调用 cat_fn_00FB8A; I/O 0xFF203C, 0xFF203D, 0xFF202A, 0xFF2069",0x58
+0x00FB8A,0,cat_fn_00FB8A,,todo,"调用 cat_fn_00FD36, cat_fn_032122, cat_fn_008FBA; I/O 0xFF203C, 0xFF2020, 0xFF203D, 0xFF241C ...",0xDC
+0x00FD36,0,cat_fn_00FD36,,todo,"调用 cat_fn_03D1D4, cat_fn_03D6F2, cat_fn_0315A2, cat_fn_03D6F2 ...; I/O 0xFF204A, 0xFF203D, 0xFF2050, 0xFF2064 ...",0x1C4
+0x010426,0,cat_fn_010426,,todo,"调用 cat_fn_035840, display_prepare_by_flag, cat_fn_035840, cat_fn_016DF0 ...; I/O 0xFFAABC, 0xFFAABE, 0xFF2019, 0xFF2013",0x7C
+0x0104DA,0,cat_fn_0104DA,,todo,"调用 cat_fn_03575C, cat_fn_0357E0",0xC
+0x0105C4,0,cat_fn_0105C4,,todo,"调用 cat_fn_035840, display_prepare_by_flag, cat_fn_035840, cat_fn_016E50 ...; I/O 0xFFAABC, 0xFFAABE, 0xFF2019, 0xFF2013",0x7C
+0x0106CC,0,cat_fn_0106CC,,todo,"调用 cat_fn_03575C, cat_fn_0357EA, cat_fn_035826; I/O 0xFF200B",0xC4
+0x010A5A,0,cat_fn_010A5A,,todo,"调用 display_prepare, cat_fn_0110C8, cat_fn_00AA78, cat_fn_035826; I/O 0xFF202A, 0xFF2069, 0xFF203C, 0xFF2030 ...",0xCC
+0x010B26,0,cat_fn_010B26,,todo,"调用 cat_fn_010B6C, cat_fn_010BA6, display_state_save, service_fn_00A89E ...; I/O 0xFF206C, 0xFF2030, 0xFF2017",0x46
+0x010B6C,0,cat_fn_010B6C,,todo,I/O 0xFF206C,0x3A
+0x010BA6,0,cat_fn_010BA6,,todo,"调用 jump_table_dispatch, jump_table_dispatch, jump_table_dispatch, jump_table_dispatch ...; I/O 0xFFAB8D, 0xFF20B6, 0xFF2013",0x184
+0x010D2E,0,cat_fn_010D2E,,todo,I/O 0xFF2439,0x18
+0x010D9E,0,cat_fn_010D9E,,todo,"调用 jump_table_dispatch, cat_fn_010A5A, cat_fn_010E9A",0x4E
+0x010E9A,0,cat_fn_010E9A,,todo,调用 cat_fn_010B26,0x70
+0x011030,0,cat_fn_011030,,todo,"调用 cat_fn_03D1D4, cat_fn_009F24, cat_fn_009184, cat_fn_00C12A ...; I/O 0xFF204A, 0xFF203D, 0xFF2047, 0xFF2050 ...",0x92
+0x0110C2,0,cat_fn_0110C2,,todo,调用 cat_fn_00A2E6,0x6
+0x0110C8,0,cat_fn_0110C8,,todo,调用 cat_fn_00A2F2,0x8
+0x0110D0,0,cat_fn_0110D0,,todo,"调用 cat_fn_03D1D4, cat_fn_01114C, task_fn_005230, task_fn_0052B2; I/O 0xFF204A, 0xFF203D, 0xFF2047, 0xFF2019 ...",0x7C
+0x01114C,0,cat_fn_01114C,,todo,"调用 cat_fn_03AF70, cat_fn_013DA4, cat_fn_00DEEC, cat_fn_01258A ...; I/O 0xFF2012, 0xFF2021, 0xFF2068, 0xFF2009",0x72
+0x0111BE,0,cat_fn_0111BE,,todo,"调用 cat_fn_03D1D4, cat_fn_011232, task_fn_005230, task_fn_0052B2; I/O 0xFF204A, 0xFF203D, 0xFF2047, 0xFF2019 ...",0x74
+0x011232,0,cat_fn_011232,,todo,"调用 cat_fn_03AF70, cat_fn_013DA4, cat_fn_00DEEC, cat_fn_01258A ...; I/O 0xFF2012, 0xFF2021, 0xFF2068, 0xFFAAC3 ...",0x7A
+0x0112AC,0,cat_fn_0112AC,,todo,"调用 cat_fn_03D1D4, cat_fn_011320, task_fn_005230, task_fn_0052B2; I/O 0xFF204A, 0xFF203D, 0xFF2047, 0xFF2019 ...",0x74
+0x011320,0,cat_fn_011320,,todo,"调用 display_prepare_clear, cat_fn_0110C8; I/O 0xFFAABC",0x30
+0x011350,0,cat_fn_011350,,todo,"调用 display_prepare_set, cat_fn_0110C8, cat_fn_00A2F2, cat_fn_00AA96 ...; I/O 0xFFAABE, 0xFF2021, 0xFF2068",0x9C
+0x0113EC,0,cat_fn_0113EC,,todo,"调用 cat_fn_03D1D4, cat_fn_011350, task_fn_005230, task_fn_0052B2; I/O 0xFF204A, 0xFF203D, 0xFF2047, 0xFF2019 ...",0x74
+0x011460,0,cat_fn_011460,,todo,"调用 cat_fn_03D1D4, cat_fn_03AF70, cat_fn_013DA4, cat_fn_00DEEC ...; I/O 0xFF204A, 0xFF203D, 0xFF2047, 0xFF202A ...",0xBA
+0x01151A,0,cat_fn_01151A,,todo,"调用 cat_fn_03D1D4, cat_fn_03AF70, cat_fn_013DA4, cat_fn_00DEEC ...; I/O 0xFF204A, 0xFF2017, 0xFF2050, 0xFF2064 ...",0x7A
+0x011594,0,cat_fn_011594,,todo,"调用 display_mode_index, jump_table_dispatch",0x3E
+0x01161C,0,cat_fn_01161C,,todo,"调用 display_mode_index, jump_table_dispatch; I/O 0xFF2070",0x44
+0x011692,0,cat_fn_011692,,todo,"调用 cat_fn_03D1D4, cat_fn_03AF70, cat_fn_013DA4, cat_fn_00DEEC ...; I/O 0xFF204A, 0xFF203D, 0xFF2047, 0xFF202A ...",0x9A
+0x01172C,0,cat_fn_01172C,,todo,"调用 cat_fn_00B6C2, cat_fn_00B6AC, service_fn_00B9E2; I/O 0xFFAAC1",0x1A
+0x011746,0,dsp_fn_011746,,todo,叶子函数,0x14
+0x011798,0,dsp_fn_011798,,todo,"调用 dsp_fn_011746, cat_fn_035AAC",0x18
+0x01186C,0,task_fn_01186C,,todo,I/O 0xFF206A,0x12
+0x011A4C,0,cat_fn_011A4C,,todo,"I/O 0xFF200D, 0xFFAB25, 0xFF98B0",0x1C
+0x011A68,0,task_fn_011A68,,todo,"I/O 0xFFAAC6, 0xFFAAC0",0x24
+0x011AFE,0,cat_fn_011AFE,,todo,"I/O 0xFF2344, 0xFFAAC0, 0xFF2350",0x1C
+0x011B1A,0,task_fn_011B1A,,todo,"I/O 0xFF2344, 0xFFAAC0, 0xFF2350",0x1C
+0x011B36,0,task_fn_011B36,,todo,I/O 0xFFAAC0,0x18
+0x011B4E,0,task_buffer_alloc,,todo,周期任务: 缓冲/槽位分配,0x46
+0x011B94,0,task_fn_011B94,,todo,叶子函数,0x28
+0x011C04,0,task_fn_011C04,,todo,"调用 boot_fn_011C18, boot_fn_008D8E; I/O 0xFF98B1",0x14
+0x011C18,0,boot_fn_011C18,,todo,"调用 boot_fn_011C38; I/O 0xFF2110, 0xFFAAC0, 0xFF216A",0x20
+0x011C38,0,boot_fn_011C38,,todo,叶子函数,0x20
+0x01258A,0,cat_fn_01258A,,todo,"调用 cat_fn_03AF70; I/O 0xFF2064, 0xFFA14A, 0xFF2019",0x22
+0x0125AC,0,cat_fn_0125AC,,todo,I/O 0xFF9896,0xC
+0x01269A,0x1A,cat_fn_01269A,sources/cat.c,ok,"调用 cat_fn_009828, display_state_save, cat_fn_00A888, task_fn_005230; I/O 0xFF200B",0x1A
+0x01279A,0x1A,cat_fn_01279A,sources/cat.c,ok,"调用 cat_fn_009840, display_state_save, cat_fn_00A888, task_fn_005230; I/O 0xFF200B",0x1A
+0x0128E4,0,cat_fn_0128E4,,todo,"调用 display_mode_index, jump_table_dispatch; I/O 0xFF2077, 0xFF2001",0x9C
+0x012980,0,service_fn_012980,,todo,"调用 display_mode_index, jump_table_dispatch",0x90
+0x012ABA,0,task_fn_012ABA,,todo,"调用 display_mode_index, jump_table_dispatch; I/O 0xFF2077",0x72
+0x012B2C,0,cat_fn_012B2C,,todo,"调用 display_mode_index, jump_table_dispatch, cat_fn_009888; I/O 0xFF2077",0x54
+0x0130F6,0,cat_fn_0130F6,,todo,"调用 cat_fn_00A902, cat_fn_009F24, cat_fn_0110C8",0x1A
+0x013524,0,cat_fn_013524,,todo,"调用 service_fn_012980, cat_fn_00CA3A, display_state_save, cat_fn_00A6CE ...; I/O 0xFF200E",0x20A
+0x01372E,0,cat_fn_01372E,,todo,"I/O 0xFF200E, 0xFF2421, 0xFFA14A",0x1C
+0x01376E,0x2,boot_version_check,sources/boot.c,ok,启动: 版本检查,0x2
+0x0138D2,0x4,task_fn_0138D2,sources/asm/task.s,ok,调用 cat_fn_00FB8A,0x4
+0x0138D6,0xA,cat_fn_0138D6,sources/cat.c,ok,I/O 0xFF2067,0xA
+0x013C94,0,cat_fn_013C94,,todo,调用 cat_fn_03AF70; I/O 0xFF2019,0x18
+0x013D5E,0,cat_fn_013D5E,,todo,"调用 cat_fn_013DE8, cat_fn_00F35C; I/O 0xFF2020, 0xFF2060, 0xFF2055, 0xFF2064 ...",0x46
+0x013DA4,0,cat_fn_013DA4,,todo,调用 cat_fn_013D5E; I/O 0xFF2020,0x16
+0x013DE8,0x18,cat_fn_013DE8,sources/cat.c,ok,"调用 settings_save_block1, boot_display_init, service_fn_00A89E; I/O 0xFF2020",0x18
+0x013EB6,0,task_fn_013EB6,,todo,"调用 task_fn_013EDC; I/O 0xFF200B, 0xFF2404",0x26
+0x013EDC,0,task_fn_013EDC,,todo,"I/O 0xFF200B, 0xFF2404",0x12
+0x01450A,0,cat_fn_01450A,,todo,"调用 cat_fn_0338E8, cat_fn_032E1E; I/O 0xFF230C, 0xFF9892, 0xFF2013",0x32
+0x01453C,0,cat_fn_01453C,,todo,I/O 0xFF2012,0xE
+0x01454A,0,cat_fn_01454A,,todo,"调用 cat_fn_0338F8, cat_fn_032E1E, display_prepare_from_flags, cat_fn_0110C2 ...; I/O 0xFF9898, 0xFFA934, 0xFF230C, 0xFF9892 ...",0xF8
+0x014642,0,isr_71,,todo,中断向量 71,0x38
+0x01467A,0,boot_fram_init,,todo,启动: 外部 FRAM 初始化,0x56
+0x0146D0,0,menu_apply_a,,todo,菜单应用 A,0x26
+0x0146F6,0x36,task_menu_encoder,sources/task.c,ok,周期任务: 菜单编码器,0x36
+0x01472C,0,menu_apply_b,,todo,菜单应用 B,0x1AC
+0x0148D8,0,cat_fn_0148D8,,todo,"I/O 0xFFAAC3, 0xFF2018",0x10
+0x0148E8,0,dsp_fn_0148E8,,todo,"调用 ptt_key_scan, cat_fn_03D1DE, display_prepare, cat_fn_03AFDC ...; I/O 0xFF200A, 0xFF201A, 0xFFAAC0, 0xFFA14A ...",0x124
+0x014A0C,0,dsp_fn_014A0C,,todo,"调用 dsp_fn_00A38A, cat_fn_00AA78, cat_fn_009158, cat_fn_00916C ...; I/O 0xFFAAC0, 0xFFAABC, 0xFFAABE, 0xFF2012 ...",0xA8
+0x014AB4,0,menu_apply_c,,todo,菜单应用 C,0xC0
+0x014B74,0,cat_fn_014B74,,todo,"调用 ptt_key_scan, cat_fn_03D1DE, cat_fn_00F9F4, cat_fn_00FB8A ...; I/O 0xFF2068, 0xFF200A, 0xFF203D, 0xFF2047 ...",0x12C
+0x014CA0,0,dsp_fn_014CA0,,todo,I/O 0xFFAB99,0x18
+0x014CB8,0,dsp_fn_014CB8,,todo,I/O 0xFFAB99,0x18
+0x014CE8,0,dsp_fn_014CE8,,todo,"调用 cat_fn_00AA96, cat_fn_00AAF2, cat_fn_009158, cat_fn_00916C ...; I/O 0xFFAB99, 0xFF2416, 0xFF2408, 0xFF2405 ...",0x1D8
+0x014EEC,0,dsp_fn_014EEC,,todo,"调用 jump_table_dispatch, 0xB80001, 0xEA0001, cat_fn_03AFDC ...; I/O 0xFF2064, 0xFF2056, 0xFFAAD6, 0xFFA14A ...",0xFC
+0x014FE8,0,dsp_fn_014FE8,,todo,"调用 display_prepare, task_fn_03730A, jump_table_dispatch, jump_table_dispatch ...; I/O 0xFF2013",0x9E
+0x015086,0,menu_apply_d,,todo,菜单应用 D,0x36
+0x0150BC,0,cat_fn_0150BC,,todo,"调用 ptt_key_scan, cat_fn_015158; I/O 0xFF2068, 0xFF203D, 0xFF2064, 0xFF2020 ...",0x9C
+0x015158,0,cat_fn_015158,,todo,"调用 jump_table_dispatch, cat_fn_019704, cat_fn_0015C2, cat_fn_0161A4 ...; I/O 0xFF2064, 0xFF202B, 0xFFA14A",0x208
+0x015360,0,cat_fn_015360,,todo,"调用 cat_fn_0092BA; I/O 0xFFAAF0, 0xFF2013",0x3A
+0x01539A,0,cat_fn_01539A,,todo,"调用 display_prepare, display_prepare_invert, cat_fn_00AB88, cat_fn_00ABC0 ...; I/O 0xFFAAC1, 0xFF2017",0x3A
+0x0153D4,0,cat_fn_0153D4,,todo,"调用 cat_fn_00FA6A, cat_fn_00FAB2, cat_fn_0154B6; I/O 0xFF2047, 0xFF2013, 0xFFA263, 0xFFA25D",0xA0
+0x015474,0,cat_fn_015474,,todo,"I/O 0xFF2067, 0xFF203D",0x42
+0x0154B6,0,cat_fn_0154B6,,todo,调用 cat_fn_00930E; I/O 0xFF2013,0x26
+0x0154DC,0,cat_fn_0154DC,,todo,"I/O 0xFF2388, 0xFFAC4E, 0xFFABB9, 0xFF2013",0x50
+0x01552C,0,cat_fn_01552C,,todo,"调用 jump_table_dispatch, cat_fn_0156B0, cat_fn_0156C2, cat_fn_00AEE2; I/O 0xFF2021, 0xFF238D, 0xFF2013, 0xFF238C",0x184
+0x0156B0,0,cat_fn_0156B0,,todo,调用 cat_fn_0156D4; I/O 0xFF238B,0x12
+0x0156C2,0,cat_fn_0156C2,,todo,调用 cat_fn_015732; I/O 0xFF238B,0x12
+0x0156D4,0,cat_fn_0156D4,,todo,"I/O 0xFF238C, 0xFF2008, 0xFF2007, 0xFFABB9 ...",0x5E
+0x015732,0,cat_fn_015732,,todo,"调用 jump_table_dispatch; I/O 0xFF238B, 0xFF2007, 0xFF2008, 0xFFA14A",0x7A
+0x0158E2,0,cat_fn_0158E2,,todo,"I/O 0xFF200D, 0xFF2369",0x28
+0x015920,0,power_menu_adjust,,todo,面板 RF POWER ±1,0x2C
+0x01594C,0,power_menu_rf_get_level,,todo,RF POWER 菜单取档,0x68
+0x0159B4,0,power_setting_store_byte,,todo,功率设置写 FRAM,0x18
+0x0159CC,0,power_menu_max_get_level,,todo,MAX POWER 菜单取档,0x56E
+0x01612C,0,cat_fn_01612C,,todo,"调用 cat_fn_0170E4, cat_fn_016DD2; I/O 0xFF2021, 0xFF2012, 0xFFAABC, 0xFFAAC3 ...",0x78
+0x0161A4,0,cat_fn_0161A4,,todo,"调用 cat_fn_0163EA, cat_fn_0163EA, cat_fn_0161C6, cat_fn_0163EA ...; I/O 0xFF2013",0x22
+0x0161C6,0,cat_fn_0161C6,,todo,调用 jump_table_dispatch; I/O 0xFFA248,0x20
+0x0161E6,0,cat_fn_0161E6,,todo,"调用 jump_table_dispatch, cat_fn_01625E; I/O 0xFFA248",0x66
+0x01625E,0,cat_fn_01625E,,todo,"I/O 0xFFA24B, 0xFFA248, 0xFFA249",0x2C
+0x0163D8,0,task_fn_0163D8,,todo,I/O 0xFFA24C,0x12
+0x0163EA,0,cat_fn_0163EA,,todo,I/O 0xFFA24C,0xC
+0x016414,0,power_fn_016414,,todo,叶子函数,0x8
+0x01641C,0,power_fn_01641C,,todo,叶子函数,0x8
+0x016438,0,menu_fn_016438,,todo,I/O 0xFF2013,0x32
+0x01646A,0,menu_fn_01646A,,todo,I/O 0xFF2013,0x1E
+0x016488,0,menu_fn_016488,,todo,I/O 0xFF2013,0x36
+0x016502,0,menu_encoder_poll,,todo,菜单编码器轮询,0x70
+0x016572,0,cat_fn_016572,,todo,"调用 cat_fn_03AF70, cat_fn_013DA4, cat_fn_00DEEC, cat_fn_01258A ...; I/O 0xFF2056, 0xFF2021, 0xFF2068, 0xFF23B6 ...",0x6A
+0x0165DC,0,menu_fn_0165DC,,todo,"调用 display_mode_index, jump_table_dispatch",0x3E
+0x016652,0,menu_cursor_update,,todo,菜单光标更新,0x70
+0x0166C2,0,menu_fn_0166C2,,todo,"调用 display_mode_index, jump_table_dispatch, menu_fn_0168BA, menu_fn_0168BA ...; I/O 0xFF2070, 0xFF2013, 0xFF207D, 0xFF207C",0x1F8
+0x0168BA,0,menu_fn_0168BA,,todo,调用 menu_fn_016438,0xC
+0x0168C6,0,menu_value_update,,todo,菜单值更新,0x32
+0x0168F8,0,menu_fn_0168F8,,todo,"调用 ptt_key_scan, cat_fn_00F9F4, cat_fn_00FB8A, display_prepare ...; I/O 0xFF203D, 0xFF2047",0x44
+0x01693C,0,menu_fn_01693C,,todo,"调用 display_mode_index, jump_table_dispatch, menu_fn_01646A, alc_fn_00C34A ...",0x98
+0x0169D4,0,menu_draw,,todo,菜单绘制,0x32
+0x016A06,0,menu_fn_016A06,,todo,"调用 ptt_key_scan, cat_fn_00F9F4, cat_fn_00FB8A, display_prepare ...; I/O 0xFF203D, 0xFF2047, 0xFF2080",0x6A
+0x016A70,0,menu_fn_016A70,,todo,"调用 menu_fn_016488, menu_fn_00931C, cat_fn_00A888, menu_fn_00C958; I/O 0xFF2080",0x22
+0x016A92,0,menu_fn_016A92,,todo,"调用 display_mode_index, jump_table_dispatch, menu_fn_01646A, alc_fn_00C7B6 ...",0x9A
+0x016B2C,0,cat_fn_016B2C,,todo,"调用 cat_fn_0110C8, cat_fn_00AE88, display_state_save, cat_fn_00A9BE ...; I/O 0xFF2012, 0xFFAABC, 0xFFAAC6, 0xFF2013 ...",0x11E
+0x016C4A,0,cat_fn_016C4A,,todo,"调用 isr_fn_00A71A, cat_fn_0099D4, isr_fn_009B30; I/O 0xFFAAC7, 0xFF2012, 0xFFAAC6",0xBA
+0x016D04,0,cat_fn_016D04,,todo,"调用 isr_fn_00A71A, cat_fn_0099D4, isr_fn_009B30, isr_fn_00919C ...; I/O 0xFFAAC7, 0xFF2012, 0xFFAAC6",0xCE
+0x016DD2,0,cat_fn_016DD2,,todo,"调用 cat_fn_016DF0, cat_fn_016E50; I/O 0xFF2013",0x1E
+0x016DF0,0,cat_fn_016DF0,,todo,"调用 cat_fn_016F2C, cat_fn_00A2F2, cat_fn_00A2F2, cat_fn_009F56 ...; I/O 0xFF2022, 0xFFABB9, 0xFF2008",0x60
+0x016E50,0,cat_fn_016E50,,todo,"调用 cat_fn_016F2C, cat_fn_00A2F2, cat_fn_00A2F2, cat_fn_009F56 ...; I/O 0xFF2022, 0xFFABB9, 0xFF2008, 0xFF2012 ...",0xB2
+0x016F02,0,cat_fn_016F02,,todo,"I/O 0xFFAAC0, 0xFF2012, 0xFF201B",0x2A
+0x016F2C,0,cat_fn_016F2C,,todo,"调用 cat_fn_016FB4; I/O 0xFFABB9, 0xFF2021, 0xFF2008",0x76
+0x016FA2,0,task_fn_016FA2,,todo,I/O 0xFF2007,0x12
+0x016FB4,0,cat_fn_016FB4,,todo,调用 cat_fn_00A2F2,0x6
+0x016FBA,0,task_fn_016FBA,,todo,叶子函数,0x28
+0x0170CC,0,cat_fn_0170CC,,todo,叶子函数,0x18
+0x0170E4,0,cat_fn_0170E4,,todo,"调用 cat_fn_00A06E, cat_fn_017112, cat_fn_017164, cat_fn_017164 ...; I/O 0xFF2013",0x2E
+0x017112,0,cat_fn_017112,,todo,"I/O 0xFF2012, 0xFFAC4E",0x52
+0x017164,0,cat_fn_017164,,todo,"调用 service_fn_00A89E, cat_fn_00BEBE; I/O 0xFF2012, 0xFFAC4E",0x64
+0x0171C8,0,task_panel_matrix_scan,,todo,周期任务: 面板矩阵扫描,0xB0
+0x017358,0,boot_fn_017358,,todo,"调用 boot_fn_0175D6, boot_fn_0176BE; I/O 0xFF2009, 0xFFFBA3, 0xFF23D7, 0xFF200B",0x9E
+0x0173F6,0,boot_fn_0173F6,,todo,"I/O 0xFF23D7, 0xFFFF5B",0x18
+0x01740E,0,task_fn_01740E,,todo,"调用 task_fn_0174EC; I/O 0xFF200B, 0xFFA147, 0xFF23D2",0xDE
+0x0174EC,0,task_fn_0174EC,,todo,"I/O 0xFF2060, 0xFFA145, 0xFFA146, 0xFFA147 ...",0x6A
+0x017556,0,task_fn_017556,,todo,"I/O 0xFF2009, 0xFF242E, 0xFF241A, 0xFF241B ...",0x68
+0x0175D6,0,boot_fn_0175D6,,todo,"I/O 0xFF23FD, 0xFF23FE, 0xFF2419",0x40
+0x01761E,0,task_fn_01761E,,todo,"调用 task_fn_01769C, task_fn_01769C; I/O 0xFF2009, 0xFF2430, 0xFF2431, 0xFF241F ...",0x7E
+0x01769C,0,task_fn_01769C,,todo,叶子函数,0x22
+0x0176BE,0,boot_fn_0176BE,,todo,"调用 cat_fn_035A22, cat_fn_035A22, cat_fn_035A22, cat_fn_035A22 ...; I/O 0xFF23FF, 0xFF2400, 0xFF2401, 0xFF2402 ...",0x169E
+0x019704,0,cat_fn_019704,,todo,"调用 jump_table_dispatch, cat_fn_019762, cat_fn_009488; I/O 0xFF2055, 0xFFAB33, 0xFF2013",0x5E
+0x019762,0,cat_fn_019762,,todo,I/O 0xFFAB34,0x26
+0x01980E,0,boot_fn_01980E,,todo,I/O 0xFFAB34,0x48
+0x01988E,0,cat_fn_01988E,,todo,"调用 cat_fn_019A68, cat_fn_0198B6",0x12
+0x0198B6,0,cat_fn_0198B6,,todo,"调用 jump_table_dispatch, cat_fn_009488; I/O 0xFFAB33",0x2E
+0x019900,0,boot_fn_019900,,todo,"调用 boot_fn_01C6B6, cat_fn_009488; I/O 0xFFAB33",0x12
+0x0199BC,0,task_fn_0199BC,,todo,"调用 cat_fn_019A68, task_fn_019A86, task_fn_019AA8, cat_fn_035AAC ...; I/O 0xFFAB33, 0xFFAB34, 0xFF26DC",0xAC
+0x019A68,0,cat_fn_019A68,,todo,"I/O 0xFFAB34, 0xFFAB39",0x1E
+0x019A86,0,task_fn_019A86,,todo,"I/O 0xFFAB34, 0xFF26DE",0x22
+0x019AA8,0,task_fn_019AA8,,todo,"I/O 0xFF26DF, 0xFF26E0",0x2A
+0x019AD2,0,task_fn_019AD2,,todo,"I/O 0xFF26E0, 0xFFAB34, 0xFF26DE, 0xFF26DC",0x46
+0x019C38,0,task_fn_019C38,,todo,"调用 task_fn_035AC4, task_fn_035AC4, cat_fn_035A22, task_fn_01BC9A; I/O 0xFF2020, 0xFFAB33, 0xFF26DF",0x41A
+0x01BC9A,0,task_fn_01BC9A,,todo,"调用 cat_fn_035A42, cat_fn_035A42",0x52
+0x01BE52,0,dsp_fn_01BE52,,todo,I/O 0xFF2007,0x1E
+0x01C6B6,0,boot_fn_01C6B6,,todo,"I/O 0xFF2020, 0xFF988D, 0xFF9887, 0xFF988E ...",0x58
+0x020DB4,0,menu_max_power_hf,,todo,菜单: HF MAX POWER,0x34
+0x020DE8,0,menu_max_power_50m,,todo,菜单: 50M MAX POWER,0x12
+0x020DFA,0,menu_max_power_70m,,todo,菜单: 70M MAX POWER,0x12
+0x020E0C,0,menu_max_power_am,,todo,菜单: AM MAX POWER,0x3EC
+0x0211F8,0,cat_fn_0211F8,,todo,"调用 cat_fn_009488, jump_table_dispatch, cat_fn_00DCE0, cat_fn_0013FA; I/O 0xFF2055, 0xFFA14D, 0xFF2047, 0xFF2064 ...",0xD4
+0x02137A,0,task_fn_02137A,,todo,"I/O 0xFFA14B, 0xFF2056, 0xFF2064, 0xFFA14D",0x22
+0x0213AE,0,task_fn_0213AE,,todo,"I/O 0xFFA14B, 0xFF2056",0x12
+0x021528,0,cat_fn_021528,,todo,"I/O 0xFFA14B, 0xFF2056",0x14
+0x02153C,0,task_tuner_lock,,todo,周期任务: 调谐锁定,0x66
+0x021680,0,cat_fn_021680,,todo,"I/O 0xFFA26A, 0xFF2055",0x12
+0x021790,0,cat_fn_021790,,todo,I/O 0xFFA26A,0xA
+0x021974,0,cat_fn_021974,,todo,"调用 jump_table_dispatch; I/O 0xFFA26A, 0xFFA269",0x36C
+0x021D2E,0,cat_fn_021D2E,,todo,"调用 unclassified_022378; I/O 0xFFA48C, 0xFFA48D, 0xFFA48B, 0xFF2013 ...",0x7E
+0x021DC6,0,cat_fn_021DC6,,todo,"调用 unclassified_022522; I/O 0xFFA48C, 0xFFA48D, 0xFFA48B, 0xFF2013 ...",0x8E
+0x021F1E,0,cat_fn_021F1E,,todo,"调用 jump_table_dispatch; I/O 0xFFA269, 0xFFA26A",0x38
+0x021FF0,0,cat_fn_021FF0,,todo,I/O 0xFF2013,0xA
+0x021FFA,0,cat_fn_021FFA,,todo,"调用 cat_fn_021D2E, cat_fn_021DC6, unclassified_0221A2, cat_fn_009488 ...; I/O 0xFF2013, 0xFF2056, 0xFFA269, 0xFFAB33 ...",0x1A8
+0x0221A2,0,cat_fn_0221A2,,todo,"调用 cat_fn_009488; I/O 0xFF2055, 0xFF2064, 0xFFAB33",0x1E
+0x0221F0,0,cat_fn_0221F0,,todo,调用 cat_fn_00DCE0; I/O 0xFF2064,0x16
+0x022206,0,cat_fn_022206,,todo,"调用 cat_fn_00DCE0, fram_write_word; I/O 0xFF2064",0x26
+0x022378,0,cat_fn_022378,,todo,"调用 unclassified_0223C6; I/O 0xFF2055, 0xFFA37F, 0xFFA380, 0xFFA48C ...",0x4E
+0x0223C6,0,cat_fn_0223C6,,todo,I/O 0xFF2055,0x10
+0x022522,0,cat_fn_022522,,todo,"调用 unclassified_022570; I/O 0xFF2055, 0xFFA37F, 0xFFA380, 0xFFA48C ...",0x4E
+0x022570,0,cat_fn_022570,,todo,I/O 0xFF2055,0x10
+0x022916,0,cat_fn_022916,,todo,"I/O 0xFF2055, 0xFFA37F, 0xFFA380, 0xFFA381 ...",0x56
+0x0229DA,0,cat_fn_0229DA,,todo,"I/O 0xFF2055, 0xFFA37F, 0xFFA380, 0xFFA488 ...",0x50
+0x022A72,0,cat_fn_022A72,,todo,"I/O 0xFF2055, 0xFFA37F, 0xFFA380, 0xFFA381 ...",0x48
+0x022ABA,0,cat_fn_022ABA,,todo,叶子函数,0x5C
+0x023088,0,cat_fn_023088,,todo,调用 cat_fn_035A22,0x474
+0x024CCE,0,cat_fn_024CCE,,todo,"调用 cat_fn_035A22, cat_fn_035A42",0xC4E
+0x025B06,0,task_cat_worker,,todo,周期任务: CAT 接收 worker,0x54
+0x025B5A,0,cat_queue_service,,todo,CAT 队列服务,0x38
+0x025B92,0,cat_fn_025B92,,todo,"调用 display_prepare_clear, cat_fn_035AAC, display_meter_get_value, display_meter_get_step ...; I/O 0xFFAABC, 0xFF9655, 0xFF20B2, 0xFF9651 ...",0x512
+0x0260A4,0xA,cat_fn_0260A4,sources/cat.c,ok,"调用 cat_fn_02DE8C, cat_fn_02794C",0xA
+0x0260AE,0,cat_fn_0260AE,,todo,"调用 cat_fn_02794C, cat_fn_0260A4, cat_fn_02828E, cat_fn_0260A4 ...; I/O 0xFF2019, 0xFF2035, 0xFF8A30, 0xFF8A31 ...",0x780
+0x02682E,0,cat_fn_02682E,,todo,"调用 cat_fn_0260A4, cat_fn_0260A4, display_prepare_check, cat_fn_02794C ...; I/O 0xFF2318, 0xFFAAC0, 0xFF200D, 0xFF2328 ...",0x196
+0x0269C4,0,cat_fn_0269C4,,todo,"调用 display_prepare_clear, cat_fn_02794C, cat_fn_0260A4, cat_fn_0260A4 ...; I/O 0xFF2014, 0xFF2035, 0xFF8A30, 0xFF8A31 ...",0x4A4
+0x026E68,0,cat_fn_026E68,,todo,"调用 display_prepare_set, cat_fn_02794C, cat_fn_0260A4; I/O 0xFF216A, 0xFF22D2, 0xFFAABE, 0xFF9656 ...",0x84
+0x026EEC,0,cat_fn_026EEC,,todo,"调用 display_prepare, cat_fn_02794C, task_fn_00795C, cat_fn_0260A4 ...; I/O 0xFF2035, 0xFF8A30, 0xFF8A31, 0xFF8A32 ...",0x8C2
+0x0277AE,0,cat_fn_0277AE,,todo,调用 jump_table_dispatch; I/O 0xFF964F,0x22
+0x02791E,0,cat_fn_02791E,,todo,调用 cat_fn_02794C; I/O 0xFFFF52,0x2E
+0x02794C,0,cat_fn_02794C,,todo,I/O 0xFF8A95,0xA
+0x027956,0,cat_tx_worker,,todo,CAT 发送 worker,0x2C
+0x027982,0,cat_rx_worker,,todo,CAT 接收 worker,0x88
+0x027A0A,0,cat_parser_primary,,todo,CAT 主解析器 (通道 1),0x50
+0x027A5A,0x4,cat_reply_ack,sources/asm/cat.s,ok,"CAT 回 ""A;""",0x4
+0x027A5E,0,cat_reply_error,,todo,"CAT 回 ""?;""",0x12
+0x027A70,0,cat_fn_027A70,,todo,"调用 cat_fn_035AAC; I/O 0xFF202F, 0xFF36DC, 0xFF36DA, 0xFF2030 ...",0x42
+0x027AB2,0,cat_dispatch,,todo,CAT 命令派发,0x328
+0x027DEE,0,cat_cmd_zz,,todo,CAT 命令 ZZ,0x8C
+0x027E7A,0,cat_cmd_jp,,todo,CAT 命令 JP,0x28A
+0x028104,0,cat_fn_028104,,todo,叶子函数,0x1A
+0x02811E,0,cat_fn_02811E,,todo,叶子函数,0xC
+0x02812A,0,cat_fn_02812A,,todo,叶子函数,0xC
+0x028136,0,cat_cmd_ab,,todo,CAT 命令 AB,0xC
+0x028142,0,cat_cmd_AC,,todo,CAT 命令处理 (0x27AFA 表),0xB0
+0x0281F2,0,cat_cmd_AG,,todo,CAT 命令处理 (0x27AFA 表),0x9C
+0x02828E,0,cat_fn_02828E,,todo,"I/O 0xFF2438, 0xFF2031, 0xFF968F",0x18
+0x0282A6,0,cat_fn_0282A6,,todo,叶子函数,0x12
+0x0282B8,0,cat_cmd_AI,,todo,CAT 命令处理 (0x27AFA 表),0x56
+0x02830E,0,cat_cmd_AM,,todo,CAT 命令处理 (0x27AFA 表),0xC
+0x02831A,0x4,cat_cmd_AN,sources/asm/cat.s,ok,CAT 命令处理 (0x27AFA 表),0x4
+0x02831E,0,cat_cmd_AO,,todo,CAT 命令处理 (0x27AFA 表),0xA2
+0x0283C0,0,cat_cmd_AV,,todo,CAT 命令处理 (0x27AFA 表),0xB4
+0x028474,0,cat_fn_028474,,todo,"I/O 0xFFAC1F, 0xFFABCB, 0xFFABCF",0x18
+0x02848C,0,cat_cmd_BA,,todo,CAT 命令处理 (0x27AFA 表),0xC
+0x028498,0,cat_cmd_BC,,todo,CAT 命令处理 (0x27AFA 表),0x66
+0x0284FE,0,cat_cmd_BD,,todo,CAT 命令处理 (0x27AFA 表),0x2E
+0x02852C,0,cat_fn_02852C,,todo,I/O 0xFFAAC0,0x3C
+0x028568,0x4,cat_cmd_BG,sources/asm/cat.s,ok,CAT 命令处理 (0x27AFA 表),0x4
+0x02856C,0,cat_cmd_BI,,todo,CAT 命令处理 (0x27AFA 表),0xA4
+0x028610,0,cat_cmd_BM,,todo,CAT 命令处理 (0x27AFA 表),0xC
+0x02861C,0,cat_cmd_BP,,todo,CAT 命令处理 (0x27AFA 表),0x11C
+0x028738,0,cat_cmd_BS,,todo,CAT 命令处理 (0x27AFA 表),0xB8
+0x0287F0,0,cat_cmd_BY,,todo,CAT 命令处理 (0x27AFA 表),0x30
+0x028820,0,cat_cmd_CF,,todo,CAT 命令处理 (0x27AFA 表),0x1A6
+0x0289C6,0,cat_cmd_CH,,todo,CAT 命令处理 (0x27AFA 表),0x44
+0x028A0A,0,cat_cmd_CN,,todo,CAT 命令处理 (0x27AFA 表),0xB8
+0x028AC2,0,cat_cmd_CO,,todo,CAT 命令处理 (0x27AFA 表),0x1E4
+0x028CA6,0,cat_fn_028CA6,,todo,调用 cat_fn_009894; I/O 0xFF2030,0x14
+0x028CBA,0xA,cat_fn_028CBA,sources/cat.c,ok,"调用 display_state_save, cat_fn_00A888",0xA
+0x028CC4,0,cat_cmd_CS,,todo,CAT 命令处理 (0x27AFA 表),0x4A
+0x028D0E,0,cat_cmd_CT,,todo,CAT 命令处理 (0x27AFA 表),0xA8
+0x028DB6,0,cat_fn_028DB6,,todo,I/O 0xFF206F,0x1C
+0x028DD2,0,cat_cmd_DA,,todo,CAT 命令处理 (0x27AFA 表),0x168
+0x028F3A,0,cat_cmd_DN,,todo,CAT 命令处理 (0x27AFA 表),0x1C
+0x028F56,0x4,cat_cmd_DP,sources/asm/cat.s,ok,CAT 命令处理 (0x27AFA 表),0x4
+0x028F5A,0x4,cat_cmd_DS,sources/asm/cat.s,ok,CAT 命令处理 (0x27AFA 表),0x4
+0x028F5E,0,cat_cmd_DT,,todo,CAT 命令处理 (0x27AFA 表),0x25E
+0x0291BC,0,cat_cmd_ED,,todo,CAT 命令处理 (0x27AFA 表),0xEA
+0x0292A6,0,cat_cmd_EK,,todo,CAT 命令处理 (0x27AFA 表),0xC
+0x0292B2,0,cat_cmd_EM,,todo,CAT 命令处理 (0x27AFA 表),0x12A
+0x0293DC,0,cat_cmd_EN,,todo,CAT 命令处理 (0x27AFA 表),0xA8
+0x029484,0,cat_cmd_EO,,todo,CAT 命令处理 (0x27AFA 表),0xFA
+0x02957E,0,cat_fn_02957E,,todo,"调用 cat_fn_032E1E, cat_fn_00AA78, cat_fn_00A6CE, display_state_save ...; I/O 0xFF20B6, 0xFF8A33, 0xFF2013, 0xFF2012 ...",0x9E
+0x02961C,0,cat_cmd_EU,,todo,CAT 命令处理 (0x27AFA 表),0x12
+0x02962E,0,cat_cmd_EX,,todo,CAT 命令处理 (0x27AFA 表),0x98
+0x0296C6,0,cat_cmd_FA,,todo,CAT 命令处理 (0x27AFA 表),0xF2
+0x0297B8,0,cat_fn_0297B8,,todo,"调用 display_value_format; I/O 0xFF20B6, 0xFF206D, 0xFF206C, 0xFF230C",0x38
+0x0297F0,0,cat_fn_0297F0,,todo,叶子函数,0x28
+0x029818,0,cat_cmd_FB,,todo,CAT 命令处理 (0x27AFA 表),0x14
+0x02982C,0,cat_cmd_FD,,todo,CAT 命令处理 (0x27AFA 表),0x18E
+0x0299BA,0,cat_fn_0299BA,,todo,叶子函数,0x18
+0x0299D2,0,cat_fn_0299D2,,todo,"调用 cat_fn_0346AA, cat_fn_011AFE; I/O 0xFF200D, 0xFFAB25, 0xFF22FA, 0xFF2358 ...",0x56
+0x029A28,0x4,cat_cmd_FK,sources/asm/cat.s,ok,CAT 命令处理 (0x27AFA 表),0x4
+0x029A2C,0,cat_cmd_FN,,todo,CAT 命令处理 (0x27AFA 表),0x48
+0x029A74,0x4,cat_cmd_FR,sources/asm/cat.s,ok,CAT 命令处理 (0x27AFA 表),0x4
+0x029A78,0x4,cat_cmd_FS,sources/asm/cat.s,ok,CAT 命令处理 (0x27AFA 表),0x4
+0x029AD4,0,cat_cmd_FT,,todo,CAT 命令处理 (0x27AFA 表),0x5E
+0x029B32,0,cat_cmd_GT,,todo,CAT 命令处理 (0x27AFA 表),0xBA
+0x029BEC,0,cat_cmd_ID,,todo,CAT 命令处理 (0x27AFA 表),0xFA
+0x029CE6,0,cat_cmd_IF,,todo,CAT 命令处理 (0x27AFA 表),0x16E
+0x029E54,0,cat_cmd_IS,,todo,CAT 命令处理 (0x27AFA 表),0x116
+0x029F6A,0x4,cat_cmd_KC,sources/asm/cat.s,ok,CAT 命令处理 (0x27AFA 表),0x4
+0x029F6E,0,cat_cmd_KM,,todo,CAT 命令处理 (0x27AFA 表),0xD2
+0x02A040,0,cat_cmd_KP,,todo,CAT 命令处理 (0x27AFA 表),0x8C
+0x02A0CC,0,cat_cmd_KR,,todo,CAT 命令处理 (0x27AFA 表),0x80
+0x02A14C,0,cat_cmd_KS,,todo,CAT 命令处理 (0x27AFA 表),0x9E
+0x02A1EA,0,cat_cmd_KT,,todo,CAT 命令处理 (0x27AFA 表),0x10E
+0x02A328,0,cat_fn_02A328,,todo,"调用 display_prepare, alc_fn_00ABAC, cat_fn_00AB94; I/O 0xFF203D, 0xFF2047, 0xFF2020, 0xFF2064 ...",0xE8
+0x02A410,0,cat_cmd_KY,,todo,CAT 命令处理 (0x27AFA 表),0xA2
+0x02A4B2,0,cat_cmd_LK,,todo,CAT 命令处理 (0x27AFA 表),0x6C
+0x02A51E,0,cat_cmd_LM,,todo,CAT 命令处理 (0x27AFA 表),0xE8
+0x02A606,0,cat_cmd_MA,,todo,CAT 命令处理 (0x27AFA 表),0x10
+0x02A616,0,cat_cmd_MB,,todo,CAT 命令处理 (0x27AFA 表),0x10
+0x02A626,0,cat_cmd_MC,,todo,CAT 命令处理 (0x27AFA 表),0x116
+0x02A73C,0,cat_fn_02A73C,,todo,"调用 cat_fn_00A2F2, cat_fn_035A42",0x58
+0x02A7F4,0,cat_cmd_MD,,todo,CAT 命令处理 (0x27AFA 表),0xB6
+0x02A8AA,0,cat_fn_02A8AA,,todo,"调用 display_prepare_invert, cat_fn_02A8BC, display_prepare",0x12
+0x02A8BC,0,cat_fn_02A8BC,,todo,"I/O 0xFF206C, 0xFF2070",0x3A
+0x02A902,0,cat_cmd_MG,,todo,CAT 命令处理 (0x27AFA 表),0x15A
+0x02AA5C,0,cat_fn_02AA5C,,todo,"调用 display_prepare_select, jump_table_dispatch; I/O 0xFF206C, 0xFFAB10",0x4A
+0x02AAC2,0x4,cat_cmd_MK,sources/asm/cat.s,ok,CAT 命令处理 (0x27AFA 表),0x4
+0x02AAC6,0,cat_cmd_ML,,todo,CAT 命令处理 (0x27AFA 表),0xFA
+0x02ABC0,0,cat_cmd_MR,,todo,CAT 命令处理 (0x27AFA 表),0xE6
+0x02ACA6,0,cat_cmd_MS,,todo,CAT 命令处理 (0x27AFA 表),0x60
+0x02AD06,0,cat_cmd_MT,,todo,CAT 命令处理 (0x27AFA 表),0x72
+0x02AD78,0,cat_cmd_MW,,todo,CAT 命令处理 (0x27AFA 表),0xD4
+0x02AE4C,0,cat_fn_02AE4C,,todo,"调用 cat_fn_0282A6, cat_fn_01450A, cat_fn_0282A6, cat_fn_035B76 ...; I/O 0xFF8A35, 0xFFA934, 0xFF2034, 0xFF9892 ...",0x226
+0x02B072,0,cat_cmd_MX,,todo,CAT 命令处理 (0x27AFA 表),0x52
+0x02B0C4,0,cat_cmd_NA,,todo,CAT 命令处理 (0x27AFA 表),0x66
+0x02B12A,0,cat_cmd_NB,,todo,CAT 命令处理 (0x27AFA 表),0x5E
+0x02B188,0,cat_cmd_NL,,todo,CAT 命令处理 (0x27AFA 表),0xB4
+0x02B23C,0,cat_cmd_NR,,todo,CAT 命令处理 (0x27AFA 表),0x8A
+0x02B2C6,0,cat_cmd_OI,,todo,CAT 命令处理 (0x27AFA 表),0xE
+0x02B2D4,0,cat_cmd_OS,,todo,CAT 命令处理 (0x27AFA 表),0xA4
+0x02B378,0,cat_cmd_PA,,todo,CAT 命令处理 (0x27AFA 表),0xA0
+0x02B418,0,cat_cmd_PB,,todo,CAT 命令处理 (0x27AFA 表),0xBE
+0x02B4D6,0,cat_cmd_PC,,todo,CAT 命令处理 (0x27AFA 表),0xAA
+0x02B580,0,cat_cmd_PE,,todo,CAT 命令处理 (0x27AFA 表),0x484
+0x02BA04,0,cat_cmd_PL,,todo,CAT 命令处理 (0x27AFA 表),0xA2
+0x02BAA6,0,cat_cmd_PR,,todo,CAT 命令处理 (0x27AFA 表),0xE6
+0x02BB8C,0,cat_cmd_PS,,todo,CAT 命令处理 (0x27AFA 表),0x30
+0x02BBBC,0,cat_cmd_QI,,todo,CAT 命令处理 (0x27AFA 表),0xC
+0x02BBC8,0,cat_cmd_QR,,todo,CAT 命令处理 (0x27AFA 表),0xC
+0x02BBD4,0,cat_cmd_QS,,todo,CAT 命令处理 (0x27AFA 表),0xC
+0x02BBE0,0,cat_cmd_RA,,todo,CAT 命令处理 (0x27AFA 表),0xD0
+0x02BCB0,0,cat_cmd_RC,,todo,CAT 命令处理 (0x27AFA 表),0x2A
+0x02BCDA,0,cat_cmd_RD,,todo,CAT 命令处理 (0x27AFA 表),0x8A
+0x02BD64,0,cat_cmd_RF,,todo,CAT 命令处理 (0x27AFA 表),0xC2
+0x02BE2C,0,cat_cmd_RG,,todo,CAT 命令处理 (0x27AFA 表),0xA8
+0x02BED4,0,cat_cmd_RI,,todo,CAT 命令处理 (0x27AFA 表),0x6E
+0x02BF42,0,cat_cmd_RL,,todo,CAT 命令处理 (0x27AFA 表),0xB2
+0x02BFF4,0,cat_cmd_RM,,todo,CAT 命令处理 (0x27AFA 表),0x7A
+0x02C06E,0x4,cat_cmd_RO,sources/asm/cat.s,ok,CAT 命令处理 (0x27AFA 表),0x4
+0x02C072,0,cat_cmd_RS,,todo,CAT 命令处理 (0x27AFA 表),0x28
+0x02C09A,0,cat_cmd_RT,,todo,CAT 命令处理 (0x27AFA 表),0x7E
+0x02C118,0,cat_cmd_RU,,todo,CAT 命令处理 (0x27AFA 表),0x8A
+0x02C1A2,0,cat_cmd_SC,,todo,CAT 命令处理 (0x27AFA 表),0xA2
+0x02C244,0,cat_cmd_SD,,todo,CAT 命令处理 (0x27AFA 表),0x86
+0x02C2CA,0,cat_cmd_SF,,todo,CAT 命令处理 (0x27AFA 表),0x10A
+0x02C400,0,cat_cmd_SH,,todo,CAT 命令处理 (0x27AFA 表),0x262
+0x02C662,0,cat_cmd_SM,,todo,CAT 命令处理 (0x27AFA 表),0x4C
+0x02C6AE,0,cat_cmd_SQ,,todo,CAT 命令处理 (0x27AFA 表),0xAA
+0x02C758,0,cat_cmd_SS,,todo,CAT 命令处理 (0x27AFA 表),0x304
+0x02CB5A,0,cat_cmd_ST,,todo,CAT 命令处理 (0x27AFA 表),0x5A
+0x02CBB4,0,cat_cmd_SV,,todo,CAT 命令处理 (0x27AFA 表),0xC
+0x02CBC0,0x4,cat_cmd_SY,sources/asm/cat.s,ok,CAT 命令处理 (0x27AFA 表),0x4
+0x02CBC4,0,cat_cmd_TS,,todo,CAT 命令处理 (0x27AFA 表),0x5E
+0x02CC22,0,cat_cmd_TX,,todo,CAT 命令处理 (0x27AFA 表),0x5E
+0x02CC80,0x4,cat_cmd_UL,sources/asm/cat.s,ok,CAT 命令处理 (0x27AFA 表),0x4
+0x02CC84,0,cat_cmd_UP,,todo,CAT 命令处理 (0x27AFA 表),0x1C
+0x02CCA0,0,cat_cmd_VD,,todo,CAT 命令处理 (0x27AFA 表),0xAE
+0x02CD4E,0x4,cat_cmd_VF,sources/asm/cat.s,ok,CAT 命令处理 (0x27AFA 表),0x4
+0x02CD52,0,cat_cmd_VG,,todo,CAT 命令处理 (0x27AFA 表),0xB8
+0x02CE0A,0,cat_fn_02CE0A,,todo,"I/O 0xFFAC22, 0xFFABCB, 0xFFABCE",0x18
+0x02CE22,0,cat_cmd_VM,,todo,CAT 命令处理 (0x27AFA 表),0xC
+0x02CE2E,0,cat_cmd_VS,,todo,CAT 命令处理 (0x27AFA 表),0x4C
+0x02CE7A,0x4,cat_cmd_VT,sources/asm/cat.s,ok,CAT 命令处理 (0x27AFA 表),0x4
+0x02CE88,0,cat_cmd_VX,,todo,CAT 命令处理 (0x27AFA 表),0x64
+0x02CEEC,0,cat_cmd_XT,,todo,CAT 命令处理 (0x27AFA 表),0x7E
+0x02CF6A,0,cat_cmd_ZI,,todo,CAT 命令处理 (0x27AFA 表),0x1C
+0x02CF86,0,cat_cmd_sp,,todo,CAT 命令 SP,0x38
+0x02CFBE,0,cat_sp_admin,,todo,CAT SPA 服务子命令,0x58
+0x02D016,0,cat_sp_write_fram,,todo,CAT SPW 写 FRAM,0x60
+0x02D076,0,cat_sp_read_fram,,todo,CAT SPR 读 FRAM,0x72
+0x02D0E8,0,cat_sp_write_settings,,todo,CAT SPw 写设置表,0x60
+0x02D148,0,cat_sp_read_settings,,todo,CAT SPr 读设置表,0x9E
+0x02D1E6,0,cat_sp_meter,,todo,CAT SPM 仪表/温度,0x1E2
+0x02D3C8,0,cat_sp_service_item,,todo,CAT SPN 服务菜单项,0x90
+0x02D458,0,cat_sps_dr,,todo,CAT SPS DR,0x90
+0x02D4E8,0,cat_cmd_ve,,todo,CAT 命令 VE,0x2D6
+0x02D7BE,0,cat_fn_02D7BE,,todo,叶子函数,0x8
+0x02D7C6,0,cat_cmd_E0,,todo,CAT 命令处理 (0x27AFA 表),0x24
+0x02D7EA,0,cat_fn_02D7EA,,todo,"I/O 0xFF2397, 0xFF2006, 0xFF2007",0x6C
+0x02D8D6,0,cat_cmd_e8,,todo,CAT 命令 E8,0x2C
+0x02D902,0,cat_fn_02D902,,todo,"调用 boot_fn_00A4E2; I/O 0xFF2397, 0xFF2006, 0xFF2007",0x72
+0x02D9C6,0,isr_fn_02D9C6,,todo,"调用 fram_read_word, boot_cat_queue_init; I/O 0xFFABB9, 0xFFFF62",0x1C
+0x02D9E2,0,boot_cat_queue_init,,todo,启动: CAT 队列初始化,0xE8
+0x02DACA,0,isr_152,,todo,中断向量 152,0x26
+0x02DAF0,0,isr_153,,todo,中断向量 153,0x25C
+0x02DE8C,0,cat_fn_02DE8C,,todo,调用 cat_fn_02DECC; I/O 0xFFFD56,0x2A
+0x02DEB6,0,isr_fn_02DEB6,,todo,"I/O 0xFF8A95, 0xFF36DE",0x16
+0x02DECC,0,cat_fn_02DECC,,todo,"调用 cat_fn_035AAC, cat_fn_02791E; I/O 0xFF8A95, 0xFF8A96",0x42
+0x02DF0E,0,isr_fn_02DF0E,,todo,叶子函数,0x10
+0x02DF1E,0,isr_fn_02DF1E,,todo,叶子函数,0xC
+0x02DF2A,0,isr_154,,todo,中断向量 154,0x54
+0x02DF7E,0xA,task_beep_timer,sources/task.c,ok,周期任务: 蜂鸣器倒计时,0xA
+0x02DF88,0,beep_timer_dec,,todo,蜂鸣器倒计时递减,0x2C
+0x02DFB4,0,beep_timer_task,,todo,蜂鸣器任务,0x58
+0x02E00C,0,cat_parser_secondary,,todo,CAT 次解析器 (通道 2),0xAC
+0x02E0B8,0,cat_fn_02E0B8,,todo,调用 jump_table_dispatch; I/O 0xFF2B1B,0x204
+0x02E2BC,0,boot_cat_buffer_init,,todo,启动: CAT 缓冲初始化,0xB4
+0x02E370,0,isr_148,,todo,中断向量 148,0x26
+0x02E396,0,isr_149,,todo,中断向量 149,0x10A
+0x02E4A0,0,isr_fn_02E4A0,,todo,"调用 cat_fn_035AAC; I/O 0xFF2B1C, 0xFF2708, 0xFF2B1D",0x54
+0x02E4F4,0,isr_150,,todo,中断向量 150,0x54
+0x02E548,0,task_cat_service,,todo,周期任务: CAT 服务,0x16
+0x02E55E,0,cat_fn_02E55E,,todo,"调用 cat_fn_02E5D8, cat_fn_02E8FC; I/O 0xFF2050, 0xFF2051, 0xFF8A34",0x7A
+0x02E5D8,0,cat_fn_02E5D8,,todo,I/O 0xFFABBB,0xC
+0x02E5E4,0,cat_service_poll,,todo,CAT 服务轮询,0x66
+0x02E686,0,cat_service_handle,,todo,CAT 服务处理,0x13A
+0x02E8F8,0x4,cat_fn_02E8F8,sources/asm/cat.s,ok,调用 task_fn_0052B2,0x4
+0x02E8FC,0,cat_fn_02E8FC,,todo,"调用 cat_fn_009282, cat_fn_02E9B2, cat_fn_00BB32; I/O 0xFFAAE9, 0xFF2050, 0xFF98BE, 0xFF98C4",0x38
+0x02E99A,0,cat_fn_02E99A,,todo,"I/O 0xFF2050, 0xFFAAE9",0x18
+0x02E9B2,0,cat_fn_02E9B2,,todo,I/O 0xFF2050,0xC
+0x02E9BE,0,cat_fn_02E9BE,,todo,调用 unclassified_03C3C8; I/O 0xFF2050,0x10
+0x02E9CE,0,cat_fn_02E9CE,,todo,"I/O 0xFF2358, 0xFF98C0",0x20
+0x02E9EE,0,cat_fn_02E9EE,,todo,"调用 boot_fn_00A5C2; I/O 0xFF98C0, 0xFFAAEA",0x24
+0x02EA12,0,cat_fn_02EA12,,todo,I/O 0xFF98C4,0x10
+0x02EBA8,0,task_fn_02EBA8,,todo,"调用 cat_fn_03D1AE, cat_fn_02EE56, boot_menu_init, task_fn_02FB32 ...; I/O 0xFF2026, 0xFFABBB, 0xFF2025, 0xFF2019 ...",0xEA
+0x02EC92,0,boot_cat_init,,todo,启动: CAT 初始化,0x2A
+0x02ECBC,0,task_fn_02ECBC,,todo,"调用 task_fn_02F7C8; I/O 0xFF2025, 0xFFFF43, 0xFF96B6, 0xFF2026 ...",0x48
+0x02ED04,0,cat_fn_02ED04,,todo,"调用 display_prepare_select; I/O 0xFF2019, 0xFF206D",0x16
+0x02ED1A,0x1E,cat_fn_02ED1A,sources/cat.c,ok,"调用 display_prepare_select, cat_fn_009810, display_state_save; I/O 0xFF2019, 0xFF206D",0x1E
+0x02ED38,0,cat_fn_02ED38,,todo,"I/O 0xFFAAC0, 0xFF20C7, 0xFFAAC1, 0xFF2121",0x3C
+0x02ED74,0,boot_menu_init,,todo,启动: 菜单初始化,0x6C
+0x02EDE0,0,settings_fn_02EDE0,,todo,"I/O 0xFF2025, 0xFFABBB, 0xFF2024",0x28
+0x02EE08,0,cat_fn_02EE08,,todo,"调用 cat_fn_03D1F2, display_value_format; I/O 0xFF2358, 0xFF230C, 0xFFA934, 0xFFA935 ...",0x4E
+0x02EE56,0x8,cat_fn_02EE56,sources/asm/cat.s,ok,I/O 0xFF969C,0x8
+0x02EE5E,0,cat_fn_02EE5E,,todo,"I/O 0xFF969C, 0xFF969D",0x14
+0x02EE72,0,task_menu_dispatch,,todo,周期任务: 菜单派发,0x84
+0x02EEF6,0,task_fn_02EEF6,,todo,I/O 0xFF2025,0xCC
+0x02F0C0,0xA,task_fn_02F0C0,sources/task.c,ok,I/O 0xFF200E,0xA
+0x02F1FC,0,task_fn_02F1FC,,todo,"调用 task_fn_02F0C0, cat_fn_0099D4, cat_fn_00BB32; I/O 0xFF2023, 0xFF969C",0x26
+0x02F28C,0,cat_fn_02F28C,,todo,"调用 cat_fn_02FA86; I/O 0xFF969C, 0xFF969D",0x16
+0x02F41C,0,cat_fn_02F41C,,todo,"调用 cat_fn_02FA86; I/O 0xFF2023, 0xFF969C, 0xFF2025, 0xFF969D",0x4C
+0x02F7C8,0,task_fn_02F7C8,,todo,"调用 task_fn_02F1FC, cat_fn_00BB32; I/O 0xFF2023, 0xFF969C, 0xFF969D",0x3A
+0x02F802,0,boot_fn_02F802,,todo,"I/O 0xFF969C, 0xFF2024, 0xFF969D",0x22
+0x02FA86,0,cat_fn_02FA86,,todo,"调用 cat_fn_02FADC; I/O 0xFFFE8B, 0xFFFE8C",0x16
+0x02FADC,0,cat_fn_02FADC,,todo,I/O 0xFF969A,0x36
+0x02FB32,0,task_fn_02FB32,,todo,"I/O 0xFFFE8A, 0xFFFE88, 0xFFFE89, 0xFFFE8C ...",0x32
+0x02FB64,0x6,cat_fn_02FB64,sources/cat.c,ok,调用 task_fn_02FB32,0x6
+0x02FB6A,0,isr_156,,todo,中断向量 156,0x2E
+0x02FB98,0,isr_157,,todo,中断向量 157,0x90
+0x02FCDE,0,task_fn_02FCDE,,todo,"I/O 0xFF2025, 0xFF96B5",0x24
+0x02FD14,0,task_fn_02FD14,,todo,"I/O 0xFF2009, 0xFF969C, 0xFF96A3, 0xFF96A4",0x2C
+0x02FD40,0,isr_158,,todo,中断向量 158,0x58
+0x02FD98,0,cat_fn_02FD98,,todo,"调用 cat_fn_03D1AE, cat_fn_02EE08; I/O 0xFF2026, 0xFF2019, 0xFF2017",0x34
+0x02FDCC,0,task_fn_02FDCC,,todo,"调用 cat_fn_03D1AE, cat_fn_02EE08, task_fn_030A0C, task_fn_030A58 ...; I/O 0xFF2019, 0xFF2017, 0xFF2023, 0xFF96DE ...",0x7A
+0x0300EE,0,cat_fn_0300EE,,todo,"I/O 0xFF96DE, 0xFF96DF, 0xFF96E0",0x18
+0x030106,0,cat_fn_030106,,todo,"调用 cat_fn_034374, cat_fn_03D1AE, cat_fn_0343C6; I/O 0xFF2025, 0xFF969C, 0xFFFBA4, 0xFF969A ...",0x3E
+0x03019A,0,cat_fn_03019A,,todo,"调用 cat_fn_03D1AE, cat_fn_00BB24; I/O 0xFF96DE, 0xFF96E4, 0xFF96DF, 0xFF96E5 ...",0x7A
+0x030214,0,cat_fn_030214,,todo,"调用 cat_fn_0308AA, cat_fn_030106; I/O 0xFF96E4, 0xFF96DE, 0xFF96E5, 0xFF96DF ...",0x2E
+0x0308AA,0,cat_fn_0308AA,,todo,"调用 cat_fn_0099D4, cat_fn_00BB32; I/O 0xFF2023, 0xFFFBA4, 0xFF969C, 0xFF969D",0x40
+0x0309BC,0,task_fn_0309BC,,todo,"I/O 0xFF9698, 0xFF96E0",0x50
+0x030A0C,0,task_fn_030A0C,,todo,"I/O 0xFF96EE, 0xFF96EF, 0xFF9698",0x4C
+0x030A58,0,task_fn_030A58,,todo,"I/O 0xFF9698, 0xFF96EE, 0xFF96EF, 0xFF96E8 ...",0xC6
+0x030B1E,0,task_fn_030B1E,,todo,"I/O 0xFF96EE, 0xFF96EF",0x6E
+0x030B8C,0,boot_key_init,,todo,启动: 按键初始化,0x28
+0x030BB4,0,task_fn_030BB4,,todo,"调用 task_fn_030C70, jump_table_dispatch, cat_fn_030EAE, task_fn_00E492 ...; I/O 0xFF246F, 0xFF201C, 0xFF2017, 0xFF2023 ...",0x70
+0x030C70,0,task_fn_030C70,,todo,"调用 task_fn_030D9E, jump_table_dispatch, cat_fn_030EAE, task_fn_005328 ...; I/O 0xFF2470, 0xFF202A, 0xFF201D, 0xFF201C ...",0x8C
+0x030D5A,0,cat_fn_030D5A,,todo,"I/O 0xFF2015, 0xFF2016, 0xFF201C, 0xFF2470",0x3A
+0x030D94,0,boot_fn_030D94,,todo,I/O 0xFF2470,0xA
+0x030D9E,0,task_fn_030D9E,,todo,"I/O 0xFF201C, 0xFF2471, 0xFF2392, 0xFF2016 ...",0xE2
+0x030E80,0,cat_fn_030E80,,todo,"调用 task_fn_005492, cat_fn_030D5A; I/O 0xFF2470, 0xFF2016",0x1A
+0x030E9A,0,audio_fn_030E9A,,todo,"调用 cat_fn_030EAE, task_fn_00E492",0x14
+0x030EAE,0,cat_fn_030EAE,,todo,"调用 display_prepare_select, alc_fn_00ABAC, cat_fn_00AB88; I/O 0xFFAB8C, 0xFF2365",0x3E
+0x030EEC,0,task_fn_030EEC,,todo,"I/O 0xFF2538, 0xFFAB89",0x28
+0x030F18,0,cat_fn_030F18,,todo,"I/O 0xFFAB8D, 0xFF243A",0x16
+0x030F50,0,task_fn_030F50,,todo,"调用 task_fn_03D1CA, task_fn_032390, task_fn_03244C, task_fn_03135A ...; I/O 0xFF2484",0x48
+0x031242,0,cat_fn_031242,,todo,"I/O 0xFF201D, 0xFF2484",0x12
+0x031342,0,cat_fn_031342,,todo,I/O 0xFF2538,0x12
+0x031354,0x6,cat_fn_031354,sources/cat.c,ok,调用 cat_fn_031342,0x6
+0x03135A,0,task_fn_03135A,,todo,"调用 task_fn_031402, task_fn_03239A, task_fn_03143E, task_fn_032406; I/O 0xFF201D, 0xFFAB8B, 0xFF201E",0x96
+0x0313F0,0,cat_fn_0313F0,,todo,I/O 0xFF201D,0x12
+0x031402,0,task_fn_031402,,todo,"I/O 0xFF2016, 0xFF201E, 0xFFFBA1",0x3C
+0x03143E,0,task_fn_03143E,,todo,"I/O 0xFF2016, 0xFF201E, 0xFFFBA1",0x3A
+0x031478,0,task_fn_031478,,todo,"I/O 0xFF201E, 0xFF2016, 0xFFAB8B, 0xFF201D ...",0xB6
+0x03152E,0,cat_fn_03152E,,todo,I/O 0xFF201D,0x12
+0x0315A2,0,cat_fn_0315A2,,todo,"调用 cat_fn_0316E0, cat_fn_031EA4, cat_fn_031242, cat_fn_03152E ...; I/O 0xFF202A, 0xFF2492",0x48
+0x0315EA,0,task_fn_0315EA,,todo,调用 jump_table_dispatch; I/O 0xFF2490,0x1A
+0x0316E0,0,cat_fn_0316E0,,todo,"I/O 0xFF202A, 0xFF201D, 0xFF2490",0x22
+0x031702,0,task_fn_031702,,todo,"调用 jump_table_dispatch; I/O 0xFF2492, 0xFF2009, 0xFF247A",0x48
+0x031892,0,cat_fn_031892,,todo,"调用 cat_fn_03193A, cat_fn_03196A, boot_fn_00A5C2; I/O 0xFF203C, 0xFF202A, 0xFF2492, 0xFF247E ...",0x62
+0x0318F4,0,cat_fn_0318F4,,todo,"调用 cat_fn_031342; I/O 0xFF2493, 0xFF247E, 0xFF247A, 0xFF2494 ...",0x46
+0x03193A,0,cat_fn_03193A,,todo,I/O 0xFF247E,0x10
+0x03196A,0,cat_fn_03196A,,todo,叶子函数,0xA
+0x031974,0,cat_fn_031974,,todo,叶子函数,0xA
+0x031992,0,cat_fn_031992,,todo,"I/O 0xFF2016, 0xFF2484, 0xFF2492",0x1C
+0x0319AE,0,cat_fn_0319AE,,todo,"调用 cat_fn_031974, fram_read_word, boot_fn_00A4E2, cat_fn_0316E0; I/O 0xFF2486, 0xFF2487, 0xFF247C, 0xFF2485 ...",0x52
+0x031A00,0,cat_fn_031A00,,todo,"调用 cat_fn_03196A, fram_read_word, fram_read_word, cat_fn_03193A ...; I/O 0xFF2491, 0xFF247E, 0xFF247F, 0xFF247C ...",0x86
+0x031AA4,0,task_fn_031AA4,,todo,调用 jump_table_dispatch; I/O 0xFF2485,0x2E
+0x031EA4,0,cat_fn_031EA4,,todo,"I/O 0xFF203D, 0xFF202A, 0xFF201D, 0xFF201F ...",0x42
+0x032122,0,cat_fn_032122,,todo,"I/O 0xFFABE6, 0xFF201F",0x26
+0x032182,0,cat_fn_032182,,todo,调用 cat_fn_031354,0xE
+0x032390,0xA,task_fn_032390,sources/task.c,ok,"调用 task_fn_0323C8, task_fn_032418",0xA
+0x03239A,0,task_fn_03239A,,todo,"I/O 0xFF201E, 0xFF201D, 0xFF2482",0x2E
+0x0323C8,0,task_fn_0323C8,,todo,"调用 task_fn_031402; I/O 0xFF201D, 0xFF201E, 0xFF2482, 0xFF2392",0x3E
+0x032406,0,task_fn_032406,,todo,"I/O 0xFF201D, 0xFF2483",0x12
+0x032418,0,task_fn_032418,,todo,"调用 task_fn_03143E; I/O 0xFF201D, 0xFF2483, 0xFF2392",0x34
+0x03244C,0,task_fn_03244C,,todo,"I/O 0xFF201E, 0xFF2478, 0xFF2392",0x2C
+0x032478,0x56,main,sources/main.c,ok,主循环,0x56
+0x0324CE,0x39C,task_display_update,sources/asm/task.s,ok,周期任务: 显示刷新,0x39C
+0x03286A,0x3A,display_value_peek,sources/asm/display.s,ok,显示值试探 (+0x5DC),0x3A
+0x0328A4,0xC,display_value_offset_b,sources/asm/display.s,ok,显示值偏移 B (0xFF20B4),0xC
+0x0328B0,0x30,display_value_offset_a,sources/asm/display.s,ok,显示值偏移 A (0xFF20B4),0x30
+0x0328E0,0xAE,display_range_clamp,sources/asm/display.s,ok,显示范围钳位,0xAE
+0x03298E,0,cat_fn_03298E,,todo,调用 display_mode_index,0x10
+0x03299E,0,cat_fn_03299E,,todo,"I/O 0xFFAAC1, 0xFFAAC0, 0xFF20C6, 0xFF2120",0x34
+0x0329D2,0xA,display_mode_index,sources/asm/display.s,ok,显示模式索引 (0xFF206C & 0x0F),0xA
+0x0329DC,0x3A,display_mode_classify,sources/asm/display.s,ok,显示模式分类,0x3A
+0x032A16,0,task_fn_032A16,,todo,"I/O 0xFF206C, 0xFF2384, 0xFF2010",0x22
+0x032A38,0,task_fn_032A38,,todo,"I/O 0xFF2364, 0xFF2385, 0xFF2010, 0xFF2027 ...",0x38
+0x032A70,0x6,cat_fn_032A70,sources/cat.c,ok,调用 cat_fn_032A76,0x6
+0x032A76,0,cat_fn_032A76,,todo,"调用 cat_fn_00A902, cat_fn_0110C8, cat_fn_0336DE, cat_fn_032AEE ...; I/O 0xFF2012, 0xFFAABC, 0xFFAABE, 0xFF2018",0x78
+0x032AEE,0,cat_fn_032AEE,,todo,"I/O 0xFF2020, 0xFF2007",0x3C
+0x032E1E,0,cat_fn_032E1E,,todo,"调用 cat_fn_033024, cat_fn_0336DE, cat_fn_033008, cat_fn_033034 ...; I/O 0xFF2013, 0xFF2034, 0xFF2012, 0xFFAABC ...",0x170
+0x032F8E,0,cat_fn_032F8E,,todo,I/O 0xFF2045,0x12
+0x032FA8,0,cat_fn_032FA8,,todo,"调用 cat_fn_0336DE, cat_fn_033008; I/O 0xFF2045, 0xFF2013",0x60
+0x033008,0,cat_fn_033008,,todo,I/O 0xFF2013,0x1C
+0x033024,0,cat_fn_033024,,todo,叶子函数,0x8
+0x033034,0,cat_fn_033034,,todo,"调用 cat_fn_00D9B0, display_value_format, cat_fn_0338F8, display_value_format ...; I/O 0xFF230C, 0xFFA935, 0xFFA936, 0xFFA937 ...",0xDC
+0x033124,0,cat_fn_033124,,todo,"调用 display_prepare, cat_fn_033222, cat_fn_033292, display_state_save; I/O 0xFF2013, 0xFF2405",0x3C
+0x033160,0,radio_fn_033160,,todo,"调用 display_prepare; I/O 0xFF2013, 0xFF2405",0x14
+0x033174,0,radio_fn_033174,,todo,"调用 display_prepare_invert, cat_fn_033222, cat_fn_033292, display_state_save; I/O 0xFF2013, 0xFF2408",0x3C
+0x0331B0,0,radio_fn_0331B0,,todo,"调用 display_prepare_check, unclassified_0334C8, unclassified_0331DA, unclassified_0331EA ...; I/O 0xFF2013",0x2A
+0x0331DA,0,radio_fn_0331DA,,todo,调用 unclassified_03320C,0x10
+0x0331EA,0,radio_fn_0331EA,,todo,"调用 unclassified_03320C, cat_fn_00A6CE, cat_fn_00A888; I/O 0xFF20B4",0x22
+0x03320C,0,radio_fn_03320C,,todo,I/O 0xFF20B4,0x16
+0x033222,0,cat_fn_033222,,todo,"调用 cat_fn_033622, cat_fn_0333AA; I/O 0xFF230C, 0xFF20B6, 0xFF2330, 0xFF2358 ...",0x70
+0x033292,0,cat_fn_033292,,todo,"调用 cat_fn_033622, cat_fn_0333AA, cat_fn_032E1E, cat_fn_032A76 ...; I/O 0xFF230C, 0xFF20B6, 0xFF2330, 0xFF2358 ...",0x118
+0x0333AA,0,cat_fn_0333AA,,todo,"调用 menu_mode_is_group_a, cat_fn_00ABC0, display_mode_index, jump_table_dispatch ...; I/O 0xFF2068, 0xFF2019, 0xFF2022, 0xFF2013 ...",0xB2
+0x0334C8,0,radio_fn_0334C8,,todo,"调用 display_mode_index, jump_table_dispatch",0x3A
+0x033502,0,cat_fn_033502,,todo,"调用 display_mode_index, jump_table_dispatch, cat_fn_00D9B0; I/O 0xFFAB9A, 0xFFAB9B, 0xFF201B, 0xFF2068 ...",0x120
+0x033622,0,cat_fn_033622,,todo,"调用 cat_fn_0333AA; I/O 0xFF201B, 0xFF230C, 0xFF230E",0xBC
+0x0336DE,0,cat_fn_0336DE,,todo,调用 display_value_load,0xC
+0x0336EA,0x32,display_range_compare,sources/asm/display.s,ok,8 字节范围比较,0x32
+0x03371C,0x3C,display_value_load,sources/asm/display.s,ok,显示值载入 (0xFF230C),0x3C
+0x033758,0x30,display_key_compare,sources/asm/display.s,ok,4 字节键比较 (C/Z 标志),0x30
+0x033788,0xC,display_offset_format,sources/asm/display.s,ok,显示偏移格式化 (0xFF20B4),0xC
+0x033794,0x3A,display_offset_convert,sources/asm/display.s,ok,显示偏移 BCD 转换体,0x3A
+0x0337CE,0x5A,display_value_format,sources/asm/display.s,ok,显示值格式化 (0xFF230C -> 0xFFA938),0x5A
+0x033828,0x4,display_bcd_add3,sources/asm/display.s,ok,BCD 加法-低 3 位 (2^24..2^26),0x4
+0x03382C,0x4,display_bcd_add6,sources/asm/display.s,ok,BCD 加法-6 位,0x4
+0x033830,0x4C,display_bcd_add8,sources/asm/display.s,ok,BCD 加法-8 位,0x4C
+0x0338E8,0,cat_fn_0338E8,,todo,叶子函数,0x10
+0x0338F8,0,cat_fn_0338F8,,todo,"I/O 0xFF230C, 0xFF230D, 0xFF230E, 0xFF230F",0x94
+0x033A58,0x12,display_band_lookup_6,sources/asm/display.s,ok,频段查表 (6 项),0x12
+0x033A6A,0x12,display_band_lookup_14,sources/asm/display.s,ok,频段查表 (14 项),0x12
+0x033A7C,0x24,display_band_lookup_20,sources/asm/display.s,ok,频段查表 (20 项),0x24
+0x033AF4,0x1E,display_range_lookup_11,sources/asm/display.s,ok,频率范围查表 (11 项),0x1E
+0x033B12,0x1E,display_range_lookup_13,sources/asm/display.s,ok,频率范围查表 (13 项),0x1E
+0x033B30,0xC,display_band_lookup_8,sources/asm/display.s,ok,频段查表 (8 项),0xC
+0x033B3C,0x12,display_band_lookup_10,sources/asm/display.s,ok,频段查表 (10 项),0x12
+0x033B4E,0x12,display_band_lookup_4,sources/asm/display_2.s,ok,频段查表 (4 项),0x12
+0x033B60,0x24,display_band_lookup_10b,sources/asm/display_2.s,ok,频段查表 (10 项,0x24
+0x033BE8,0,task_fn_033BE8,,todo,叶子函数,0xC
+0x033BF4,0,alc_fn_033BF4,,todo,叶子函数,0x3E
+0x033C32,0,task_fn_033C32,,todo,"调用 task_fn_033CFA, alc_fn_033BF4, task_fn_035034, task_fn_0350EE ...; I/O 0xFF2368, 0xFF2379, 0xFF2378, 0xFF206F ...",0xC8
+0x033CFA,0,task_fn_033CFA,,todo,"调用 cat_fn_0128E4, jump_table_dispatch, display_mode_index, jump_table_dispatch; I/O 0xFF257B, 0xFF2001, 0xFF2377, 0xFF202B ...",0x1B0
+0x033F3A,0,task_fn_033F3A,,todo,"调用 task_fn_00A74C, task_fn_034046, cat_fn_00E770, task_fn_00E400 ...; I/O 0xFF200D, 0xFF2371, 0xFF2372, 0xFF2048 ...",0x10C
+0x034046,0,task_fn_034046,,todo,"调用 display_mode_index, jump_table_dispatch; I/O 0xFFAAC0, 0xFFAC1B, 0xFF2372",0x12C
+0x034172,0,task_fn_034172,,todo,"调用 cat_fn_03299E; I/O 0xFF203C, 0xFF200D, 0xFF2016, 0xFF2015 ...",0x1A2
+0x034374,0,cat_fn_034374,,todo,"I/O 0xFF2019, 0xFF2025, 0xFF96DE, 0xFF96DF",0x52
+0x0343C6,0,cat_fn_0343C6,,todo,"调用 cat_fn_035A86, cat_fn_03500A, task_fn_0350EE, task_fn_0350EE ...; I/O 0xFF96DE, 0xFF96DF, 0xFF96E0, 0xFF2025",0x72
+0x034438,0,boot_sdram_init,,todo,启动: SDRAM 初始化,0x1C
+0x034454,0,task_fn_034454,,todo,"调用 cat_fn_03D1F2, alc_fn_001F02, alc_fn_033BF4, cat_fn_035A86 ...; I/O 0xFF2365, 0xFF9880, 0xFF200D, 0xFF2363 ...",0xDC
+0x03456A,0,task_fn_03456A,,todo,"调用 display_prepare_check, task_fn_03466C, task_fn_011A68; I/O 0xFF237E, 0xFF2338, 0xFF22E2, 0xFF2358 ...",0x102
+0x03466C,0,task_fn_03466C,,todo,"调用 display_mode_index, display_mode_classify, jump_table_dispatch",0x3E
+0x0346AA,0,cat_fn_0346AA,,todo,"I/O 0xFF200D, 0xFFAB9E, 0xFF22FA, 0xFF22F2",0x888
+0x034F32,0,task_fn_034F32,,todo,"调用 cat_fn_034F4C; I/O 0xFF200D, 0xFF237E",0x1A
+0x034F4C,0,cat_fn_034F4C,,todo,"调用 display_mode_index, jump_table_dispatch; I/O 0xFF207E, 0xFF209C",0x60
+0x034FAE,0,cat_fn_034FAE,,todo,"调用 display_mode_index, jump_table_dispatch; I/O 0xFF207E",0x42
+0x03500A,0,cat_fn_03500A,,todo,I/O 0xFFFF59,0x14
+0x03501E,0,task_fn_03501E,,todo,I/O 0xFFFF59,0x16
+0x035034,0,task_fn_035034,,todo,I/O 0xFFFF59,0x16
+0x03504A,0,boot_fn_03504A,,todo,I/O 0xFFFF59,0x16
+0x035060,0x4,task_fn_035060,sources/asm/task.s,ok,叶子函数,0x4
+0x035064,0x4,cat_fn_035064,sources/asm/cat.s,ok,叶子函数,0x4
+0x035068,0x4,task_fn_035068,sources/asm/task.s,ok,叶子函数,0x4
+0x03506C,0x4,task_fn_03506C,sources/asm/task.s,ok,叶子函数,0x4
+0x035070,0x4,task_fn_035070,sources/asm/task.s,ok,叶子函数,0x4
+0x035074,0x4,task_fn_035074,sources/asm/task.s,ok,叶子函数,0x4
+0x035078,0x4,task_fn_035078,sources/asm/task.s,ok,叶子函数,0x4
+0x03507C,0x4,boot_fn_03507C,sources/asm/boot.s,ok,叶子函数,0x4
+0x035080,0x4,task_fn_035080,sources/asm/task.s,ok,叶子函数,0x4
+0x035084,0,boot_fn_035084,,todo,"调用 boot_fn_035C50, boot_fn_035C50; I/O 0xFFFF59",0x36
+0x0350BA,0,task_fn_0350BA,,todo,I/O 0xFFFF59,0x10
+0x0350CA,0,task_fn_0350CA,,todo,叶子函数,0x4
+0x0350D2,0,task_fn_0350D2,,todo,叶子函数,0x4
+0x0350D6,0,task_fn_0350D6,,todo,I/O 0xFF200D,0x18
+0x0350EE,0,task_fn_0350EE,,todo,"I/O 0xFF200D, 0xFFFBA6",0x4A
+0x03515C,0x28,task_display_refresh,sources/asm/task.s,ok,周期任务: 显示内容刷新,0x28
+0x035190,0xBA,display_draw_status,sources/asm/display_2.s,ok,绘制状态栏,0xBA
+0x03524A,0,task_fn_03524A,,todo,"I/O 0xFF2010, 0xFF2383, 0xFF2392, 0xFF200E",0x36
+0x035280,0x70,display_flush,sources/asm/display_2.s,ok,显示刷新,0x70
+0x0352F0,0x1A,display_end,sources/asm/display_2.s,ok,显示结束 (清除使能位),0x1A
+0x03530A,0x22,display_begin,sources/asm/display_2.s,ok,显示开始 (置使能位并清零计数),0x22
+0x03532C,0x1C,display_countdown,sources/asm/display_2.s,ok,显示计数递减 (0xFF2382),0x1C
+0x035348,0x94,display_check_threshold,sources/asm/display_2.s,ok,显示阈值检查 (返回标志),0x94
+0x0353DC,0x3A,display_update_meter_step,sources/asm/display_2.s,ok,表头步进更新 (0xFF2436),0x3A
+0x035416,0x26,display_meter_get_step,sources/asm/display_2.s,ok,表头步进值 (0xFF2436 -> 0..100),0x26
+0x03543C,0x3A,display_draw_meter,sources/asm/display_2.s,ok,绘制表头,0x3A
+0x035476,0x18,display_meter_get_value,sources/asm/display_2.s,ok,表头当前值 (0xFF2437),0x18
+0x03548E,0x14,display_meter_lookup,sources/asm/display_2.s,ok,表头查表 (0x354A2),0x14
+0x0354E2,0x12,display_meter_threshold,sources/asm/display_2.s,ok,表头阈值比较 (输入 r0h),0x12
+0x0354F4,0x50,display_vsync_update,sources/asm/display_2.s,ok,显示垂直同步更新,0x50
+0x035544,0,task_service_mode,,todo,周期任务: 服务模式,0x32
+0x03575C,0,cat_fn_03575C,,todo,"调用 cat_fn_00A902, cat_fn_016FB4, cat_fn_0170CC, cat_fn_009F28 ...; I/O 0xFFABC0, 0xFF2022, 0xFF2012, 0xFFABB9",0x84
+0x0357E0,0,cat_fn_0357E0,,todo,I/O 0xFF2022,0xA
+0x0357EA,0,cat_fn_0357EA,,todo,"调用 cat_fn_035840; I/O 0xFF2022, 0xFF23CC",0x3C
+0x035826,0,cat_fn_035826,,todo,"调用 cat_fn_00529E, cat_fn_00A888; I/O 0xFF2022",0x1A
+0x035840,0,cat_fn_035840,,todo,"I/O 0xFFAAC0, 0xFF2022",0x22
+0x035862,0,radio_fn_035862,,todo,"I/O 0xFF2013, 0xFF2022",0x26
+0x035A20,0,jump_table_dispatch,,todo,通用跳转表派发器,0x2
+0x035A22,0,cat_fn_035A22,,todo,叶子函数,0x1C
+0x035A3E,0,cat_fn_035A3E,,todo,叶子函数,0x4
+0x035A42,0,cat_fn_035A42,,todo,叶子函数,0x40
+0x035A86,0,cat_fn_035A86,,todo,叶子函数,0x4
+0x035A96,0,boot_fn_035A96,,todo,叶子函数,0x4
+0x035AAC,0,cat_fn_035AAC,,todo,叶子函数,0xC
+0x035AB8,0,cat_fn_035AB8,,todo,叶子函数,0xC
+0x035AC4,0,task_fn_035AC4,,todo,叶子函数,0x2
+0x035AC6,0,task_fn_035AC6,,todo,叶子函数,0xC
+0x035B72,0,cat_fn_035B72,,todo,叶子函数,0x4
+0x035B76,0,cat_fn_035B76,,todo,叶子函数,0x38
+0x035C3E,0,boot_fn_035C3E,,todo,叶子函数,0x12
+0x035C50,0,boot_fn_035C50,,todo,叶子函数,0xC
+0x035C5C,0x4,fram_fn_035C5C,sources/asm/misc.s,ok,叶子函数,0x4
+0x035C60,0,task_frequency_control,,todo,周期任务: 频率控制,0xD6
+0x035D36,0,task_fn_035D36,,todo,"调用 task_fn_035FA6; I/O 0xFF2062, 0xFF2063, 0xFF2068, 0xFF2020 ...",0x19A
+0x035ED0,0,task_fn_035ED0,,todo,"I/O 0xFF98F3, 0xFF98F2, 0xFF2392, 0xFF2062 ...",0x58
+0x035F28,0,task_fn_035F28,,todo,"调用 jump_table_dispatch; I/O 0xFF2040, 0xFF246E",0x2C
+0x035F54,0,task_fn_035F54,,todo,"I/O 0xFF2009, 0xFF2069, 0xFFA24E",0x2E
+0x035F82,0,task_fn_035F82,,todo,"I/O 0xFFFE93, 0xFFFE94",0x12
+0x035F94,0,task_fn_035F94,,todo,"I/O 0xFFFE93, 0xFFFE94",0x12
+0x035FA6,0,task_fn_035FA6,,todo,"调用 task_fn_036502, task_fn_038ADC, task_fn_038194, task_fn_033BE8 ...; I/O 0xFF98E6, 0xFF98E2, 0xFF98EA, 0xFF2062 ...",0x66
+0x03600C,0,task_fn_03600C,,todo,"调用 task_fn_0375B4, task_fn_03774A, task_fn_037784, task_fn_03778A ...; I/O 0xFF98E2, 0xFF200A, 0xFF2027, 0xFF2063 ...",0x4B0
+0x0364BC,0,task_fn_0364BC,,todo,调用 task_fn_00DFE0; I/O 0xFF206A,0x1A
+0x0364D6,0,task_fn_0364D6,,todo,叶子函数,0xC
+0x0364E2,0,task_fn_0364E2,,todo,叶子函数,0xC
+0x0364EE,0,task_fn_0364EE,,todo,叶子函数,0x14
+0x036502,0,task_fn_036502,,todo,调用 task_fn_0364D6,0xE
+0x036510,0,task_fn_036510,,todo,"调用 display_prepare_check, cat_fn_0373C8, task_fn_00DFE0, display_prepare ...; I/O 0xFFAB20, 0xFF206A, 0xFFAAC0, 0xFF201A ...",0xCA6
+0x0371B6,0,task_fn_0371B6,,todo,"调用 task_fn_01186C, cat_fn_035AAC, task_fn_03735C, task_fn_03738A ...; I/O 0xFF2064, 0xFFA14A, 0xFF202B, 0xFFAAD1 ...",0x142
+0x03730A,0,task_fn_03730A,,todo,I/O 0xFF206C,0x46
+0x03735C,0,task_fn_03735C,,todo,"I/O 0xFF200D, 0xFFAB25",0x2E
+0x03738A,0,task_fn_03738A,,todo,调用 cat_fn_0373C8,0x14
+0x03739E,0,task_fn_03739E,,todo,I/O 0xFFAB20,0x16
+0x0373B4,0,task_fn_0373B4,,todo,I/O 0xFFAB27,0x14
+0x0373C8,0,cat_fn_0373C8,,todo,"调用 jump_table_dispatch; I/O 0xFFAB21, 0xFF200D",0x64
+0x0374AE,0,task_fn_0374AE,,todo,"I/O 0xFF2012, 0xFF200D, 0xFFAAC0, 0xFFAAC1",0x76
+0x037524,0,task_fn_037524,,todo,"I/O 0xFF2068, 0xFF200A, 0xFF23B4",0x28
+0x03754C,0,task_fn_03754C,,todo,"调用 jump_table_dispatch, task_fn_00690E; I/O 0xFF206C",0x68
+0x0375B4,0,task_fn_0375B4,,todo,"调用 task_fn_0364EE, cat_fn_035A42, cat_fn_035A42, cat_fn_035A42 ...; I/O 0xFF200A, 0xFF98D0, 0xFF98CC, 0xFF98CD ...",0x120
+0x0376D4,0,task_fn_0376D4,,todo,"调用 task_fn_0364D6, task_fn_0364E2, task_fn_03834A, cat_fn_035AAC ...; I/O 0xFFAB02, 0xFFAB00",0x76
+0x03774A,0,task_fn_03774A,,todo,"调用 boot_fn_00A4E2; I/O 0xFF247C, 0xFF241C",0x3A
+0x037784,0,task_fn_037784,,todo,叶子函数,0x6
+0x03778A,0,task_fn_03778A,,todo,"调用 boot_fn_00A4E2; I/O 0xFF2069, 0xFF241C",0x46
+0x0377D0,0,cat_fn_0377D0,,todo,叶子函数,0x6
+0x0377D6,0,cat_fn_0377D6,,todo,调用 fram_read_word; I/O 0xFF241C,0x18
+0x0377EE,0,task_fn_0377EE,,todo,调用 cat_fn_035A42,0x34
+0x037822,0,task_fn_037822,,todo,"调用 task_fn_0364D6, task_fn_0364E2, task_fn_03834A, task_fn_0199BC",0x1C
+0x03783E,0,task_fn_03783E,,todo,"调用 task_fn_0364D6, task_fn_0364E2, task_fn_03786A; I/O 0xFFA26C, 0xFFA37F",0x2C
+0x03786A,0,task_fn_03786A,,todo,调用 jump_table_dispatch; I/O 0xFFA37F,0x4A
+0x0378DE,0,task_fn_0378DE,,todo,"调用 task_fn_0364D6, task_fn_0364E2; I/O 0xFF988C, 0xFF988D, 0xFF988E, 0xFF988F ...",0x4A
+0x037928,0,task_fn_037928,,todo,"调用 task_fn_0364D6, task_fn_0364E2, task_fn_03834A, task_fn_037A34 ...; I/O 0xFF2020, 0xFFAAF0, 0xFFAAD5",0xFA
+0x037A34,0,task_fn_037A34,,todo,叶子函数,0x12
+0x037A46,0,task_fn_037A46,,todo,叶子函数,0x12
+0x037A58,0,task_fn_037A58,,todo,调用 task_fn_035AC6; I/O 0xFFAB27,0x2E
+0x037A9E,0,task_fn_037A9E,,todo,I/O 0xFFAB28,0x1A
+0x037B10,0,task_fn_037B10,,todo,叶子函数,0x12
+0x037B22,0,task_fn_037B22,,todo,叶子函数,0x12
+0x037B34,0,task_fn_037B34,,todo,叶子函数,0xC
+0x037B40,0,task_fn_037B40,,todo,叶子函数,0x12
+0x037B52,0,task_fn_037B52,,todo,调用 cat_fn_01539A; I/O 0xFFAAC1,0x20
+0x037B72,0,task_fn_037B72,,todo,叶子函数,0x12
+0x037B84,0,task_fn_037B84,,todo,叶子函数,0x12
+0x037B96,0,task_fn_037B96,,todo,叶子函数,0x12
+0x037BA8,0,task_fn_037BA8,,todo,叶子函数,0x12
+0x037BBA,0,task_fn_037BBA,,todo,"调用 display_prepare, alc_fn_00ABAC, cat_fn_00ABD0, cat_fn_00AC48 ...; I/O 0xFFAB2A",0x64
+0x037C1E,0,task_fn_037C1E,,todo,调用 task_fn_037D96,0x34
+0x037C52,0,task_fn_037C52,,todo,叶子函数,0x10
+0x037C62,0,task_fn_037C62,,todo,"调用 display_prepare, cat_fn_030EAE; I/O 0xFFAAC2",0x24
+0x037C86,0,task_fn_037C86,,todo,"调用 cat_fn_03D852, cat_fn_030EAE, task_fn_00E400",0x22
+0x037CA8,0,task_fn_037CA8,,todo,叶子函数,0x12
+0x037CBA,0,task_fn_037CBA,,todo,叶子函数,0x12
+0x037CCC,0,task_fn_037CCC,,todo,叶子函数,0x12
+0x037CDE,0,task_fn_037CDE,,todo,叶子函数,0x12
+0x037CF0,0,task_fn_037CF0,,todo,"调用 display_prepare, task_fn_00795C",0x1E
+0x037D0E,0,task_fn_037D0E,,todo,"调用 display_prepare_select, task_fn_00AC70",0x1C
+0x037D2A,0,task_fn_037D2A,,todo,I/O 0xFF2048,0x1C
+0x037D46,0,task_fn_037D46,,todo,叶子函数,0xC
+0x037D52,0,task_fn_037D52,,todo,叶子函数,0xA
+0x037D5C,0,task_fn_037D5C,,todo,叶子函数,0xA
+0x037D66,0,task_fn_037D66,,todo,叶子函数,0xA
+0x037D70,0,task_fn_037D70,,todo,叶子函数,0xA
+0x037D7A,0,task_fn_037D7A,,todo,叶子函数,0xA
+0x037D8E,0,task_fn_037D8E,,todo,叶子函数,0x8
+0x037D96,0,task_fn_037D96,,todo,叶子函数,0x22
+0x037DB8,0,task_fn_037DB8,,todo,"调用 task_fn_0364D6, task_fn_0364E2, task_fn_03834A, jump_table_dispatch; I/O 0xFFA25D, 0xFFAAFC",0x64
+0x037EDE,0,task_fn_037EDE,,todo,"调用 task_fn_0364D6, task_fn_0364E2, task_fn_03834A, cat_fn_035AAC ...; I/O 0xFF2067, 0xFF203C, 0xFF200A, 0xFF202A ...",0x21C
+0x0380FA,0,task_fn_0380FA,,todo,叶子函数,0x36
+0x038194,0,task_fn_038194,,todo,"调用 task_fn_011A68, task_fn_011B36, task_fn_0382CC, task_fn_0382FA ...; I/O 0xFF200D, 0xFFAB25, 0xFF98B0, 0xFFAB26",0x138
+0x0382CC,0,task_fn_0382CC,,todo,"I/O 0xFF98B4, 0xFF98BC",0x2E
+0x0382FA,0,task_fn_0382FA,,todo,"I/O 0xFF98B8, 0xFF98BD",0x2E
+0x038328,0,task_fn_038328,,todo,"I/O 0xFF98BC, 0xFF98BD",0x22
+0x03834A,0,task_fn_03834A,,todo,"调用 task_fn_036510, task_fn_038ADC, task_fn_038194, cat_fn_035AAC",0x26
+0x038370,0,task_fn_038370,,todo,"调用 task_fn_0364D6, task_fn_0364E2, task_fn_03834A, jump_table_dispatch ...; I/O 0xFFA14B, 0xFFA14D",0xB8
+0x0388A2,0,task_fn_0388A2,,todo,"调用 task_fn_0364D6, task_fn_0364E2, task_fn_03834A, display_prepare ...; I/O 0xFFA14A, 0xFFA13F",0x7C
+0x038ADC,0,task_fn_038ADC,,todo,"调用 task_fn_00DFE0, task_fn_00E088, task_fn_00E03E; I/O 0xFFABC0, 0xFFAC25, 0xFFAB94, 0xFFAB04 ...",0x10E
+0x038BEA,0,task_fn_038BEA,,todo,"调用 task_fn_0364D6, task_fn_0364E2, task_fn_03834A, jump_table_dispatch ...; I/O 0xFFA248, 0xFF2060, 0xFFA24B, 0xFF200A ...",0xCA
+0x038CB4,0,task_fn_038CB4,,todo,调用 cat_fn_035A42; I/O 0xFFA24B,0x48
+0x038F0E,0,task_fn_038F0E,,todo,"调用 task_fn_0364D6, task_fn_0364E2, task_fn_03834A, jump_table_dispatch; I/O 0xFFA14A",0x11A
+0x039776,0,task_fn_039776,,todo,"I/O 0xFFAC4E, 0xFFABB9",0x1E
+0x039A6C,0,task_fn_039A6C,,todo,"调用 task_fn_0364D6, task_fn_0364E2, task_fn_03834A, task_fn_00A48A ...; I/O 0xFF2388, 0xFF2389, 0xFF238A, 0xFFABB9 ...",0x110
+0x039B7C,0,task_fn_039B7C,,todo,"调用 display_value_format, display_value_peek; I/O 0xFF20B6, 0xFF230C, 0xFF206D, 0xFFA934 ...",0xDE
+0x039C5A,0,task_fn_039C5A,,todo,"调用 task_fn_03730A, cat_fn_035AAC",0x18
+0x039CEA,0,task_fn_039CEA,,todo,"调用 task_fn_0364D6, task_fn_0364E2, task_fn_03834A, cat_fn_00EDCA ...; I/O 0xFF238B, 0xFF238C, 0xFFA13F, 0xFF2062 ...",0x246
+0x039F30,0,task_fn_039F30,,todo,叶子函数,0xA
+0x039F3A,0,task_fn_039F3A,,todo,"调用 task_fn_039F84, task_fn_039FA0, task_fn_039FAC, task_fn_039FC4",0x4A
+0x039F84,0,task_fn_039F84,,todo,调用 cat_fn_035A42,0x1C
+0x039FA0,0,task_fn_039FA0,,todo,叶子函数,0xC
+0x039FAC,0,task_fn_039FAC,,todo,调用 task_fn_009F88,0x18
+0x039FC4,0,task_fn_039FC4,,todo,叶子函数,0x1A
+0x039FDE,0,task_fn_039FDE,,todo,调用 cat_fn_035AAC,0xE
+0x039FEC,0,task_fn_039FEC,,todo,"调用 cat_fn_016F2C, cat_fn_009F56; I/O 0xFF2008",0x30
+0x03A01C,0,boot_encoder_init,,todo,启动: 编码器初始化,0x36
+0x03A052,0,isr_160,,todo,中断向量 160,0x22
+0x03A074,0,isr_161,,todo,中断向量 161,0x256
+0x03A2CA,0,radio_fn_03A2CA,,todo,"调用 unclassified_03A3F8; I/O 0xFF9C47, 0xFF9C48, 0xFF98D0, 0xFF9C49 ...",0x12E
+0x03A3F8,0,radio_fn_03A3F8,,todo,"调用 unclassified_03AAA0, cat_fn_035AAC; I/O 0xFF9C48, 0xFFA145, 0xFF9C49, 0xFFA146 ...",0x1F6
+0x03A5EE,0,isr_162,,todo,中断向量 162,0x74
+0x03A668,0,task_system_tick,,todo,周期任务: 系统节拍,0x120
+0x03A788,0,task_fn_03A788,,todo,"调用 task_fn_033F3A, task_fn_033F3A; I/O 0xFF2048, 0xFF23BC",0x62
+0x03A7EA,0,task_fn_03A7EA,,todo,"I/O 0xFF2000, 0xFF2020, 0xFF26D8",0x24
+0x03A80E,0xA,boot_fn_03A80E,sources/boot.c,ok,I/O 0xFF2000,0xA
+0x03A818,0,boot_fn_03A818,,todo,"I/O 0xFF2000, 0xFF26D8",0x12
+0x03A82A,0,task_fn_03A82A,,todo,"I/O 0xFF2057, 0xFFA933",0x24
+0x03A84E,0,task_fn_03A84E,,todo,"调用 task_fn_03A876; I/O 0xFF200F, 0xFF23CB",0x28
+0x03A876,0xA,task_fn_03A876,sources/asm/task.s,ok,I/O 0xFF23CB,0xA
+0x03A880,0,task_fn_03A880,,todo,"调用 cat_fn_00DEEC, cat_fn_03AF70; I/O 0xFF2020, 0xFF239B",0x2C
+0x03A8AC,0,task_fn_03A8AC,,todo,"I/O 0xFF2020, 0xFFAB33, 0xFF26DA",0x2E
+0x03A8E6,0,task_fn_03A8E6,,todo,"I/O 0xFF2066, 0xFF23C3",0x2C
+0x03A912,0,task_fn_03A912,,todo,"调用 task_fn_00F77A, task_fn_03A982, task_fn_0138D2; I/O 0xFF2067, 0xFF23C0, 0xFF23BE, 0xFF202A ...",0x66
+0x03A982,0,task_fn_03A982,,todo,"I/O 0xFFAB8E, 0xFF23C1, 0xFF23C0",0x16
+0x03A998,0,task_fn_03A998,,todo,"调用 cat_fn_03AFDC; I/O 0xFF2018, 0xFF239C",0x28
+0x03A9DC,0,task_fn_03A9DC,,todo,"调用 task_fn_02137A; I/O 0xFF2066, 0xFF2020",0x50
+0x03AA2C,0,task_fn_03AA2C,,todo,"I/O 0xFF2020, 0xFF2065, 0xFF23B0, 0xFF23AF",0x62
+0x03AA8E,0x12,ptt_key_scan,sources/feature.c,ok,PTT 按键扫描: 调用 key_hook 后继续原流程,0x12
+0x03AAA0,0,radio_fn_03AAA0,,todo,"I/O 0xFF2065, 0xFFABC1, 0xFF23AF, 0xFF23B0",0x56
+0x03AAFA,0,task_fn_03AAFA,,todo,"调用 task_fn_03AB68; I/O 0xFF204A, 0xFF98CA, 0xFF98C7, 0xFF98C8",0x6E
+0x03AB68,0,task_fn_03AB68,,todo,"I/O 0xFF204A, 0xFF98C7, 0xFF98C9",0x38
+0x03ABA0,0,cat_fn_03ABA0,,todo,"I/O 0xFF98CA, 0xFF204A, 0xFF98C7, 0xFF98C8",0x52
+0x03ABF2,0,task_fn_03ABF2,,todo,"I/O 0xFF2062, 0xFF2042, 0xFF2009, 0xFF23BA ...",0x40
+0x03AC32,0,boot_dsp_init,,todo,启动: DSP 初始化,0x30
+0x03AC62,0,task_fn_03AC62,,todo,"调用 task_fn_03ACCA, cat_fn_03AD3A; I/O 0xFFEE56, 0xFF2015, 0xFF2030, 0xFF23A2 ...",0x68
+0x03ACCA,0,task_fn_03ACCA,,todo,"I/O 0xFFABCC, 0xFFABCB, 0xFFAC20, 0xFF23A2",0x2C
+0x03AD3A,0,cat_fn_03AD3A,,todo,I/O 0xFFAAC2,0xC
+0x03AD46,0,cat_fn_03AD46,,todo,"调用 display_prepare_select, display_mode_index, display_mode_classify, jump_table_dispatch ...; I/O 0xFFABCB, 0xFF200D, 0xFF2015, 0xFF23C4",0xC4
+0x03AE0A,0,task_fn_03AE0A,,todo,"调用 task_fn_0052A8, task_fn_0052B2; I/O 0xFF2014, 0xFF23AC, 0xFF23AE",0x58
+0x03AE90,0,task_fn_03AE90,,todo,"调用 boot_power_init, task_fn_03AECA; I/O 0xFF2399, 0xFF200A",0x28
+0x03AEB8,0,boot_power_init,,todo,启动: 功率控制初始化,0x12
+0x03AECA,0,task_fn_03AECA,,todo,"I/O 0xFF200A, 0xFF2399",0x12
+0x03AEDC,0,task_fn_03AEDC,,todo,"I/O 0xFF2056, 0xFF23B6",0x26
+0x03AF02,0,task_fn_03AF02,,todo,"I/O 0xFF2064, 0xFFA14A, 0xFF23B8",0x6E
+0x03AF70,0,cat_fn_03AF70,,todo,"调用 cat_fn_01372E, cat_fn_00A346, cat_fn_013C94; I/O 0xFFA14A, 0xFF2021, 0xFF2064, 0xFF2063",0x6C
+0x03AFDC,0,cat_fn_03AFDC,,todo,I/O 0xFF23B8,0xC
+0x03AFE8,0,cat_fn_03AFE8,,todo,I/O 0xFF23B8,0xC
+0x03AFF4,0,cat_fn_03AFF4,,todo,I/O 0xFF23B8,0xC
+0x03B000,0,power_fn_03B000,,todo,I/O 0xFF23B8,0xC
+0x03B030,0,cat_fn_03B030,,todo,"I/O 0xFF23B8, 0xFF2064, 0xFF2063, 0xFF2056",0x24
+0x03B054,0,task_fn_03B054,,todo,"I/O 0xFF2066, 0xFF23B2, 0xFF2055",0x36
+0x03B09E,0,task_fn_03B09E,,todo,"I/O 0xFF2068, 0xFF23B4",0x24
+0x03B0D6,0,menu_fn_03B0D6,,todo,"I/O 0xFF2068, 0xFF23B4",0x16
+0x03B0EC,0,task_fn_03B0EC,,todo,"调用 cat_fn_01258A, cat_fn_013C94; I/O 0xFF2019, 0xFF9896",0x2E
+0x03B11A,0,task_fn_03B11A,,todo,"I/O 0xFF203C, 0xFF203D, 0xFF239E",0x2E
+0x03B148,0,cat_fn_03B148,,todo,I/O 0xFF239E,0xC
+0x03B154,0,task_fn_03B154,,todo,"I/O 0xFF200A, 0xFF2398, 0xFF2027, 0xFF2062 ...",0x5C
+0x03B1B0,0,boot_radio_init,,todo,启动: 射频单元初始化,0xA
+0x03B1BA,0,task_fn_03B1BA,,todo,"调用 task_fn_03B2A6, task_fn_03B2A6, task_fn_03B2A6, task_fn_03B264 ...; I/O 0xFFFF90, 0xFF2433, 0xFFFF92, 0xFF2432 ...",0xAA
+0x03B264,0,task_fn_03B264,,todo,"调用 task_fn_03B2A6, task_fn_03B2DA, task_fn_03B2A6, task_fn_03B2DA ...; I/O 0xFFFF90, 0xFFFF92, 0xFFFF94, 0xFFFF96",0x42
+0x03B2A6,0,task_fn_03B2A6,,todo,调用 task_fn_03B2B6; I/O 0xFFFFA0,0x10
+0x03B2B6,0,task_fn_03B2B6,,todo,I/O 0xFFFFA0,0x24
+0x03B2DA,0,task_fn_03B2DA,,todo,叶子函数,0xC
+0x03B2E6,0,task_fn_03B2E6,,todo,"调用 task_fn_03B9DE, task_fn_03B788, task_fn_03B7E2, task_fn_03B434 ...; I/O 0xFF2009, 0xFF200F, 0xFF200D, 0xFFFF68 ...",0x6C
+0x03B352,0,task_fn_03B352,,todo,"调用 task_fn_03B44E, jump_table_dispatch; I/O 0xFF2050, 0xFF2023, 0xFFAB23, 0xFF2020 ...",0xE2
+0x03B434,0,task_fn_03B434,,todo,"调用 task_fn_03B636, task_fn_03B65A; I/O 0xFF243C, 0xFF9693",0x1A
+0x03B44E,0,task_fn_03B44E,,todo,叶子函数,0x8
+0x03B456,0,cat_fn_03B456,,todo,"调用 jump_table_dispatch, jump_table_dispatch; I/O 0xFF200D",0x62
+0x03B4B8,0,cat_fn_03B4B8,,todo,I/O 0xFF9693,0x8
+0x03B51E,0,cat_fn_03B51E,,todo,"调用 cat_fn_03B4B8, cat_fn_03B534; I/O 0xFF200D",0x16
+0x03B534,0,cat_fn_03B534,,todo,调用 jump_table_dispatch; I/O 0xFFAB23,0x26
+0x03B55A,0,cat_fn_03B55A,,todo,"调用 cat_fn_03B6C4; I/O 0xFF200D, 0xFF9693, 0xFF8A33, 0xFF8A34 ...",0xC2
+0x03B61C,0,cat_fn_03B61C,,todo,"调用 cat_fn_03B55A; I/O 0xFF2578, 0xFF8A3C, 0xFF8A3D",0x1A
+0x03B636,0,task_fn_03B636,,todo,"调用 task_fn_001FBA, task_fn_03B67E; I/O 0xFF2574, 0xFF243C",0x24
+0x03B65A,0,task_fn_03B65A,,todo,调用 task_fn_03B67E; I/O 0xFF2574,0x1A
+0x03B67E,0,task_fn_03B67E,,todo,叶子函数,0x46
+0x03B6C4,0,cat_fn_03B6C4,,todo,"调用 cat_fn_001F50, audio_fn_0070F0, audio_fn_00E2E0; I/O 0xFF257A, 0xFFAA4C, 0xFFAA4B, 0xFFAA4A",0x72
+0x03B788,0,task_fn_03B788,,todo,"调用 task_fn_001F32; I/O 0xFFAA49, 0xFF2424, 0xFFAAB1, 0xFF2440",0x38
+0x03B7E2,0,task_fn_03B7E2,,todo,"I/O 0xFF200D, 0xFFFBA4, 0xFF242F, 0xFFAA3A ...",0x50
+0x03B854,0,task_fn_03B854,,todo,"调用 task_fn_03A876; I/O 0xFF26D9, 0xFF2432, 0xFF200F, 0xFF2367 ...",0x156
+0x03B9AA,0,task_fn_03B9AA,,todo,"I/O 0xFF2367, 0xFFAA40, 0xFFAA44, 0xFFAA48 ...",0x34
+0x03B9DE,0,task_fn_03B9DE,,todo,"调用 task_fn_03B9FC, task_fn_03B9FC; I/O 0xFFA948, 0xFF243F, 0xFF9696",0x1E
+0x03B9FC,0,task_fn_03B9FC,,todo,"I/O 0xFF2428, 0xFFAAAF",0x1E
+0x03BA1A,0,task_fn_03BA1A,,todo,"调用 task_fn_00162E, cat_fn_001FE2, task_fn_03BA3C, power_min_clamp; I/O 0xFF2020",0x22
+0x03BA3C,0,task_fn_03BA3C,,todo,"调用 power_effective_calc, power_level_to_dac",0x8
+0x03BA44,0,power_select_cal_table,,todo,选择功率校准表,0x3C
+0x03BA80,0,power_band_cal_table,,todo,每波段功率校准表,0xB4
+0x03BB3A,0,power_fn_03BB3A,,todo,调用 power_fn_00ABB8; I/O 0xFF2365,0x34
+0x03BB6E,0,power_limit_20w_hf,,todo,20W 档 HF 限 10W,0x58
+0x03BBC6,0,power_effective_calc,,todo,有效功率计算,0x60
+0x03BC26,0,power_level_to_dac,,todo,功率档位 -> DAC,0x7A
+0x03BCA0,0,power_level_clamp,,todo,功率等级钳位,0x50
+0x03BCF0,0,power_dac_interpolate,,todo,功率 DAC 插值,0x4
+0x03BCF4,0,power_fn_03BCF4,,todo,叶子函数,0x22
+0x03BD16,0,power_min_clamp,,todo,功率下限钳位,0x68
+0x03BD7E,0,power_fn_03BD7E,,todo,"I/O 0xFF2050, 0xFF2023, 0xFF2016",0x22
+0x03BDA0,0x22,task_fn_03BDA0,sources/task.c,ok,"调用 task_fn_03BDC2, task_fn_03BDFE, task_fn_03BE68, task_fn_03BED2 ...",0x22
+0x03BDC2,0,task_fn_03BDC2,,todo,"调用 task_fn_03C158; I/O 0xFFAC1F, 0xFFABCB, 0xFFABCF, 0xFF244D ...",0x3C
+0x03BDFE,0,task_fn_03BDFE,,todo,"调用 task_fn_03C158; I/O 0xFF238F, 0xFFAC22, 0xFF244E, 0xFF200E",0x4E
+0x03BE68,0,task_fn_03BE68,,todo,"调用 task_fn_03C158; I/O 0xFF238F, 0xFFABCE, 0xFF244F, 0xFF200E",0x4E
+0x03BED2,0,task_fn_03BED2,,todo,"调用 task_fn_03C158; I/O 0xFF2069, 0xFFAB97, 0xFF238F, 0xFFAAC0 ...",0x6C
+0x03BFAE,0,task_fn_03BFAE,,todo,"调用 task_fn_03C158; I/O 0xFF238F, 0xFF2451, 0xFF200E",0x3E
+0x03C05C,0,task_fn_03C05C,,todo,"调用 task_fn_03C158; I/O 0xFFAAFD, 0xFF2452, 0xFF200E",0x2C
+0x03C088,0,task_fn_03C088,,todo,"调用 task_fn_03C158; I/O 0xFFAAFC, 0xFF2453, 0xFF200E",0x2C
+0x03C0B4,0,task_fn_03C0B4,,todo,"调用 display_prepare_select, cat_fn_00E7FA, task_fn_03C158, task_fn_03501E ...; I/O 0xFF203E, 0xFFAB15, 0xFF202A, 0xFFABC2 ...",0x8C
+0x03C146,0,task_fn_03C146,,todo,叶子函数,0xA
+0x03C150,0,task_fn_03C150,,todo,叶子函数,0x8
+0x03C158,0,task_fn_03C158,,todo,叶子函数,0x16
+0x03C238,0x2A,task_fn_03C238,sources/task.c,ok,"调用 task_fn_03C262, task_fn_03C29E, task_fn_03C2CE, task_fn_03C322 ...",0x2A
+0x03C262,0,task_fn_03C262,,todo,"调用 task_fn_001F98; I/O 0xFF2367, 0xFF2443, 0xFF200E",0x3C
+0x03C29E,0,task_fn_03C29E,,todo,"调用 task_fn_001F98; I/O 0xFF23C7, 0xFF2444, 0xFF200E",0x30
+0x03C2CE,0,task_fn_03C2CE,,todo,"调用 task_fn_03C2FA; I/O 0xFF2445, 0xFF200E",0x2C
+0x03C2FA,0,task_fn_03C2FA,,todo,I/O 0xFF2358,0x28
+0x03C322,0,task_fn_03C322,,todo,"调用 task_fn_03C2FA; I/O 0xFF2446, 0xFF200E",0x2C
+0x03C34E,0,task_fn_03C34E,,todo,"调用 task_fn_03C2FA; I/O 0xFF2447, 0xFF200E",0x2C
+0x03C37A,0,task_fn_03C37A,,todo,"I/O 0xFFA949, 0xFF242C, 0xFF2448, 0xFF200E",0x40
+0x03C3BA,0,task_fn_03C3BA,,todo,I/O 0xFF200E,0xE
+0x03C3C8,0,radio_fn_03C3C8,,todo,I/O 0xFF2449,0xC
+0x03C3D4,0,task_fn_03C3D4,,todo,"I/O 0xFF244A, 0xFF200E",0x22
+0x03C3F6,0,task_fn_03C3F6,,todo,"I/O 0xFF2424, 0xFF244B, 0xFF200E",0x26
+0x03C41C,0,task_fn_03C41C,,todo,"调用 task_fn_001F7A, cat_fn_03500A, task_fn_0350D2, task_fn_0350CA ...; I/O 0xFF2367, 0xFF244C, 0xFF200E, 0xFFFBA6",0x56
+0x03C472,0x16,task_fn_03C472,sources/task.c,ok,"调用 task_fn_03C488, task_fn_03C564, task_fn_03C596, task_fn_03C5E8 ...",0x16
+0x03C488,0,task_fn_03C488,,todo,"调用 display_meter_threshold, ptt_key_scan, cat_fn_00E770, display_prepare_select ...; I/O 0xFF200D, 0xFF2426, 0xFF2438, 0xFF2031 ...",0xBC
+0x03C564,0,task_fn_03C564,,todo,"I/O 0xFFA94A, 0xFFABA2, 0xFF2456, 0xFF200E",0x32
+0x03C596,0,task_fn_03C596,,todo,"I/O 0xFF23C2, 0xFF2366, 0xFF2457, 0xFF200E",0x40
+0x03C5D6,0,task_fn_03C5D6,,todo,I/O 0xFF23C2,0x12
+0x03C5E8,0,task_fn_03C5E8,,todo,"I/O 0xFF2366, 0xFF2458, 0xFF200E",0x34
+0x03C61C,0,task_fn_03C61C,,todo,"调用 task_fn_03C6A6, display_prepare, task_fn_03C6AA, task_fn_03C150; I/O 0xFF2442, 0xFF200D, 0xFF203C, 0xFF2015 ...",0x8A
+0x03C6A6,0x4,task_fn_03C6A6,sources/asm/task.s,ok,调用 display_prepare_select,0x4
+0x03C6AA,0,task_fn_03C6AA,,todo,"调用 display_mode_index, display_mode_classify, jump_table_dispatch, task_fn_03501E ...; I/O 0xFFFBA6",0x9E
+0x03C748,0,task_fn_03C748,,todo,"I/O 0xFF2009, 0xFFAC1A, 0xFF243A",0x32
+0x03C77A,0,task_fn_03C77A,,todo,"调用 cat_fn_00A888, task_fn_005328; I/O 0xFF2009, 0xFFAAD4, 0xFF2439, 0xFF203E",0x36
+0x03C7B0,0,task_fn_03C7B0,,todo,"I/O 0xFF2009, 0xFFAB04, 0xFF2538",0x24
+0x03C7D4,0,isr_101,,todo,中断向量 101,0x2A
+0x03C7FE,0x16,boot_display_init,sources/asm/boot.s,ok,启动: 显示单元初始化,0x16
+0x03C814,0,boot_fn_03C814,,todo,"调用 delay_fn_03C8E0; I/O 0xFF2009, 0xFF2392, 0xFF2390, 0xFF2391 ...",0xC2
+0x03C8D6,0,cat_fn_03C8D6,,todo,I/O 0xFF2395,0xA
+0x03C8E0,0,delay_fn_03C8E0,,todo,I/O 0xFFFFA4,0x10
+0x03C8F0,0,task_mode_dispatch,,todo,周期任务: 工作模式派发,0x74
+0x03CB56,0,boot_fn_03CB56,,todo,"调用 boot_fn_03D328; I/O 0xFF23C4, 0xFF2009, 0xFFAAC2, 0xFFFBA1 ...",0x50A
+0x03D060,0,task_fn_03D060,,todo,"调用 cat_fn_03D1B6, task_fn_03D0C2; I/O 0xFF2010, 0xFF23C6, 0xFF2016",0x30
+0x03D090,0,task_fn_03D090,,todo,"调用 task_fn_03D0C2; I/O 0xFF2016, 0xFF23C6, 0xFF2392",0x32
+0x03D0C2,0,task_fn_03D0C2,,todo,"调用 alc_fn_001F02, cat_fn_03D1F2, cat_fn_00AB94; I/O 0xFF2016, 0xFF200D, 0xFF2025, 0xFF2026 ...",0xEC
+0x03D1AE,0x8,cat_fn_03D1AE,sources/asm/cat.s,ok,I/O 0xFF23C4,0x8
+0x03D1B6,0,cat_fn_03D1B6,,todo,I/O 0xFF23C4,0xA
+0x03D1CA,0,task_fn_03D1CA,,todo,I/O 0xFF23C4,0xA
+0x03D1D4,0,cat_fn_03D1D4,,todo,I/O 0xFF200D,0xA
+0x03D1DE,0,cat_fn_03D1DE,,todo,I/O 0xFF2014,0x14
+0x03D1F2,0,cat_fn_03D1F2,,todo,"调用 display_prepare_select, cat_fn_032A70; I/O 0xFF2014",0x22
+0x03D328,0,boot_fn_03D328,,todo,"调用 cat_fn_00A888; I/O 0xFF2015, 0xFF2016",0x30
+0x03D378,0xA,boot_meter_init,sources/boot.c,ok,启动: 表头初始化,0xA
+0x03D38C,0,task_fn_03D38C,,todo,"I/O 0xFFFBA1, 0xFF2030, 0xFF2015",0x3A
+0x03D3C6,0,task_fn_03D3C6,,todo,"I/O 0xFFFBA1, 0xFF2030, 0xFF2016",0x3A
+0x03D400,0,task_fn_03D400,,todo,"I/O 0xFFFBA1, 0xFF2030, 0xFF2015",0x3A
+0x03D43A,0x11C,task_lcd_backlight,sources/asm/task.s,ok,周期任务: LCD 背光,0x11C
+0x03D556,0x3A,cat_fn_03D556,sources/asm/cat.s,ok,"I/O 0xFF2047, 0xFFA254",0x3A
+0x03D590,0x9A,task_fn_03D590,sources/asm/task.s,ok,"调用 jump_table_dispatch, task_fn_00FAEA, task_fn_00FB12, task_fn_033F3A; I/O 0xFF2047, 0xFFA255, 0xFFA259, 0xFFA25A ...",0x9A
+0x03D62A,0x94,task_lcd_contrast,sources/asm/task.s,ok,周期任务: LCD 对比度,0x94
+0x03D6BE,0x34,task_fn_03D6BE,sources/asm/task.s,ok,"调用 cat_fn_03D6F2; I/O 0xFF2009, 0xFF203D, 0xFFA266",0x34
+0x03D6F2,0x44,cat_fn_03D6F2,sources/asm/cat.s,ok,"调用 task_fn_033F3A; I/O 0xFFA268, 0xFF203D, 0xFF2015, 0xFF203C",0x44
+0x03D736,0x14,cat_fn_03D736,sources/asm/cat.s,ok,调用 cat_fn_03D6F2; I/O 0xFF203D,0x14
+0x03D7E8,0,cat_fn_03D7E8,,todo,"调用 cat_fn_03D6F2, cat_fn_03D852, cat_fn_03D85C, task_fn_033F3A; I/O 0xFF203D, 0xFFA268, 0xFF2015, 0xFFA266",0x60
+0x03D848,0xA,display_status_ready,sources/asm/display_2.s,ok,显示状态就绪 (0xFFA268 == 0),0xA
+0x03D852,0xA,cat_fn_03D852,sources/cat.c,ok,"调用 display_prepare_select, cat_fn_00ABF0",0xA
+0x03D85C,0,cat_fn_03D85C,,todo,"调用 display_mode_index, jump_table_dispatch; I/O 0xFF2076",0x46
+0x03D8B8,0xE,task_meter_service,sources/task.c,ok,周期任务: 仪表服务,0xE
+0x03D8C6,0,meter_mode_dispatch,,todo,仪表模式派发,0x56
+0x03D9BC,0,meter_scan,,todo,仪表扫描,0x52
+0x03DA0E,0,meter_fn_03DA0E,,todo,"调用 meter_fn_00AB78, power_fn_00ABB8, cat_fn_00AC50, meter_fn_00AC5A",0x20
+0x03E16E,0,meter_fn_03E16E,,todo,"I/O 0xFF2058, 0xFFA53E, 0xFF2392",0x38
+0x03E1A6,0,boot_fn_03E1A6,,todo,"调用 cat_fn_035AAC, boot_fn_03E7F2, boot_fn_03E886, boot_fn_03E886; I/O 0xFFA53A, 0xFFA53B, 0xFFA902, 0xFFA934 ...",0x9A
+0x03E240,0,meter_fn_03E240,,todo,"I/O 0xFFA53D, 0xFF2058, 0xFFF602",0x1A
+0x03E25A,0,meter_timer,,todo,仪表计时,0x58
+0x03E2B2,0x36,boot_lcd_init,sources/asm/boot.s,ok,启动: LCD 初始化,0x36
+0x03E2E8,0,boot_backlight_init,,todo,启动: 背光初始化,0x48
+0x03E330,0,meter_fn_03E330,,todo,"I/O 0xFF2058, 0xFFA92B",0x1E
+0x03E34E,0,cat_fn_03E34E,,todo,I/O 0xFF2056,0x14
+0x03E508,0,isr_222,,todo,中断向量 222,0x22
+0x03E52A,0,isr_220,,todo,中断向量 220,0x156
+0x03E680,0,radio_fn_03E680,,todo,"调用 unclassified_03E7C6, unclassified_03E7EC, unclassified_03E7C6, unclassified_03E7EC ...; I/O 0xFF2059, 0xFF2058, 0xFF2056, 0xFFA913",0x146
+0x03E7C6,0,radio_fn_03E7C6,,todo,叶子函数,0x26
+0x03E7EC,0,radio_fn_03E7EC,,todo,叶子函数,0x6
+0x03E7F2,0,boot_fn_03E7F2,,todo,"调用 boot_fn_03E87A, boot_fn_03E87A",0x20
+0x03E812,0,isr_221,,todo,中断向量 221,0x68
+0x03E87A,0,boot_fn_03E87A,,todo,叶子函数,0xC
+0x03E886,0,boot_fn_03E886,,todo,叶子函数,0xC
+0x03E892,0,meter_fn_03E892,,todo,"调用 boot_fn_03E886, boot_fn_03E886",0x24
+0x03E8B6,0,radio_fn_03E8B6,,todo,"调用 unclassified_03E9DE, cat_fn_035AAC, meter_fn_03E892, meter_fn_03E892 ...; I/O 0xFF2058, 0xFFA538, 0xFFA536, 0xFF2059 ...",0x94
+0x03E956,0,meter_fn_03E956,,todo,"调用 cat_fn_035AAC, meter_fn_03E892; I/O 0xFFA53A",0x46
+0x03E9A8,0,radio_fn_03E9A8,,todo,"I/O 0xFFA53A, 0xFFA53B, 0xFF2058",0x30
+0x03E9DE,0,radio_fn_03E9DE,,todo,"I/O 0xFF2058, 0xFFA53A, 0xFFA53B",0x32
+0x03EA10,0,boot_fn_03EA10,,todo,"I/O 0xFF205A, 0xFF205B, 0xFF205E, 0xFF205F",0x36
+0x03EA46,0,task_key_encoder,,todo,周期任务: 按键/编码器,0x8C
+0x03EAD2,0,task_fn_03EAD2,,todo,"调用 task_fn_03EE06, task_fn_03EB14, task_fn_03ED86, task_fn_03EB26 ...; I/O 0xFFA4D4, 0xFF206D",0x42
+0x03EB14,0,task_fn_03EB14,,todo,I/O 0xFFA4CD,0x12
+0x03EB26,0,task_fn_03EB26,,todo,"I/O 0xFFA4D4, 0xFFA4C6, 0xFFA4BA",0x2C
+0x03EB52,0,radio_fn_03EB52,,todo,"I/O 0xFFA4D4, 0xFFA4BA, 0xFFA4C6, 0xFFA4CC ...",0x76
+0x03EC58,0,task_fn_03EC58,,todo,"调用 task_fn_03ECF6, jump_table_dispatch, task_fn_03ECE8, task_fn_03F18E ...; I/O 0xFFA4D4, 0xFFA4CE, 0xFFA4C0",0x68
+0x03ECE8,0,task_fn_03ECE8,,todo,I/O 0xFFA4CA,0xE
+0x03ECF6,0,task_fn_03ECF6,,todo,调用 task_fn_03F004; I/O 0xFFEE56,0x16
+0x03ED30,0,radio_fn_03ED30,,todo,"调用 task_fn_03EE06, task_fn_03ED86, task_fn_03ED98, cat_fn_009810; I/O 0xFFA4D4, 0xFF206D, 0xFFA4CD, 0xFF2057",0x56
+0x03ED86,0,task_fn_03ED86,,todo,调用 task_fn_03EDAE; I/O 0xFFA4D4,0x12
+0x03ED98,0,task_fn_03ED98,,todo,I/O 0xFFA4D4,0xC
+0x03EDA4,0xA,task_fn_03EDA4,sources/asm/task.s,ok,I/O 0xFFA4B8,0xA
+0x03EDAE,0,task_fn_03EDAE,,todo,"调用 jump_table_dispatch; I/O 0xFFA4D4, 0xFFA4CD",0x58
+0x03EE06,0,task_fn_03EE06,,todo,"调用 task_fn_03EEB6, task_fn_03EE2E; I/O 0xFFA4CC",0x28
+0x03EE2E,0,task_fn_03EE2E,,todo,调用 display_range_compare,0x26
+0x03EEB6,0,task_fn_03EEB6,,todo,调用 display_range_compare,0x26
+0x03EFFE,0x6,boot_calibration_load,sources/boot.c,ok,启动: 校准数据装载,0x6
+0x03F004,0x16,task_fn_03F004,sources/task.c,ok,"调用 task_fn_03F258, task_fn_03F01A, task_fn_03F28A; I/O 0xFFFBA6",0x16
+0x03F01A,0,task_fn_03F01A,,todo,"调用 task_fn_03EE06, task_fn_03F2CE, task_fn_03F1A0; I/O 0xFFA4CD, 0xFFA4D4, 0xFFA4C0, 0xFFFF44 ...",0x86
+0x03F0A0,0,task_fn_03F0A0,,todo,"调用 jump_table_dispatch; I/O 0xFFA4D0, 0xFFA4CE",0x28
+0x03F18E,0,task_fn_03F18E,,todo,"调用 task_fn_035034, task_fn_035080; I/O 0xFFFBA6",0x12
+0x03F1A0,0,task_fn_03F1A0,,todo,"调用 task_fn_035034, task_fn_035080, boot_fn_035C50, boot_fn_035C50 ...; I/O 0xFFFBA6",0x2E
+0x03F1CE,0,task_fn_03F1CE,,todo,"I/O 0xFFA4D4, 0xFFFF44, 0xFFA4D1, 0xFF2057",0x3A
+0x03F208,0,task_fn_03F208,,todo,"调用 task_fn_03F440; I/O 0xFFA4D4, 0xFFA4D2",0x50
+0x03F258,0,task_fn_03F258,,todo,"调用 task_fn_03F294, display_prepare; I/O 0xFFA4B8, 0xFFA4D5, 0xFF2340, 0xFFA49E",0x32
+0x03F28A,0xA,task_fn_03F28A,sources/task.c,ok,"调用 display_state_save, task_fn_03F2A2",0xA
+0x03F294,0,task_fn_03F294,,todo,叶子函数,0xE
+0x03F2A2,0,task_fn_03F2A2,,todo,叶子函数,0x1C
+0x03F2BE,0,boot_self_test,,todo,启动: 自检,0x10
+0x03F2CE,0,task_fn_03F2CE,,todo,"调用 task_fn_03F342; I/O 0xFFA4C2, 0xFFA4C4, 0xFF2057",0x24
+0x03F2F2,0,boot_fn_03F2F2,,todo,"调用 task_fn_035034, boot_fn_03F306, boot_fn_03507C; I/O 0xFFA4C2",0x14
+0x03F306,0,boot_fn_03F306,,todo,"I/O 0xFF200D, 0xFFFBA6",0x3C
+0x03F342,0,task_fn_03F342,,todo,"I/O 0xFFA4D4, 0xFFA4CD",0x22
+0x03F3C2,0x1E,radio_fn_03F3C2,sources/misc.c,ok,"调用 task_fn_03F258, radio_fn_03EB52, task_fn_03F28A; I/O 0xFFA4D4, 0xFF2057",0x1E
+0x03F3FC,0,radio_fn_03F3FC,,todo,"调用 task_fn_03EE06, task_fn_03F440; I/O 0xFF2013, 0xFFA4D4",0x44
+0x03F440,0,task_fn_03F440,,todo,调用 task_fn_03ECE8; I/O 0xFFA4CD,0x24
+0x03F49C,0,radio_fn_03F49C,,todo,"调用 task_fn_03F258, unclassified_03F4C4, task_fn_03F28A; I/O 0xFF8A32",0x28
+0x03F4C4,0,radio_fn_03F4C4,,todo,"调用 task_fn_03EE06, radio_fn_03F3C2, radio_fn_03ED30, cat_fn_03F5F6 ...; I/O 0xFF8A33, 0xFF206D, 0xFF8A35, 0xFF8A34 ...",0x132
+0x03F5F6,0,cat_fn_03F5F6,,todo,I/O 0xFFA4D4,0x1C
+0x03F612,0,task_fn_03F612,,todo,I/O 0xFFA4B8,0xA
+0x03F61C,0xA,cat_fn_03F61C,sources/cat.c,ok,"调用 task_fn_03F258, cat_fn_03F5F6",0xA
+0x03F626,0x6,cat_fn_03F626,sources/cat.c,ok,调用 cat_fn_03F62C,0x6
+0x03F62C,0,cat_fn_03F62C,,todo,I/O 0xFFA4AF,0x12
+0x03F654,0x2AC,swr_sweep,sources/feature.c,ok,驻波扫描引擎 (C; 预留到 0x3F900),0x2AC
+0x03F900,0x8A,key_hook,sources/feature.c,ok,按键钩子 (C; UP/DOWN 电键 + 扫描触发),0x8A

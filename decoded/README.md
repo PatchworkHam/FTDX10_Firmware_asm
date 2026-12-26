@@ -1,5 +1,7 @@
 # decoded/ — 固件解码产物与分析
 
+> 相关分析脚本已并入仓库顶层 `yaesu_toolkit/`（模块：sfl.py）；仓库上传后改用 git 引用。
+
 对象：`original/firmware/` 里的 5 个 `.SFL`（固定密钥混淆）。
 **完整分析见 [`ANALYSIS.md`](ANALYSIS.md)**（容器格式、混淆算法、CRC32 算法还原、三重证据、往返一致性）。
 本文件只做目录索引。
@@ -12,12 +14,7 @@
 decoded/
 ├── README.md              本文件
 ├── ANALYSIS.md            SFL 混淆/解码分析报告
-├── yaesu_sfl_tool.py      统一编解码工具（decode / encode / verify）
-├── firmware/              5 个固件的解码明文
-└── verify/                往返与改动自洽验证脚本
-    ├── _sfl_common.py     共用加载器
-    ├── roundtrip_test.py  解码→重打包逐字节回环（对 5 个原厂 SFL）
-    └── modify_test.py     改动→重打包→头部 CRC32 自洽测试
+└── firmware/              5 个固件的解码明文
 ```
 
 ## 明文固件（`firmware/`，由 `../original/firmware/*.SFL` 解码得到）
@@ -37,24 +34,24 @@ decoded/
 
 | 文件 | 作用 |
 |---|---|
-| `yaesu_sfl_tool.py` | 统一编解码工具：`decode` / `encode` / `verify`（SHA-256 往返自检）。SFL 头不记录裸二进制载荷的加载地址，默认不为 BIN 生成 HEX，需显式 `--hex-base` |
-| `verify/roundtrip_test.py` | 用 `firmware/` 里的可回打包明文重新打包，与 `original/firmware/` 原件逐字节比对（应全部一致） |
-| `verify/modify_test.py` | 改动→重打包→校验自洽测试（并反证不重算头 CRC32 则失配） |
+| `../yaesu_toolkit/sfl.py` | 统一编解码工具：`decode` / `encode`；SFL 头不记录裸二进制载荷的加载地址，默认不为 BIN 生成 HEX，需显式 `--hex-base` |
 
 ## 快速验证
 
 ```bash
-# 在仓库根目录执行
+# 在 FTDX10_Firmware/ 下执行
 
 # 解码全部固件到 firmware/
-python3 decoded/yaesu_sfl_tool.py decode --all original/firmware -o decoded/firmware
+python3 ../yaesu_toolkit/sfl.py decode --all original/firmware -o decoded/firmware
 
-# SHA-256 往返自检（5 个原厂 SFL）
-python3 decoded/yaesu_sfl_tool.py verify --all original/firmware
-
-# 回环与改动自洽测试
-python3 decoded/verify/roundtrip_test.py
-python3 decoded/verify/modify_test.py
+# 回环：decode + encode 后与原 SFL 做 cmp
+python3 ../yaesu_toolkit/sfl.py encode \
+    --template original/firmware/FTDX10_MAIN_V0115.SFL \
+    --plain decoded/firmware/FTDX10_MAIN_V0115.srec -o /tmp/roundtrip.SFL
+cmp original/firmware/FTDX10_MAIN_V0115.SFL /tmp/roundtrip.SFL
 ```
 
-> 相对本目录的命令示例：`python3 yaesu_sfl_tool.py decode ../original/firmware/FTDX10_MAIN_V0115.SFL -o firmware`。
+> `sfl.py` 支持 `--framing {auto,continuous,perline}`（`decode` / `encode` 均可用）。
+> FTDX10 默认 `auto` 仍选 `continuous`；`perline` 用于 FT-710 MAIN 的
+> CR 分块 / `T5` 偏移 17 结构，详见
+> [`../../FT-710/decoded/ANALYSIS.md`](../../FT-710/decoded/ANALYSIS.md)。

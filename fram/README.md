@@ -1,5 +1,7 @@
 # FTDX10 FRAM 分析
 
+> 相关分析脚本已并入仓库顶层 `yaesu_toolkit/`（模块：fram_scan.py --model ftdx10）；仓库上传后改用 git 引用。
+
 对 FTDX10 MAIN 固件（V01-15）做静态 FRAM 逆向，重建 32 KiB 分区、访问点和验证记录。
 
 ## 目标固件
@@ -19,38 +21,32 @@
 | `FRAM_MAP.md` | 完整分区、字段表、90B 记录、证据与待确认项 |
 | `fram_map.csv` | 27 行机器可读分区表 |
 | `evidence/access_sites.csv` | 246 个 FRAM 访问点明细 |
-| `evidence/verification.md` | 哈希、边界、公式、原语一致性验证与二次复核结果 |
-| `tools/fram_scan.py` | 扫描器；生成 CSV，支持 `--verify` |
-| `tools/test_fram_scan.py` | 回归测试 |
+| `evidence/verification.md` | 哈希、边界、公式、原语一致性的历史验证记录 |
+| `../yaesu_toolkit/fram_scan.py` | 扫描器；`--model ftdx10` 生成 CSV |
 
 ## 快速开始
 
-在项目根目录执行：
+在 `FTDX10_Firmware/` 下执行：
 
 ```bash
-python3 fram/tools/fram_scan.py --disasm hardware/files/disasm/main_disasm.txt --verify
-FTDX10_DISASM=hardware/files/disasm/main_disasm.txt python3 fram/tools/test_fram_scan.py -v
+python3 ../yaesu_toolkit/fram_scan.py --model ftdx10
 ```
-
-`--disasm` 是必填参数，指向 H8/300H 反汇编文本。本环境使用的反汇编位于 `hardware/files/disasm/main_disasm.txt`；扫描器自身不硬编码该路径。
 
 扫描器默认读取：
 
 - 固件：`decoded/firmware/FTDX10_MAIN_V0115.bin`
+- 反汇编：`hardware/files/disasm/main_disasm.txt`
 - 输出：`fram/evidence/access_sites.csv`、`fram/fram_map.csv`
 
 可用参数覆盖：
 
 ```bash
-python3 fram/tools/fram_scan.py \
+python3 ../yaesu_toolkit/fram_scan.py --model ftdx10 \
   --disasm path/to/main_disasm.txt \
-  --bin path/to/FTDX10_MAIN_V0115.bin \
+  --firmware path/to/FTDX10_MAIN_V0115.bin \
   --out fram/evidence/access_sites.csv \
-  --map fram/fram_map.csv \
-  --verify
+  --map fram/fram_map.csv
 ```
-
-退出码：`0` 表示分区与二进制检查全部通过，`1` 表示有检查失败，`2` 表示输入文件缺失。
 
 ## 访问原语
 
